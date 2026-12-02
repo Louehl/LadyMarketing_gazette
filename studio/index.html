@@ -63,11 +63,36 @@ textarea{min-height:90px;resize:vertical}
 .warn{background:#fff4e5;border:1px solid #f5c77e;border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:none}
 .intro{font-size:13px;color:var(--soft);margin:-4px 0 12px}
 [hidden]{display:none!important}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#fff}
+body:not(.locked) #gate{display:none}
+body.locked>header,body.locked>.wrap{display:none}
+.gcard{width:min(400px,100%);text-align:center}
+.gcard h1{font-size:28px;font-weight:900;margin:14px 0 4px}
+.gcard h1 b{color:var(--pink)}
+.gcard .sub{color:var(--soft);margin:0 0 22px}
+.gcard .f{text-align:left}
+.gcard input{min-height:46px}
+.gcard .go{width:100%;min-height:48px;margin-top:6px;font-size:16px}
+.gerr{color:#b42318;font-size:14px;min-height:20px;margin:4px 0 8px}
+.gcard .foot{font-size:13px;color:var(--soft);margin-top:18px}
+
 @media(max-width:1100px){.wrap{grid-template-columns:280px minmax(0,1fr)}.phone{grid-column:1/-1;position:static}}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="gate">
+  <form id="gateForm" class="gcard" novalidate>
+    <svg width="84" height="84" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#E71C7C"/><g transform="translate(86 132)"><rect width="340" height="236" rx="26" fill="#fff"/><path d="M14 22 L170 138 L326 22" fill="none" stroke="#FCE7F0" stroke-width="18" stroke-linejoin="round"/><g transform="translate(170 140)"><path d="M0 -58l13 11 17-3 6 16 16 6-3 17 11 13-11 13 3 17-16 6-6 16-17-3-13 11-13-11-17 3-6-16-16-6 3-17-11-13 11-13-3-17 16-6 6-16 17 3z" fill="#2D3F58"/><text x="0" y="16" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="44" fill="#fff">LM</text></g></g></svg>
+    <h1>Studio de la <b>Gazette</b></h1>
+    <p class="sub">Espace réservé à la rédaction.</p>
+    <div class="f"><label for="gEmail">E-mail</label><input type="text" id="gEmail" autocomplete="username" inputmode="email"></div>
+    <div class="f"><label for="gPass">Mot de passe</label><input type="password" id="gPass" autocomplete="current-password" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px"></div>
+    <p class="gerr" id="gErr" aria-live="polite"></p>
+    <button type="submit" class="b main go" id="gGo">Se connecter</button>
+    <p class="foot">Mêmes identifiants que l'application des avis.</p>
+  </form>
+</div>
 <header>
   <h1>Studio de la <b>Gazette</b></h1>
   <button class="b" id="bSave" type="button">Enregistrer le projet</button>
@@ -107,16 +132,7 @@ textarea{min-height:90px;resize:vertical}
   </section>
 </div>
 <div class="msg" id="msg"></div>
-<div id="login" hidden style="position:fixed;inset:0;background:rgba(28,40,58,.55);display:grid;place-items:center;z-index:30;padding:16px">
-  <form id="loginForm" class="panel" style="width:min(380px,100%)">
-    <h2>Connexion au studio</h2>
-    <p class="intro">Mêmes identifiants que l'application des avis.</p>
-    <div class="f"><label for="lEmail">E-mail</label><input type="text" id="lEmail" autocomplete="username" inputmode="email"></div>
-    <div class="f"><label for="lPass">Mot de passe</label><input type="password" id="lPass" autocomplete="current-password" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px"></div>
-    <p id="lErr" style="color:#b42318;font-size:13px;min-height:18px;margin:0 0 8px"></p>
-    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="b lt" id="lCancel">Annuler</button><button type="submit" class="b main" id="lGo">Se connecter</button></div>
-  </form>
-</div>
+
 
 <!-- ======================= MODÈLE DE LA GAZETTE (lecteur stories) ======================= -->
 <script type="text/plain" id="tpl">
@@ -597,12 +613,20 @@ const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,pubArm=false,pubT;
 const fr=m=>/invalid login/i.test(m)?"E-mail ou mot de passe incorrect.":/network|fetch/i.test(m)?"Connexion impossible. Vérifiez votre réseau.":/row-level|permission|policy/i.test(m)?"Ce compte n'a pas le droit de publier la gazette.":m;
 const setUser=u=>{user=u;$("#who").textContent=u?u.email:"";["bDraft","bPublish","bLogout"].forEach(id=>$("#"+id).hidden=!u);["bSave","bLoad"].forEach(id=>$("#"+id).hidden=!!u);$("#bLogin").hidden=!!u};
-const openLogin=()=>{if(!sb){toast("Connexion indisponible (hors ligne ?)");return}$("#login").hidden=false;$("#lErr").textContent="";setTimeout(()=>$("#lEmail").focus(),50)};
-$("#bLogin").onclick=openLogin;$("#lCancel").onclick=()=>$("#login").hidden=true;
-$("#loginForm").onsubmit=async ev=>{ev.preventDefault();const em=$("#lEmail").value.trim(),pw=$("#lPass").value;if(!em||!pw){$("#lErr").textContent="Renseignez l'e-mail et le mot de passe.";return}
- $("#lGo").disabled=true;$("#lGo").textContent="Connexion…";const {data:d,error}=await sb.auth.signInWithPassword({email:em,password:pw});$("#lGo").disabled=false;$("#lGo").textContent="Se connecter";
- if(error){$("#lErr").textContent=fr(error.message);return}$("#login").hidden=true;$("#lPass").value="";setUser(d.user);loadRemote(true)};
-$("#bLogout").onclick=async()=>{await sb.auth.signOut();setUser(null);$("#last").textContent="";toast("Déconnectée")};
+const openLogin=()=>{document.body.classList.add("locked")};
+$("#bLogin").hidden=true;
+const lock=msg=>{document.body.classList.add("locked");$("#gErr").textContent=msg||"";setTimeout(()=>$("#gEmail").focus(),50)};
+async function enter(u){
+ const {data:ed,error}=await sb.from("gazette_editeurs").select("email").limit(1);
+ if(error||!ed||!ed.length){await sb.auth.signOut();setUser(null);lock(error?fr(error.message):"Ce compte n'a pas accès au studio de la gazette.");return}
+ setUser(u);document.body.classList.remove("locked");loadRemote(true)}
+$("#gateForm").onsubmit=async ev=>{ev.preventDefault();if(!sb){$("#gErr").textContent="Connexion impossible. Vérifiez votre réseau.";return}
+ const em=$("#gEmail").value.trim(),pw=$("#gPass").value;if(!em||!pw){$("#gErr").textContent="Renseignez l'e-mail et le mot de passe.";return}
+ $("#gGo").disabled=true;$("#gGo").textContent="Connexion…";$("#gErr").textContent="";
+ const {data:d,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+ $("#gGo").disabled=false;$("#gGo").textContent="Se connecter";
+ if(error){$("#gErr").textContent=fr(error.message);return}$("#gPass").value="";enter(d.user)};
+$("#bLogout").onclick=async()=>{await sb.auth.signOut();setUser(null);$("#last").textContent="";lock("")};
 async function loadRemote(replace){
  const {data:rows,error}=await sb.from("gazette").select("id,data,updated_at").in("id",["brouillon","en_ligne"]);
  if(error){toast(fr(error.message));return}
@@ -616,7 +640,7 @@ $("#bPublish").onclick=async()=>{const b=$("#bPublish");
  pubArm=false;clearTimeout(pubT);b.textContent="Publication…";b.disabled=true;
  const ok=await save("en_ligne")&&await save("brouillon");b.disabled=false;b.textContent="Publier";
  if(ok){toast("Gazette publiée ! 🎉");loadRemote(false)}};
-if(sb){sb.auth.getSession().then(({data:d})=>{if(d.session){setUser(d.session.user);loadRemote(true)}})}
+if(sb){sb.auth.getSession().then(({data:d})=>{if(d.session)enter(d.session.user);else lock("")})}else lock("Connexion impossible. Vérifiez votre réseau.");
 }
 </script>
 </body>
