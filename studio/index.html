@@ -178,7 +178,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes pan{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 #mail{position:fixed;inset:0;z-index:1;display:grid;place-items:center;align-content:center;gap:24px;padding:24px;text-align:center;transition:opacity .6s}
 #mail.gone{opacity:0;pointer-events:none}
-#mail h1{font:400 clamp(46px,11vw,68px)/1.1 "Great Vibes","Playfair Display",cursive;margin:4px 0 0;text-wrap:balance;letter-spacing:.01em}
+#mail h1{font:400 clamp(40px,9.5vw,64px)/1.2 "Pinyon Script","Great Vibes",cursive;margin:4px 0 0;color:#1c2340;text-shadow:0 0 .6px rgba(28,35,64,.55),.4px .5px 0 rgba(28,35,64,.18);white-space:nowrap}
+#mail h1 .ln{display:inline-block;clip-path:inset(-30% 100% -30% 0)}
+#mail h1.write .ln{animation:ink 2.4s cubic-bezier(.45,.1,.6,1) .25s both}
+#mail h1 .blot{display:inline-block;width:.09em;height:.09em;border-radius:50%;background:#1c2340;margin-left:.05em;vertical-align:.1em;opacity:.85;transform:scale(0)}
+#mail h1.write .blot{animation:blot .25s ease-out 2.6s both}
+.amb-nuit #mail h1{color:#fff}
+@media(prefers-reduced-motion:reduce){#mail h1 .ln{clip-path:none!important;animation:none!important}#mail h1 .blot{transform:none!important}}
 #mail p{margin:0;color:#c9d2e0}
 .env{animation:float 4.5s ease-in-out infinite;position:relative;width:min(360px,82vw);aspect-ratio:1.45;perspective:900px;cursor:pointer;background:none;border:0;padding:0}
 .env .back{position:absolute;inset:0;background:#e9cfd9;border-radius:10px}
@@ -494,7 +500,7 @@ const AMB=["blanc","rose","nuit","vif"].includes(A.ambiance)?A.ambiance:"blanc";
  if(AMB!=="blanc")$("#amb").innerHTML=Array.from({length:9},(_,i)=>row(i,["o","f","o2"])).join("");
  if($("#deco"))$("#deco").innerHTML=Array.from({length:8},(_,i)=>row(i+1,["o","o2","f"])).join("")}
 $("#mSur").textContent=A.surtitre||"";$("#mEd").textContent="Édition de "+(A.mois||"");$("#mName").textContent=A.nom||"La Gazette";
-{const m=String(A.mois||"").trim();let tt=(A.titre??"La gazette de").trim();if(m&&/\sde$/i.test(tt)&&/^[aeiouyàâéèêîôûh]/i.test(m))tt=tt.slice(0,-2)+"d’";$("#mTitle").textContent=tt+(!m||/['’]$/.test(tt)?"":" ")+m}
+{const m=String(A.mois||"").trim();let tt=(A.titre??"La gazette de").trim();if(m&&/\sde$/i.test(tt)&&/^[aeiouyàâéèêîôûh]/i.test(m))tt=tt.slice(0,-2)+"d’";{const full=tt+(!m||/['’]$/.test(tt)?"":" ")+m;const h=$("#mTitle");h.setAttribute("aria-label",full);h.innerHTML=`<span class="ln">${e(full)}</span><i class="blot"></i>`}}
 ["#mSur","#mMention"].forEach(s=>{if(!$(s).textContent.trim())$(s).hidden=true});
 $("#openBtn").textContent=A.bouton||"Ouvrir la gazette";$("#mMention").textContent=A.mention||"";
 $("#hIni").textContent=A.initiales||"LM";$("#hName").textContent=A.chroniqueuse||"";$("#hMois").textContent="· "+(A.mois||"");
@@ -553,7 +559,7 @@ function openG(){if(opening)return;opening=true;$("#mail").classList.add("open")
 function closeG(){$("#stage").classList.remove("on");$("#mail").classList.remove("gone","open");$("#openBtn").classList.add("pulse");opening=false}
 $("#env").onclick=openG;$("#openBtn").onclick=openG;$("#close").onclick=closeG;
 if(PV&&PV.start>=0){$("#mail").classList.add("gone");$("#stage").classList.add("on");go(starts[PV.start]??0)}
-document.body.classList.remove("loading");
+document.body.classList.remove("loading");requestAnimationFrame(()=>$("#mTitle").classList.add("write"));
 }
 if(INLINE)boot(INLINE);
 else fetch(SB_URL+"/rest/v1/gazette?id=eq.en_ligne&select=data",{headers:{apikey:SB_KEY},cache:"no-store"}).then(r=>r.ok?r.json():[]).then(r=>boot(r&&r[0]&&r[0].data&&r[0].data.stories?r[0].data:FALLBACK)).catch(()=>boot(FALLBACK));
