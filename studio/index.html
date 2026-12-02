@@ -145,6 +145,7 @@ body.locked>header,body.locked>.wrap{display:none}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23E71C7C%27/%3E%3Crect x=%2712%27 y=%2718%27 width=%2740%27 height=%2728%27 rx=%274%27 fill=%27%23fff%27/%3E%3Cpath d=%27M12 20l20 14 20-14%27 fill=%27none%27 stroke=%27%23E71C7C%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="https://louehl.github.io/LadyMarketing_gazette/main-lady.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@1,700&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -182,13 +183,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #mail h1 .ln{display:inline-block;clip-path:inset(-30% 100% -30% 0)}
 #mail h1.write .ln{animation:ink 2.4s cubic-bezier(.45,.1,.6,1) .25s both}
 #mail h1 .wr{position:relative;display:inline-block}
-#mail h1 .pen{position:absolute;left:-.12em;bottom:-.02em;width:2.7em;height:2.7em;margin-left:0;pointer-events:none;opacity:0;z-index:3}
-#mail h1 .pen svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible;transform-origin:5% 95%;filter:drop-shadow(.05em .12em .1em rgba(28,35,64,.18))}
-#mail h1.write .pen{animation:penmove 2.4s cubic-bezier(.45,.1,.6,1) .25s both,penlift .7s ease-in 2.7s forwards}
-#mail h1.write .pen svg{animation:scrib .17s ease-in-out .25s 14 alternate}
-@keyframes penmove{0%{left:0;opacity:0}5%{opacity:1}100%{left:100%;opacity:1}}
-@keyframes penlift{to{transform:translate(.8em,1.2em) rotate(6deg);opacity:0}}
-@keyframes scrib{from{transform:translateY(0) rotate(0)}to{transform:translateY(-.14em) rotate(-5deg)}}
+#mail h1 .pen{position:absolute;left:0;bottom:.06em;width:0;height:0;pointer-events:none;opacity:0;z-index:3}
+#mail h1 .pen img{position:absolute;left:-.07em;bottom:-.64em;width:5.2em;max-width:none;transform-origin:1.2% 85.5%;filter:drop-shadow(.08em .16em .14em rgba(60,40,30,.22))}
+#mail h1.write .pen{animation:penmove 2.4s cubic-bezier(.45,.1,.6,1) .25s both,penlift .8s ease-in 2.75s forwards}
+#mail h1.write .pen img{animation:scrib .17s ease-in-out .25s 14 alternate}
+@keyframes penmove{0%{left:0;opacity:0}6%{opacity:1}100%{left:100%;opacity:1}}
+@keyframes penlift{to{transform:translate(1.4em,1.6em) rotate(4deg);opacity:0}}
+@keyframes scrib{from{transform:translateY(0) rotate(0)}to{transform:translateY(-.1em) rotate(-2.5deg)}}
 @media(prefers-reduced-motion:reduce){#mail h1 .pen{display:none}}
 #mail h1 .blot{display:inline-block;width:.09em;height:.09em;border-radius:50%;background:#1c2340;margin-left:.05em;vertical-align:.1em;opacity:.85;transform:scale(0)}
 #mail h1.write .blot{animation:blot .25s ease-out 2.6s both}
@@ -509,7 +510,7 @@ const AMB=["blanc","rose","nuit","vif"].includes(A.ambiance)?A.ambiance:"blanc";
  if(AMB!=="blanc")$("#amb").innerHTML=Array.from({length:9},(_,i)=>row(i,["o","f","o2"])).join("");
  if($("#deco"))$("#deco").innerHTML=Array.from({length:8},(_,i)=>row(i+1,["o","o2","f"])).join("")}
 $("#mSur").textContent=A.surtitre||"";$("#mEd").textContent="Édition de "+(A.mois||"");$("#mName").textContent=A.nom||"La Gazette";
-{const m=String(A.mois||"").trim();let tt=(A.titre??"La gazette de").trim();if(m&&/\sde$/i.test(tt)&&/^[aeiouyàâéèêîôûh]/i.test(m))tt=tt.slice(0,-2)+"d’";{const full=tt+(!m||/['’]$/.test(tt)?"":" ")+m;const h=$("#mTitle");h.setAttribute("aria-label",full);h.innerHTML=`<span class="wr"><span class="ln">${e(full)}</span><i class="pen" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><linearGradient id="glv" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset=".55" stop-color="#f7efe4"/><stop offset="1" stop-color="#e6d7c4"/></linearGradient></defs><g fill="url(#glv)" stroke="#c4ad93" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"> <path d="M86 196 C96 194 108 198 116 206 L150 280 Q132 296 112 280 L86 214 Z"/> <path d="M56 125 C70 114 94 118 104 136 C112 152 112 176 104 194 C98 204 84 206 78 198 C70 186 62 168 58 152 C55 142 53 132 56 125 Z"/> <path d="M86 160 C82 170 74 178 66 182 C62 184 64 189 68 187 C78 182 86 175 92 166 Z"/> <path d="M80 148 C72 160 62 170 52 176 C48 179 50 184 55 182 C66 176 76 166 86 156 Z"/> <path d="M72 138 C60 150 46 164 32 172 C27 175 30 181 35 179 C49 172 64 160 78 148 Z"/> <path d="M62 162 C54 157 46 154 38 154 C34 154 33 159 37 160 C45 161 52 164 58 169 Z"/></g><g transform="translate(10 190) rotate(40) scale(1.55)"> <path d="M0 0 L-5.5 -15 Q0 -17 5.5 -15 Z" fill="#d9b25f"/><path d="M0 -1 L0 -11" stroke="#7a5a22" stroke-width="1"/><circle cx="0" cy="-11" r="1.3" fill="#7a5a22"/><rect x="-5.5" y="-23" width="11" height="8" rx="1.5" fill="#1a1d2b"/><rect x="-6.5" y="-26" width="13" height="3.5" fill="#d9b25f"/><rect x="-6.5" y="-74" width="13" height="48.5" rx="5" fill="#1c2340"/><rect x="-6.5" y="-70" width="13" height="2.5" fill="#d9b25f"/><rect x="3" y="-68" width="2.2" height="26" rx="1.1" fill="#d9b25f"/><rect x="-4.5" y="-72" width="2.5" height="44" rx="1.2" fill="#fff" opacity=".18"/></g><g fill="url(#glv)" stroke="#c4ad93" stroke-width="1.1" stroke-linejoin="round"> <path d="M60 126 C50 134 40 146 30 158 C26 164 31 170 36 166 C46 156 56 146 70 138 Z"/></g><g stroke="#d6c3ab" stroke-width=".9" fill="none" stroke-linecap="round"><path d="M74 128 q7 -2 13 2"/><path d="M84 142 q7 -1 12 3"/><path d="M33 162 q2 2 5 1"/></g><g transform="translate(101 208) rotate(-38)"> <path d="M-22 -5 Q-18.5 -11 -15 -5 Q-11.5 -11 -8 -5 Q-4.5 -11 -1 -5 Q2.5 -11 6 -5 Q9.5 -11 13 -5 Q16.5 -11 20 -5 L21 6 L-22 6 Z" fill="#fff6fa" stroke="#e8a9c6" stroke-width=".8"/> <path d="M-20 1 h39" stroke="#e8a9c6" stroke-width=".6"/> <g fill="#E71C7C" opacity=".35"><circle cx="-18" cy="-2" r="1"/><circle cx="-11" cy="-2" r="1"/><circle cx="-4" cy="-2" r="1"/><circle cx="3" cy="-2" r="1"/><circle cx="10" cy="-2" r="1"/><circle cx="17" cy="-2" r="1"/></g> <g fill="#fff" stroke="#d6c4b2" stroke-width=".5"><circle cx="-19" cy="9" r="2.2"/><circle cx="-14.5" cy="9.4" r="2.2"/><circle cx="-10" cy="9.6" r="2.2"/><circle cx="-5.5" cy="9.7" r="2.2"/><circle cx="-1" cy="9.7" r="2.2"/><circle cx="3.5" cy="9.6" r="2.2"/><circle cx="8" cy="9.4" r="2.2"/><circle cx="12.5" cy="9.1" r="2.2"/><circle cx="17" cy="8.7" r="2.2"/></g></g></svg></i></span><i class="blot"></i>`}}
+{const m=String(A.mois||"").trim();let tt=(A.titre??"La gazette de").trim();if(m&&/\sde$/i.test(tt)&&/^[aeiouyàâéèêîôûh]/i.test(m))tt=tt.slice(0,-2)+"d’";{const full=tt+(!m||/['’]$/.test(tt)?"":" ")+m;const h=$("#mTitle");h.setAttribute("aria-label",full);h.innerHTML=`<span class="wr"><span class="ln">${e(full)}</span><i class="pen" aria-hidden="true"><img src="https://louehl.github.io/LadyMarketing_gazette/main-lady.webp" alt=""></i></span><i class="blot"></i>`}}
 ["#mSur","#mMention"].forEach(s=>{if(!$(s).textContent.trim())$(s).hidden=true});
 $("#openBtn").textContent=A.bouton||"Ouvrir la gazette";$("#mMention").textContent=A.mention||"";
 $("#hIni").textContent=A.initiales||"LM";$("#hName").textContent=A.chroniqueuse||"";$("#hMois").textContent="· "+(A.mois||"");
