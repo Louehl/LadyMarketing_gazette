@@ -368,6 +368,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .cov-sub{font:italic 600 17px "Playfair Display",serif;color:#9a7b4f;margin:0!important}
 .cov .ill.ink{width:min(300px,90%);height:auto;max-height:118px;margin:2px auto}
 .cov-txt{text-align:left;font-size:15.5px;line-height:1.6;color:#2b3148;max-width:52ch;display:grid;gap:8px}
+.flow{display:grid;gap:10px}
+.pc>.sigx,.pc .cov-sig{align-self:flex-end}
 .cov-sig{align-self:flex-end;font:400 26px/1 "Pinyon Script","Great Vibes",cursive;color:#1c2340;margin:6px 4px 0!important}
 .ill.ink{display:block}
 
@@ -433,6 +435,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="stage" aria-label="La gazette">
   <div class="bk-top"><span class="av" id="hIni"></span><span><span id="hName"></span> <small id="hMois"></small></span><span class="sp"></span><span id="folio"></span><button id="close" type="button" aria-label="Refermer la gazette">✕</button></div>
   <div class="book" id="book"><div class="pg pg-l" id="pl"></div><div class="pg pg-r" id="pr"></div></div>
+  <div class="book single" id="meas" aria-hidden="true" style="position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none"><div class="pg pg-r"></div></div>
   <div class="bk-nav"><button id="prev" type="button">‹ Page précédente</button><button id="next" type="button">Page suivante ›</button></div>
 </section>
 <script>
@@ -459,12 +462,12 @@ const R={
  couverture:s=>{const m=String((D.accueil||{}).mois||"").trim();let tt=((D.accueil||{}).titre??"La gazette de").trim();if(m&&/\sde$/i.test(tt)&&/^[aeiouyàâéèêîôûh]/i.test(m))tt=tt.slice(0,-2)+"d’";const full=(tt+(!m||/['’]$/.test(tt)?"":" ")+m).trim();
  const w=full.split(" "),cut=w.length>2?2:1,l1=w.slice(0,cut).join(" "),l2=w.slice(cut).join(" ");
  const ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":(ILL[ik]||"");
- return[{auto:1,html:`<div class="cov"><p class="plume" aria-label="${e(full)}"><span class="ln" style="--d:1.5s;--w:.3s">${e(l1)}</span>${l2?`<span class="ln" style="--d:1.7s;--w:1.8s;padding-left:.6em">${e(l2)}<i class="blot"></i></span>`:""}</p>
+ return[{auto:1,flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov"><p class="plume" aria-label="${e(full)}"><span class="ln" style="--d:1.5s;--w:.3s">${e(l1)}</span>${l2?`<span class="ln" style="--d:1.7s;--w:1.8s;padding-left:.6em">${e(l2)}<i class="blot"></i></span>`:""}</p>
  <svg class="flour" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g><circle cx="120" cy="20" r="1.8" fill="#E71C7C"/></svg>
- ${s.titre2?`<p class="cov-sub">${e(s.titre2)}</p>`:""}${ill}<div class="cov-txt">${paras(s.texte)}</div>${s.signature?`<p class="cov-sig">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`,
+ ${s.titre2?`<p class="cov-sub">${e(s.titre2)}</p>`:""}${ill}<div class="cov-txt flow">${paras(s.texte)}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`,
   init:el=>{const p=el.querySelector(".plume");if(p)requestAnimationFrame(()=>p.classList.add("write"))}}]},
 
- texte:s=>[{auto:1,html:`${kick(s)}${h2(s)}${paras(s.texte)}<div class="grow"></div>${s.signature?`<p class="sig">${e(s.signature)}</p>`:""}`}],
+ texte:s=>[{auto:1,flow:1,kick:s.kicker||s.titre||"",html:`${kick(s)}${h2(s)}<div class="flow">${paras(s.texte)}</div><div class="grow"></div>${s.signature?`<p class="sig sigx">${e(s.signature)}</p>`:""}`}],
  chiffres:s=>{const a=+s.chiffre1||0,b=+s.chiffre2||0,pc=a+b?Math.round(a/(a+b)*100):0,two=s.label2||b;return[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="nums"><div><div class="num" data-count="${a}">0</div>${e(s.label1)}</div>${two?`<div><div class="num dim" data-count="${b}">0</div>${e(s.label2)}</div>`:""}</div>${s.donut&&two&&a+b?`<div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="5"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.3s"/></svg><div><span class="pct">0 %</span><small>${e(s.donutLabel)}</small></div></div>`:""}<div class="grow"></div>${paras(s.texte)}`,
   init:el=>{countUp(el);const arc=$(".arc",el);if(arc)setTimeout(()=>{arc.setAttribute("stroke-dasharray",pc+" "+(100-pc));$(".pct",el).textContent=pc+" %"},50)}}]},
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${e(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
@@ -514,13 +517,29 @@ $("#mSur").textContent=A.surtitre||"";$("#mEd").textContent="Édition de "+(A.mo
 $("#openBtn").textContent=A.bouton||"Ouvrir la gazette";$("#mMention").textContent=A.mention||"";
 $("#hIni").textContent=A.initiales||"LM";$("#hName").textContent=A.chroniqueuse||"";$("#hMois").textContent="· "+(A.mois||"");
 const P=[],starts=[];
-(D.stories||[]).forEach(st=>{starts.push(P.length);const r=R[st.type];if(!r)return;r(st).forEach(sl=>P.push(sl))});
+(D.stories||[]).forEach((st,si)=>{const r=R[st.type];if(!r)return;r(st).forEach(sl=>P.push({...sl,si}))});
 const PV=D.__preview,RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk=html=>{const d=document.createElement("div");d.className="pc dark bg-blanc";d.innerHTML=html;return d};
 const SEAL=$(".env .seal").getAttribute("src"),TIT=$("#mTitle").textContent;
 const GARDE={el:mk(`<div class="garde"><img src="${SEAL}" alt=""><p class="cal">${e(TIT)}</p><span class="rule"></span><p class="small">Les chroniques de ${e(A.chroniqueuse||"Lady Marketing")}</p></div>`)};
 const FINP={el:mk(`<div class="garde"><img src="${SEAL}" alt="" style="width:80px;opacity:.55"><p class="small">Fin de l'édition</p></div>`)};
-const pages=P.map(p=>({el:mk(p.html),init:p.init,done:false}));
+let pages=[];
+function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];starts.length=0;let last=-1;
+ P.forEach(p=>{if(p.si!==last){starts[p.si]=pages.length;last=p.si}
+  const first={el:mk(p.html),init:p.init,done:false};pages.push(first);if(!p.flow)return;
+  let cur=first;
+  for(let g=0;g<10;g++){slot.textContent="";slot.appendChild(cur.el);const fl=cur.el.querySelector(".flow");if(!fl)break;
+   const moved=[];while(cur.el.scrollHeight>cur.el.clientHeight+2&&fl.children.length>1){const c=fl.lastElementChild;moved.unshift(c);c.remove()}
+   if(!moved.length)break;
+   {const c=moved[0];if(!c.querySelector("br")){const ss=c.textContent.match(/[^.!?…]+[.!?…]+["»”\s]*|[^.!?…]+$/g)||[];if(ss.length>1){const part=document.createElement("p");fl.appendChild(part);let k=0;
+    while(k<ss.length){part.textContent+=ss[k];if(cur.el.scrollHeight>cur.el.clientHeight+2){part.textContent=part.textContent.slice(0,part.textContent.length-ss[k].length);break}k++}
+    if(k===0)part.remove();else{part.textContent=part.textContent.trim();c.textContent=ss.slice(k).join("").trim();if(!c.textContent)moved.shift()}}}}
+   if(!moved.length)break;
+   const nx={el:mk(`<span class="kick">${e(p.kick?p.kick+" (suite)":"Suite")}</span><div class="flow"></div><div class="grow"></div>`),done:true};
+   const nf=nx.el.querySelector(".flow");moved.forEach(m=>nf.appendChild(m));
+   const sig=cur.el.querySelector(".sigx");if(sig)nx.el.appendChild(sig);
+   pages.push(nx);cur=nx}
+  slot.textContent=""})}
 const book=$("#book"),pl=$("#pl"),pr=$("#pr");
 let single=false,pos=0,busy=false;
 const nSp=()=>1+Math.ceil(Math.max(pages.length-1,0)/2);
@@ -537,7 +556,7 @@ function render(){if(single)put(pr,pages[pos],pos+1);else{put(pl,...L_(pos));put
 function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=true;book.classList.toggle("single",single);
  const avH=Math.max(320,H-130);let pw,ph;
  if(single){pw=Math.min(W<820?460:600,W-24);ph=Math.min(avH,Math.round(pw*(W<820?1.5:1.36)))}else{pw=Math.min(540,Math.floor((W-80)/2));ph=Math.min(avH,Math.round(pw*1.4))}
- book.style.setProperty("--pw",pw+"px");book.style.setProperty("--ph",ph+"px");
+ const changed=book.style.getPropertyValue("--pw")!==pw+"px"||book.style.getPropertyValue("--ph")!==ph+"px";[book,$("#meas")].forEach(x=>{x.style.setProperty("--pw",pw+"px");x.style.setProperty("--ph",ph+"px")});if(changed&&!busy){const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render();return}
  if(was!==single){pos=single?cp:spOf(cp);render()}}
 const ghost=(pg,num,side)=>{const s=document.createElement("div");s.className="pg "+side;if(pg){const c=pg.el.cloneNode(true);s.appendChild(c);if(num){const f=document.createElement("span");f.className="folio";f.textContent=num;s.appendChild(f)}}return s};
 function turn(dir){const np=pos+dir;if(busy||np<0||np>lastPos())return;
@@ -562,7 +581,9 @@ book.addEventListener("pointerdown",ev=>{if(ev.target.closest("button,input,a,te
 book.addEventListener("pointerup",ev=>{if(sx===null)return;const dx=ev.clientX-sx;sx=null;if(Math.abs(dx)>45)turn(dx<0?1:-1)});
 book.addEventListener("pointercancel",()=>sx=null);
 document.addEventListener("keydown",ev=>{if(!$("#stage").classList.contains("on"))return;if(ev.target.closest&&ev.target.closest("input,textarea"))return;if(ev.key==="ArrowRight")turn(1);if(ev.key==="ArrowLeft")turn(-1);if(ev.key==="Escape")closeG()});
-addEventListener("resize",layout);layout();render();
+function pageStory(i){let s=-1;starts.forEach((v,k)=>{if(v!==undefined&&v<=i)s=k});return s}
+let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(layout,150)});layout();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(busy)return;const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()});
 let opening=false;
 function openG(){if(opening)return;opening=true;$("#mail").classList.add("open");$("#openBtn").classList.remove("pulse");setTimeout(()=>{$("#mail").classList.add("gone");$("#stage").classList.add("on");go(0)},RED?50:1500)}
 function closeG(){$("#stage").classList.remove("on");$("#mail").classList.remove("gone","open");$("#openBtn").classList.add("pulse");opening=false}
