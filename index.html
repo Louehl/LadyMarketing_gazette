@@ -6,7 +6,7 @@
 <title>La Gazette de Mieux Assuré</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23E71C7C%27/%3E%3Crect x=%2712%27 y=%2718%27 width=%2740%27 height=%2728%27 rx=%274%27 fill=%27%23fff%27/%3E%3Cpath d=%27M12 20l20 14 20-14%27 fill=%27none%27 stroke=%27%23E71C7C%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600;1,700&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600;1,700&family=Great+Vibes&family=Pinyon+Script&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#E71C7C;--navy:#2D3F58;--mist:#D5DAE3;--blush:#FCE7F0;--deep:#1c283a}
 *{box-sizing:border-box;min-width:0}
@@ -361,6 +361,75 @@ blockquote.pull::before{content:"“";position:absolute;left:2px;top:-6px;font:7
 @media(max-width:520px){.garde .cal2{font-size:40px!important}.garde .cal{font-size:28px!important}.garde .g-seal{width:120px!important}.cov .ill.ink{max-height:78px}.cov-txt{font-size:14.5px;line-height:1.5}.cov{gap:6px}#stage{padding:8px}.pc{padding:26px 20px 44px}.pg-r .pc{padding-left:22px}}
 @media(max-width:520px){.side{display:none}.story{border-radius:0;height:100dvh;width:100vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== DA MIEUX ASSURÉ (moderne) ===== */
+:root{--beige:#F1E8E2;--LS:"League Spartan",Dubai,Rubik,system-ui,sans-serif}
+#stage{background:#f7f4f2}
+.book:not(.single) .pg,.lf>.pg,.book.single .pg-r{background-color:#fff!important;background-image:none!important}
+.book:not(.single)::before{background:#eceef2;box-shadow:0 1px 0 #e2e5eb,0 3px 0 #f4f5f8,0 4px 0 #dde1e7}
+.book.single::before,.book.single::after{background:#eef0f4;box-shadow:0 1px 2px rgba(45,63,88,.08),0 10px 24px -14px rgba(45,63,88,.25)}
+.book.single .pg-r{box-shadow:0 1px 2px rgba(45,63,88,.1),0 26px 40px -22px rgba(45,63,88,.35)!important}
+.book.single .pg-r::after{display:none}
+.pc{color:#4a5468}
+.cov-txt,.flow,.vx-txt{color:#4a5468!important}
+.pc strong.pk{color:#E71C7C;font-weight:700}
+.pc em{color:var(--navy)}
+.flow p.salut{font:700 25px/1.15 var(--LS)!important;color:#E71C7C!important;letter-spacing:-.01em;margin:0 0 2px!important}
+.flow p.lettrine::first-letter{font:900 3.5em/.78 var(--LS)!important;color:#E71C7C;margin:.07em .1em 0 0;text-shadow:.05em .05em 0 #F1E8E2}
+.pc .kick{display:block!important;align-self:stretch!important;text-align:center;background:#F1E8E2!important;color:#E71C7C!important;font:800 21px/1 var(--LS)!important;letter-spacing:0;padding:11px 14px 8px!important;border:0!important;border-radius:10px!important}
+.pc h2{font-family:var(--LS)!important;color:#E71C7C}
+.pc .sticker{background:#fff;border:2px solid #F1E8E2;border-radius:16px;box-shadow:0 14px 30px -24px rgba(45,63,88,.45)}
+.pc .sticker .q{font:800 18px/1.15 var(--LS)!important;color:var(--navy)}
+.pc .opt{background:#F1E8E2;color:var(--navy);transition:background .25s,transform .2s}
+.pc .opt:hover{transform:translateX(3px);background:#f7d9e6}
+.pc .opt.sel{background:var(--pink);color:#fff}
+.opt .em{display:inline-grid;place-items:center;width:1.5em}
+.lady{background:var(--navy)}
+.tease{font:700 15px/1 var(--LS)!important;color:#E71C7C!important}
+.tease span{font-family:var(--LS)!important}
+.cov-sig,.pc .sig{font:italic 700 18px/1.2 Dubai,Rubik,system-ui,sans-serif!important;color:#E71C7C!important}
+.pc .hint{font-family:var(--LS);font-weight:600;color:#8a93a5}
+blockquote.pull{font:800 22px/1.25 var(--LS)!important;color:#E71C7C!important;background:#F1E8E2;border:0!important;border-radius:12px;padding:14px 16px 12px 44px!important}
+blockquote.pull::before{font:900 52px/1 var(--LS)!important;color:#fff!important;top:4px!important;left:10px!important}
+/* emojis 3D */
+img.e3{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em;margin:0 .04em;object-fit:contain}
+.pc.reveal img.e3{animation:e3pop .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i,0) * 140ms + .9s)}
+@keyframes e3pop{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}
+.opt img.e3{width:1.5em;height:1.5em;vertical-align:middle}
+.ill3{position:relative;display:grid;place-items:center;height:118px;margin:2px 0 6px}
+.ill3-bg{position:absolute;width:112px;height:112px;border-radius:50%;background:#F1E8E2}
+img.ill3d{position:relative;width:104px;height:104px;object-fit:contain;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(45,63,88,.18))}
+.pc.reveal .ill3{animation:e3pop .8s cubic-bezier(.2,1.5,.4,1) .15s both}
+/* page de garde */
+.garde.gm{margin:0;height:100%;display:flex;flex-direction:column;gap:22px;justify-content:center;text-align:center}
+.gm-head{position:relative;overflow:hidden;background:#F1E8E2;border-radius:18px;padding:clamp(70px,20cqi,96px) 18px 42px}
+.gm-band{position:absolute;left:0;right:0;bottom:0;height:16px;background:#E71C7C}
+.gm-conf{position:absolute;inset:0;pointer-events:none}
+.gm-conf i{position:absolute;top:-12px;left:var(--x);width:7px;height:12px;border-radius:2px;background:var(--c);transform:rotate(var(--r));animation:conf var(--t) linear var(--d) infinite;opacity:.9}
+.gm-conf i:nth-child(3n){width:9px;height:6px}
+@keyframes conf{0%{transform:translateY(0) rotate(var(--r))}100%{transform:translateY(330px) rotate(calc(var(--r) + 540deg))}}
+.gm-t{position:relative;margin:0;display:flex;flex-direction:column;font:900 clamp(34px,10.5cqi,58px)/.95 var(--LS);color:#E71C7C;text-transform:uppercase;letter-spacing:-.01em}
+.gm-m{position:relative;margin:8px 0 0!important;font:800 clamp(16px,4.4cqi,22px)/1 var(--LS);color:#E71C7C;text-transform:uppercase;letter-spacing:.04em}
+img.gm-i{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(120,80,20,.2))}
+img.gm-i1{width:clamp(54px,15cqi,78px);right:7%;top:12px;animation:float 4.8s ease-in-out infinite}
+img.gm-i2{width:clamp(50px,14cqi,72px);left:7%;top:14px;animation:float 5.6s ease-in-out -2s infinite;transform-origin:center}
+.gm-foot{display:flex;flex-direction:column;align-items:center;gap:2px}
+img.gm-l{width:74px;height:74px;object-fit:contain;margin-bottom:6px;animation:float 5s ease-in-out infinite}
+.gm-chr{margin:0!important;font:600 16px/1 var(--LS);color:var(--navy);letter-spacing:.06em;text-transform:uppercase}
+.gm-lm{margin:2px 0 8px!important;font:900 clamp(30px,8cqi,40px)/1 var(--LS);color:var(--navy)}
+.g-pill{font:700 15px/1 var(--LS)!important;padding:10px 18px 8px!important;border-radius:10px!important;background:var(--navy)!important}
+.pc.reveal .gm-t span{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.pc.reveal .gm-t span+span{animation-delay:.15s}
+.pc.reveal .gm-m{animation:rise .8s cubic-bezier(.2,.8,.2,1) .3s both}
+.pc.reveal .gm-foot>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:.5s}
+/* vœux */
+.vx-ill{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:96px}
+img.vx-i{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(120,80,20,.2))}
+.pc.reveal img.vx-i1{animation:e3pop .7s cubic-bezier(.2,1.5,.4,1) .2s both,float 4.4s ease-in-out 1s infinite}
+.pc.reveal img.vx-i2{animation:e3pop .7s cubic-bezier(.2,1.5,.4,1) .35s both,float 5.2s ease-in-out 1.2s infinite}
+.vx-t{font:800 clamp(24px,5.4cqi,34px)/1 var(--LS)!important;color:var(--navy)!important;text-transform:uppercase;letter-spacing:.04em;margin-top:8px!important}
+.vx-y{font:900 clamp(84px,21cqi,136px)/.9 var(--LS)!important;background:linear-gradient(100deg,#b07a1e 0%,#f6d77a 22%,#c9972f 42%,#fff1bf 52%,#c9972f 64%,#e9b949 100%) 0 0/220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 5px 6px rgba(150,100,20,.3));padding-top:.08em}
+.vx-bar{display:block;width:70px;height:6px;border-radius:9px;background:#E71C7C;margin:10px 0 8px}
+.vx-hint{font:700 14px var(--LS)!important;color:#E71C7C!important}
 </style>
 </head>
 <body class="loading">
@@ -394,11 +463,16 @@ const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouv
 function boot(D){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const e=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const PIC={"oeil": "<path d=\"M4 20 C12 9 28 9 36 20 C28 31 12 31 4 20 Z\"/><circle cx=\"20\" cy=\"20\" r=\"5.5\"/><path d=\"M19 18.5 l2 0\"/>", "plume": "<path d=\"M8 34 C13 23 22 13 34 5 C33 16 24 26 12 30 Z\"/><path d=\"M8 34 L21 20\"/><path d=\"M18 25 l4 3 M23 19 l4 3\"/>", "coeur": "<path d=\"M20 33 C8 25 4 18 7 12 C10 7 17 8 20 13 C23 8 30 7 33 12 C36 18 32 25 20 33 Z\"/>", "etoile": "<path d=\"M20 4 L23 16 L35 20 L23 24 L20 36 L17 24 L5 20 L17 16 Z\"/>", "coupe": "<path d=\"M11 6 C11 18 16 22 20 22 C24 22 29 18 29 6 Z\"/><path d=\"M20 22 L20 33 M13 34 L27 34\"/><path d=\"M13 12 C17 14 23 14 27 12\"/>", "cloche": "<path d=\"M20 7 C12 7 10 15 10 22 L7 28 L33 28 L30 22 C30 15 28 7 20 7 Z\"/><path d=\"M17 31 C17 35 23 35 23 31\"/><path d=\"M20 3 L20 7\"/>", "loupe": "<circle cx=\"17\" cy=\"17\" r=\"10\"/><path d=\"M24.5 24.5 L35 35\"/><path d=\"M12 14 C13 11 15 10 17 10\"/>", "secret": "<circle cx=\"20\" cy=\"15\" r=\"5.5\"/><path d=\"M17.5 20 L15 32 L25 32 L22.5 20\"/>", "cadeau": "<rect x=\"7\" y=\"16\" width=\"26\" height=\"18\" rx=\"2\"/><path d=\"M5 11 h30 v5 h-30 Z M20 11 V34\"/><path d=\"M20 11 C14 4 8 8 14 11 M20 11 C26 4 32 8 26 11\"/>", "couronne": "<path d=\"M6 30 L8 12 L15 20 L20 8 L25 20 L32 12 L34 30 Z\"/><path d=\"M6 34 L34 34\"/>", "lettre": "<rect x=\"5\" y=\"10\" width=\"30\" height=\"21\" rx=\"2\"/><path d=\"M5 11 L20 23 L35 11\"/>", "cafe": "<path d=\"M8 16 L10 31 C10 33 12 34 14 34 L24 34 C26 34 28 33 28 31 L30 16 Z\"/><path d=\"M30 19 C36 19 36 27 29 27\"/><path d=\"M15 12 C13 9 17 7 15 4 M21 12 C19 9 23 7 21 4\"/>", "gateau": "<rect x=\"8\" y=\"20\" width=\"24\" height=\"13\" rx=\"2\"/><path d=\"M8 25 C12 28 16 22 20 25 C24 28 28 22 32 25\"/><path d=\"M20 20 V13\"/><path d=\"M20 13 C17 10 19 7 20 5 C21 7 23 10 20 13 Z\"/>", "fete": "<path d=\"M8 34 L16 12 L28 26 Z\"/><path d=\"M12 24 L20 28 M14 18 L24 23\"/><path d=\"M26 8 l2 4 M33 12 l-4 2 M31 20 l3 1\"/>"};const EMO={"👀": "oeil", "🪶": "plume", "❤️": "coeur", "❤": "coeur", "💖": "coeur", "💕": "coeur", "✨": "etoile", "⭐": "etoile", "🥂": "coupe", "🍾": "coupe", "🍷": "coupe", "🔔": "cloche", "🔍": "loupe", "🔎": "loupe", "🤫": "secret", "🔒": "secret", "🎁": "cadeau", "👑": "couronne", "✉️": "lettre", "💌": "lettre", "☕": "cafe", "🎂": "gateau", "🎉": "fete", "🎊": "fete"};
-const pic=n=>PIC[n]?`<svg class="pic ink" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#E71C7C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#skt)">${PIC[n]}</g></svg>`:"";
+const PIC={"oeil": "<path d=\"M4 20 C12 9 28 9 36 20 C28 31 12 31 4 20 Z\"/><circle cx=\"20\" cy=\"20\" r=\"5.5\"/><path d=\"M19 18.5 l2 0\"/>", "plume": "<path d=\"M8 34 C13 23 22 13 34 5 C33 16 24 26 12 30 Z\"/><path d=\"M8 34 L21 20\"/><path d=\"M18 25 l4 3 M23 19 l4 3\"/>", "coeur": "<path d=\"M20 33 C8 25 4 18 7 12 C10 7 17 8 20 13 C23 8 30 7 33 12 C36 18 32 25 20 33 Z\"/>", "etoile": "<path d=\"M20 4 L23 16 L35 20 L23 24 L20 36 L17 24 L5 20 L17 16 Z\"/>", "coupe": "<path d=\"M11 6 C11 18 16 22 20 22 C24 22 29 18 29 6 Z\"/><path d=\"M20 22 L20 33 M13 34 L27 34\"/><path d=\"M13 12 C17 14 23 14 27 12\"/>", "cloche": "<path d=\"M20 7 C12 7 10 15 10 22 L7 28 L33 28 L30 22 C30 15 28 7 20 7 Z\"/><path d=\"M17 31 C17 35 23 35 23 31\"/><path d=\"M20 3 L20 7\"/>", "loupe": "<circle cx=\"17\" cy=\"17\" r=\"10\"/><path d=\"M24.5 24.5 L35 35\"/><path d=\"M12 14 C13 11 15 10 17 10\"/>", "secret": "<circle cx=\"20\" cy=\"15\" r=\"5.5\"/><path d=\"M17.5 20 L15 32 L25 32 L22.5 20\"/>", "cadeau": "<rect x=\"7\" y=\"16\" width=\"26\" height=\"18\" rx=\"2\"/><path d=\"M5 11 h30 v5 h-30 Z M20 11 V34\"/><path d=\"M20 11 C14 4 8 8 14 11 M20 11 C26 4 32 8 26 11\"/>", "couronne": "<path d=\"M6 30 L8 12 L15 20 L20 8 L25 20 L32 12 L34 30 Z\"/><path d=\"M6 34 L34 34\"/>", "lettre": "<rect x=\"5\" y=\"10\" width=\"30\" height=\"21\" rx=\"2\"/><path d=\"M5 11 L20 23 L35 11\"/>", "cafe": "<path d=\"M8 16 L10 31 C10 33 12 34 14 34 L24 34 C26 34 28 33 28 31 L30 16 Z\"/><path d=\"M30 19 C36 19 36 27 29 27\"/><path d=\"M15 12 C13 9 17 7 15 4 M21 12 C19 9 23 7 21 4\"/>", "gateau": "<rect x=\"8\" y=\"20\" width=\"24\" height=\"13\" rx=\"2\"/><path d=\"M8 25 C12 28 16 22 20 25 C24 28 28 22 32 25\"/><path d=\"M20 20 V13\"/><path d=\"M20 13 C17 10 19 7 20 5 C21 7 23 10 20 13 Z\"/>", "fete": "<path d=\"M8 34 L16 12 L28 26 Z\"/><path d=\"M12 24 L20 28 M14 18 L24 23\"/><path d=\"M26 8 l2 4 M33 12 l-4 2 M31 20 l3 1\"/>"};const EMO={"👀":"oeil","🪶":"plume","❤️":"coeur","❤":"coeur","💖":"coeur2","💕":"coeur2","✨":"etoile","⭐":"star","🌟":"star","🥂":"coupe","🍾":"champ","🍷":"vin","🔔":"cloche","🔍":"loupe","🔎":"loupe","🤫":"secret","🔒":"cadenas","🎁":"cadeau","👑":"couronne","✉️":"lettre","💌":"lettre","☕":"cafe","🎂":"gateau","🎉":"fete","🎊":"confetti","🤔":"pensif","😏":"malin","🏆":"trophee","🎈":"ballon","📰":"journal","🖋️":"stylo","🖋":"stylo","😂":"rire","😉":"clin","🔥":"feu","🎯":"cible","🚀":"fusee","📅":"calendrier","🗓️":"calendrier","🌷":"tulipe","🐟":"poisson","🌸":"fleur","🎤":"micro","🏖️":"plage","🍦":"glace","🎒":"cartable","🎃":"citrouille","🍂":"feuille","🎄":"sapin","💝":"coeurruban"};
+const ROOT=(()=>{const L=location;if(L.protocol==="file:"||/github\.io$/.test(L.hostname))return L.pathname.replace(/studio\/[^/]*$/,"").replace(/[^/]*$/,"");return "https://louehl.github.io/LadyMarketing_gazette/"})();
+const E3=new Set(["oeil","plume","coeur","coeur2","etoile","star","coupe","champ","vin","cloche","loupe","secret","cadenas","cadeau","couronne","lettre","cafe","gateau","fete","confetti","pensif","malin","trophee","ballon","journal","stylo","rire","clin","feu","cible","fusee","calendrier","tulipe","poisson","fleur","micro","plage","glace","cartable","citrouille","feuille","sapin","coeurruban"]);
+const M3={janvier:"champ",fevrier:"coeurruban",mars:"tulipe",avril:"poisson",mai:"fleur",juin:"micro",juillet:"plage",aout:"glace",septembre:"cartable",octobre:"citrouille",novembre:"feuille",decembre:"sapin"};
+const e3=(k,c="e3")=>`<img class="${c}" src="${ROOT}e3d/${k}.webp" alt="" aria-hidden="true">`;
+const emo=x=>{const k=EMO[String(x||"").replace(/\uFE0F/g,"")]||EMO[x];return k&&E3.has(k)?e3(k):e(x)};
+const pic=n=>E3.has(n)?e3(n):PIC[n]?`<svg class="pic ink" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#E71C7C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#skt)">${PIC[n]}</g></svg>`:"";
 const EMO_RE=new RegExp("("+Object.keys(EMO).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","g");
-const fmt=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<strong class="pk">$1</strong>').replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,'$1<em>$2</em>').replace(EMO_RE,(m0,k)=>pic(EMO[k])).replace(/:([a-z]+):/g,(m0,k)=>PIC[k]?pic(k):m0);
-const paras=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{x=x.trim();if(/^-{3,}$/.test(x))return `<hr class="pb">`;const im=x.match(/^!\[([^\]]*)\]\(\s*((?:https?:\/\/|\.?\/?[\w-]+\/)?[^\s)"'<>]+)\s*\)$/);if(im){const [w,h]=(im[1].match(/\|(\d+)x(\d+)$/)||[0,0,0]).slice(1);const alt=im[1].replace(/\|\d+x\d+$/,"");return `<figure class="vis rv"><img src="${e(im[2])}" alt="${e(alt)}"${w?` width="${w}" height="${h}" style="aspect-ratio:${w}/${h}"`:""} loading="eager" decoding="async"></figure>`}if(/^>\s?/.test(x))return `<blockquote class="pull">${fmt(x.replace(/^>\s?/,"")).replace(/\n/g,"<br>")}</blockquote>`;return `<p>${fmt(x).replace(/\n/g,"<br>")}</p>`}).join("");
+const fmt=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<strong class="pk">$1</strong>').replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,'$1<em>$2</em>').replace(EMO_RE,(m0,k)=>pic(EMO[k])).replace(/:([a-z0-9]+):/g,(m0,k)=>PIC[k]||E3.has(k)?pic(k):m0);
+const paras=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{x=x.trim();if(/^-{3,}$/.test(x))return `<hr class="pb">`;const im=x.match(/^!\[([^\]]*)\]\(\s*((?:https?:\/\/|\.?\/?[\w-]+\/)?[^\s)"'<>]+)\s*\)$/);if(im){const [w,h]=(im[1].match(/\|(\d+)x(\d+)$/)||[0,0,0]).slice(1);const alt=im[1].replace(/\|\d+x\d+$/,"");return `<figure class="vis rv"><img src="${e(/^https?:/.test(im[2])?im[2]:ROOT+im[2].replace(/^\.?\//,""))}" alt="${e(alt)}"${w?` width="${w}" height="${h}" style="aspect-ratio:${w}/${h}"`:""} loading="eager" decoding="async"></figure>`}if(/^>\s?/.test(x))return `<blockquote class="pull">${fmt(x.replace(/^>\s?/,"")).replace(/\n/g,"<br>")}</blockquote>`;return `<p>${fmt(x).replace(/\n/g,"<br>")}</p>`}).join("");
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const BG={bleu:"#2D3F58",rose:"#E71C7C",roseclair:"#FCE7F0",gris:"#D5DAE3",nuit:"#1c283a",aurore:"",bonbon:"",defile:"",defileclair:"",blanc:"#ffffff"},LIGHT={roseclair:1,gris:1,bonbon:1,defileclair:1,blanc:1};
 const COLS=["#E71C7C","#2D3F58","#c3105f","#5f7594"];
@@ -427,12 +501,12 @@ function fireworks(c,el){const ctx=c.getContext("2d");let W=0,H=0,parts=[],raf=0
  el.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")on=false});
  el.addEventListener("click",ev=>{if(ev.target.closest("button,input,a"))return;const r=c.getBoundingClientRect();burst(ev.clientX-r.left,ev.clientY-r.top);if(!on){on=true;auto=0;clearTimeout(offT);offT=setTimeout(()=>on=false,6000)}})}
 const R={
- couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${ill}<div class="cov-txt flow">${paras(s.texte)}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
+ couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":(M3[ik]?`<div class="ill3"><span class="ill3-bg"></span>${e3(M3[ik],"ill3d")}</div>`:(ILL[ik]||""));return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${ill}<div class="cov-txt flow">${paras(s.texte)}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
 
  texte:s=>[{auto:1,flow:1,kick:s.kicker||s.titre||"",html:`${kick(s)}${h2(s)}<div class="flow">${paras(s.texte)}</div><div class="grow"></div>${s.signature?`<p class="sig sigx">${e(s.signature)}</p>`:""}`}],
  chiffres:s=>{const a=+s.chiffre1||0,b=+s.chiffre2||0,pc=a+b?Math.round(a/(a+b)*100):0,two=s.label2||b;return[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="nums"><div><div class="num" data-count="${a}">0</div>${e(s.label1)}</div>${two?`<div><div class="num dim" data-count="${b}">0</div>${e(s.label2)}</div>`:""}</div>${s.donut&&two&&a+b?`<div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="5"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.3s"/></svg><div><span class="pct">0 %</span><small>${e(s.donutLabel)}</small></div></div>`:""}<div class="grow"></div>${paras(s.texte)}`,
   init:el=>{countUp(el);const arc=$(".arc",el);if(arc)setTimeout(()=>{arc.setAttribute("stroke-dasharray",pc+" "+(100-pc));$(".pct",el).textContent=pc+" %"},50)}}]},
- sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${e(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
+ sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
  portraits:s=>{const L=s.personnes||[],n=Math.max(1,Math.ceil(L.length/3));return Array.from({length:n},(_,k)=>({auto:1,html:`${kick(s,n>1?` · ${k+1}/${n}`:"")}${k===0?h2(s):""}<div class="ppl">${L.slice(k*3,k*3+3).map((p,j)=>`<div class="pp">${av(p,k*3+j)}<div><h3>${e(p.civilite)} ${e(p.prenom)}</h3><p>${e(p.description)}</p>${p.anecdote?`<em>${e(p.anecdote)}</em>`:""}</div></div>`).join("")}</div>`}))},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -443,7 +517,7 @@ const R={
     const q=Q[order[qi]],good=+q.bonne||1,ans=[q.r1,q.r2,q.r3].map((t,i)=>({t,ok:i+1===good})).filter(a=>a.t),list=shuffle(ans);
     box.innerHTML=`<div class="bar2"><i style="width:${qi/order.length*100}%"></i></div><div class="q">${e(q.question)}</div>${list.map((a,i)=>`<button class="opt" data-i="${i}" type="button">${e(a.t)}</button>`).join("")}<p class="small" style="text-align:center;margin-top:8px">Question ${qi+1}/${order.length} · score ${sc}</p>`;
     $$(".opt",box).forEach(b=>b.onclick=()=>{const a=list[+b.dataset.i];if(a.ok)sc++;$$(".opt",box).forEach((x,i)=>{x.disabled=true;if(list[i].ok)x.classList.add("ok");else if(x===b)x.classList.add("ko")});setTimeout(()=>{qi++;show()},a.ok?650:1200)})};start()}}],
- enquete:s=>{const S=s.suspects||[];return[{html:`${kick(s)}${h2(s)}${s.consigne?`<p class="small">${e(s.consigne)}</p>`:""}<div class="sus">${S.map((x,i)=>`<button class="su" data-i="${i}" type="button"><span class="em">${e(x.emoji)}</span><b>${e(x.service)}</b>${e(x.surnom)}</button>`).join("")}</div><div class="testi"><span class="small">Aucun témoignage lu pour l'instant.</span></div><div class="grow"></div><button class="btn acc-b" type="button">${e(s.bouton||"J'accuse !")}</button><div class="out"></div>`,
+ enquete:s=>{const S=s.suspects||[];return[{html:`${kick(s)}${h2(s)}${s.consigne?`<p class="small">${e(s.consigne)}</p>`:""}<div class="sus">${S.map((x,i)=>`<button class="su" data-i="${i}" type="button"><span class="em">${emo(x.emoji)}</span><b>${e(x.service)}</b>${e(x.surnom)}</button>`).join("")}</div><div class="testi"><span class="small">Aucun témoignage lu pour l'instant.</span></div><div class="grow"></div><button class="btn acc-b" type="button">${e(s.bouton||"J'accuse !")}</button><div class="out"></div>`,
   init:el=>{let pick=-1,done=false;const G=Math.min(Math.max((+s.coupable||1)-1,0),Math.max(S.length-1,0));
    $$(".su",el).forEach(b=>b.onclick=()=>{if(done)return;$$(".su",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");pick=+b.dataset.i;$(".testi",el).innerHTML=`<b>${e(S[pick].surnom)} :</b> ${e(S[pick].temoignage)}`;$(".out",el).innerHTML=""});
    $(".acc-b",el).onclick=()=>{if(pick<0){$(".out",el).innerHTML=`<div class="lady">Choisissez d'abord un suspect, très cher lecteur.</div>`;return}if(done||!S.length)return;done=true;$$(".su",el)[G].classList.add("guilty");const ok=pick===G;$(".acc-b",el).style.display="none";$(".out",el).innerHTML=`<div class="lady"><b>${ok?"Bravo, fin limier !":"Raté…"}</b> Le coupable était ${e(S[G].surnom)}. ${e(ok?s.victoire:s.echec)}</div>`}}}]},
@@ -463,7 +537,7 @@ const R={
  potin:s=>[{html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="sticker"><div class="blur">${paras(s.texte)}</div></div><div class="grow"></div><button class="btn w rev" type="button" style="align-self:center">${e(s.bouton||"Lire le potin")}</button>`,
   init:el=>{$(".rev",el).onclick=ev=>{el.classList.add("unblur");ev.target.style.visibility="hidden"}}}],
  anniversaires:s=>[{auto:1,html:`${kick(s)}${h2(s)}${(s.personnes||[]).map(b=>`<div class="bd"><span>${e(b.nom)}</span><b>${e(b.date)}</b></div>`).join("")}${paras(s.texte)}`}],
- voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y">${e(s.annee||"")}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte)}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
+ voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<div class="vx-ill">${e3("champ","vx-i vx-i1")}${e3("coupe","vx-i vx-i2")}</div><p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y">${e(s.annee||"")}</p><span class="vx-bar"></span><div class="vx-txt">${paras(s.texte)}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
   init:el=>{const c=el.querySelector(".fw");if(!c)return;fireworks(c,el)}}],
  fin:s=>[{html:`${kick(s)}<div class="grow"></div>${h2(s)}${paras(s.texte)}${s.signature?`<p class="sig">${e(s.signature)}</p>`:""}<div class="grow"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn again" type="button">Revoir la gazette</button><button class="btn w shut" type="button">Refermer l'enveloppe</button></div>`,
   init:el=>{$(".again",el).onclick=()=>go(0);$(".shut",el).onclick=closeG}}]
@@ -488,7 +562,8 @@ const SEAL=$(".env .seal").getAttribute("src"),TIT=$("#mTitle").textContent;
 const CV=(D.stories||[]).find(x=>x.type==="couverture")||{};
 const GM=String(A.mois||"").trim(),GL1="La Gazette",GL2=GM?((/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de ")+GM):"";
 const GIK=CV.illu&&CV.illu!=="auto"?CV.illu:moisKey(GM),GILL=CV.illu==="aucune"?"":(ILL[GIK]||"");
-const GARDE={el:mk(`<div class="garde"><img class="g-seal" src="${SEAL}" alt=""><span class="g-rule"></span><p class="cal">Les chroniques de</p><p class="cal cal2">${e(A.chroniqueuse||"Lady Marketing")}</p><span class="g-rule"></span><span class="g-pill">Édition ${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</span></div>`)};
+const CONF=n=>Array.from({length:n},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${(i*0.53)%4}s;--t:${3.2+(i*0.71)%2.6}s;--r:${(i*47)%360}deg;--c:${["#e7b84a","#E71C7C","#f6d77a","#c9972f","#ff8cc0"][i%5]}"></i>`).join("");
+const GARDE={el:mk(`<div class="garde gm"><div class="gm-head"><div class="gm-conf" aria-hidden="true">${CONF(26)}</div>${M3[moisKey(GM)]?e3(M3[moisKey(GM)],"gm-i gm-i1"):""}${e3("fete","gm-i gm-i2")}<h1 class="gm-t"><span>La gazette</span><span>Mieux Assuré</span></h1><p class="gm-m">${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</p><span class="gm-band"></span></div><div class="gm-foot">${e3("lettre","gm-l")}<p class="gm-chr">Les chroniques de</p><p class="gm-lm">${e(A.chroniqueuse||"Lady Marketing")}</p><span class="g-pill">Édition ${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</span></div></div>`)};
 const FINP={el:mk(`<div class="garde"><img src="${SEAL}" alt="" style="width:80px;opacity:.55"><p class="small">Fin de l'édition</p></div>`)};
 let pages=[];
 function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE);
@@ -515,7 +590,7 @@ function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];star
      while(k<ss.length){part.innerHTML=ss.slice(0,k+1).join("");if(cur.el.scrollHeight>cur.el.clientHeight+2)break;k++}
      if(k===0)part.remove();else{part.innerHTML=ss.slice(0,k).join("").trim();c.innerHTML=ss.slice(k).join("").trim();c.classList.remove("lettrine","salut");if(!c.textContent.trim())moved.shift()}}}}
    if(!moved.length)break;
-   const nx={el:mk(`<span class="kick">${e(p.kick?p.kick+" (suite)":"Suite")}</span><div class="flow"></div><div class="grow"></div>`),done:true};
+   const nx={el:mk(`<div class="flow"></div><div class="grow"></div>`),done:true};
    const nf=nx.el.querySelector(".flow");moved.forEach(m=>nf.appendChild(m));
    const sig=cur.el.querySelector(".sigx");if(sig)nx.el.appendChild(sig);
    const hn=cur.el.querySelector(".hint");if(hn)hn.remove();cur.el.insertAdjacentHTML("beforeend",'<p class="tease" aria-hidden="true">Tournez vite la page… <span>→</span></p>');
