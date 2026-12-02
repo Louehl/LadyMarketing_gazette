@@ -361,6 +361,16 @@ blockquote.pull::before{content:"“";position:absolute;left:2px;top:-6px;font:7
 @media(max-width:520px){.garde .cal2{font-size:40px!important}.garde .cal{font-size:28px!important}.garde .g-seal{width:120px!important}.cov .ill.ink{max-height:78px}.cov-txt{font-size:14.5px;line-height:1.5}.cov{gap:6px}#stage{padding:8px}.pc{padding:26px 20px 44px}.pg-r .pc{padding-left:22px}}
 @media(max-width:520px){.side{display:none}.story{border-radius:0;height:100dvh;width:100vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== RESPIRATION DU TEXTE ===== */
+.cov-txt,.flow{line-height:1.75!important}
+.book:not(.single) .cov-txt{font-size:15px;line-height:1.75!important}
+.flow,.book:not(.single) .flow,.cov-txt{gap:18px!important}
+.book:not(.single) .pc{padding:40px 48px 58px!important}
+.book.single .pg-r .pc{padding:44px 34px 56px!important}
+.flow p.lettrine::first-letter{margin-right:.16em}
+.vis{margin:6px auto 2px!important;width:78%}.vis img{max-height:120px}
+.book:not(.single) .pc{padding:36px 48px 54px!important}
 </style>
 </head>
 <body class="loading">
@@ -495,7 +505,7 @@ function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];star
  P.forEach(p=>{if(p.si!==last){starts[p.si]=pages.length;last=p.si}
   if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
    slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
-   if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const pf=prev.el.querySelector(".flow");if(pf){let fs=parseFloat(getComputedStyle(pf).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>13.4){fs-=.3;pf.style.fontSize=fs+"px"}}}
+   if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const pf=prev.el.querySelector(".flow");if(pf){let fs=parseFloat(getComputedStyle(pf).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;pf.style.fontSize=fs+"px"}}}
    if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;slot.textContent="";return}
    box.remove();slot.textContent=""}
   const first={el:mk(p.html),init:p.init,done:false};pages.push(first);if(!p.flow)return;
@@ -503,7 +513,7 @@ function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];star
   let cur=first;
   for(let g=0;g<10;g++){slot.textContent="";slot.appendChild(cur.el);const fl=cur.el.querySelector(".flow");if(!fl)break;
    const moved=[];let hadPB=false;{const pb=fl.querySelector(".pb");if(pb){hadPB=true;let n=pb.nextElementSibling;while(n){const nx=n.nextElementSibling;moved.push(n);n.remove();n=nx}pb.remove()}}
-   if(!single){let fs=parseFloat(getComputedStyle(fl).fontSize)||15;while(cur.el.scrollHeight>cur.el.clientHeight+2&&fs>13.4){fs-=.3;fl.style.fontSize=fs+"px"}}
+   if(!single){let fs=parseFloat(getComputedStyle(fl).fontSize)||15;while(cur.el.scrollHeight>cur.el.clientHeight+2&&fs>14.3){fs-=.3;fl.style.fontSize=fs+"px"}}
    while(cur.el.scrollHeight>cur.el.clientHeight+2&&fl.children.length>1){const c=fl.lastElementChild;moved.unshift(c);c.remove()}
    if(moved.length===1&&!hadPB&&moved[0].textContent.trim().length<45&&fl.children.length>1){const c=fl.lastElementChild;moved.unshift(c);c.remove()}
    if(!moved.length)break;
