@@ -196,6 +196,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bg-blanc .su.guilty{background:var(--pink)}
 
 
+
+/* ===== LECTURE VIVANTE ===== */
+.pc.reveal .rv{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + .2s)}
+@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.pc mark.hl{color:inherit;padding:0 .08em;background:linear-gradient(104deg,rgba(231,28,124,0) .6%,rgba(231,28,124,.22) 3%,rgba(231,28,124,.26) 94%,rgba(231,28,124,0) 99%) no-repeat 0 62%/100% 58%;border-radius:.35em .2em .45em .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pc.reveal mark.hl{background-size:0% 58%;animation:hl 1s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i,0) * 140ms + .9s)}
+@keyframes hl{to{background-size:100% 58%}}
+.flow p.salut{font:400 30px/1.2 "Pinyon Script","Great Vibes",cursive;color:#1c2340;margin:0 0 -2px!important}
+.flow p.lettrine::first-letter{float:left;font:700 3.5em/.82 "Playfair Display",serif;color:#E71C7C;margin:.06em .12em 0 0;text-shadow:.03em .03em 0 #f6c9da}
+blockquote.pull{position:relative;margin:4px 0;padding:10px 6px 10px 38px;font:400 27px/1.2 "Pinyon Script","Great Vibes",cursive;color:#b8195f;border-top:1px solid #ead9c2;border-bottom:1px solid #ead9c2;text-align:left}
+blockquote.pull::before{content:"“";position:absolute;left:2px;top:-6px;font:700 56px/1 "Playfair Display",serif;color:#f2b8cc}
+.tease{position:absolute;right:30px;bottom:40px;margin:0!important;font:400 21px/1 "Pinyon Script","Great Vibes",cursive;color:#9a7b4f}
+.tease span{display:inline-block;font-family:"Playfair Display",serif;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.pc.reveal .rv,.pc.reveal mark.hl,.tease span{animation:none!important}.pc.reveal mark.hl{background-size:100% 58%}}
 /* ===== FEUILLE DE PAPIER ===== */
 .book.single{filter:none}
 .book.single::before,.book.single::after{content:"";position:absolute;inset:0;border-radius:4px;background:#f3ede1;box-shadow:0 1px 2px rgba(60,45,30,.12),0 10px 24px -14px rgba(60,45,30,.35)}
@@ -306,7 +321,8 @@ const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouv
 function boot(D){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const e=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const paras=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>`<p>${e(x.trim()).replace(/\n/g,"<br>")}</p>`).join("");
+const fmt=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<mark class="hl">$1</mark>').replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,'$1<em>$2</em>');
+const paras=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{x=x.trim();if(/^>\s?/.test(x))return `<blockquote class="pull">${fmt(x.replace(/^>\s?/,"")).replace(/\n/g,"<br>")}</blockquote>`;return `<p>${fmt(x).replace(/\n/g,"<br>")}</p>`}).join("");
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const BG={bleu:"#2D3F58",rose:"#E71C7C",roseclair:"#FCE7F0",gris:"#D5DAE3",nuit:"#1c283a",aurore:"",bonbon:"",defile:"",defileclair:"",blanc:"#ffffff"},LIGHT={roseclair:1,gris:1,bonbon:1,defileclair:1,blanc:1};
 const COLS=["#E71C7C","#2D3F58","#c3105f","#5f7594"];
@@ -387,17 +403,23 @@ let pages=[];
 function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];starts.length=0;let last=-1;
  P.forEach(p=>{if(p.si!==last){starts[p.si]=pages.length;last=p.si}
   const first={el:mk(p.html),init:p.init,done:false};pages.push(first);if(!p.flow)return;
+  {const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){ps[0].classList.add("salut");k=1}if(ps[k]&&ps[k].tagName==="P")ps[k].classList.add("lettrine")}}
   let cur=first;
   for(let g=0;g<10;g++){slot.textContent="";slot.appendChild(cur.el);const fl=cur.el.querySelector(".flow");if(!fl)break;
    const moved=[];while(cur.el.scrollHeight>cur.el.clientHeight+2&&fl.children.length>1){const c=fl.lastElementChild;moved.unshift(c);c.remove()}
    if(!moved.length)break;
-   {const c=moved[0];if(!c.querySelector("br")){const ss=c.textContent.match(/[^.!?…]+[.!?…]+["»”\s]*|[^.!?…]+$/g)||[];if(ss.length>1){const part=document.createElement("p");fl.appendChild(part);let k=0;
-    while(k<ss.length){part.textContent+=ss[k];if(cur.el.scrollHeight>cur.el.clientHeight+2){part.textContent=part.textContent.slice(0,part.textContent.length-ss[k].length);break}k++}
-    if(k===0)part.remove();else{part.textContent=part.textContent.trim();c.textContent=ss.slice(k).join("").trim();if(!c.textContent)moved.shift()}}}}
+   {const c=moved[0];if(c.tagName==="P"&&!c.querySelector("br")){const H=c.innerHTML,cuts=[];let d=0,inTag=false;
+    for(let x=0;x<H.length;x++){const ch=H[x];if(ch==="<"){inTag=true;if(H[x+1]==="/")d--;else if(!/^<(br|img)/i.test(H.slice(x,x+4)))d++;continue}if(ch===">"){inTag=false;continue}if(inTag||d>0)continue;
+     if(/[.!?…]/.test(ch)){let y=x+1;while(y<H.length&&/[»”"]/.test(H[y]))y++;if(H[y]===" "||y>=H.length)cuts.push(y)}}
+    const ss=[];let a=0;cuts.forEach(cu=>{ss.push(H.slice(a,cu));a=cu});if(a<H.length)ss.push(H.slice(a));
+    if(ss.length>1){const part=document.createElement("p");part.className=c.className;fl.appendChild(part);let k=0;
+     while(k<ss.length){part.innerHTML=ss.slice(0,k+1).join("");if(cur.el.scrollHeight>cur.el.clientHeight+2)break;k++}
+     if(k===0)part.remove();else{part.innerHTML=ss.slice(0,k).join("").trim();c.innerHTML=ss.slice(k).join("").trim();c.classList.remove("lettrine","salut");if(!c.textContent.trim())moved.shift()}}}}
    if(!moved.length)break;
    const nx={el:mk(`<span class="kick">${e(p.kick?p.kick+" (suite)":"Suite")}</span><div class="flow"></div><div class="grow"></div>`),done:true};
    const nf=nx.el.querySelector(".flow");moved.forEach(m=>nf.appendChild(m));
    const sig=cur.el.querySelector(".sigx");if(sig)nx.el.appendChild(sig);
+   const hn=cur.el.querySelector(".hint");if(hn)hn.remove();cur.el.insertAdjacentHTML("beforeend",'<p class="tease" aria-hidden="true">Tournez vite la page… <span>→</span></p>');
    pages.push(nx);cur=nx}
   slot.textContent=""})}
 const book=$("#book"),pl=$("#pl"),pr=$("#pr");
@@ -408,7 +430,7 @@ const curPage=()=>single?pos:Math.max(0,2*pos-1);
 const spOf=i=>Math.floor((i+1)/2);
 const L_=k=>k===0?[GARDE,0]:[pages[2*k-1],2*k];
 const R_=k=>pages[2*k]?[pages[2*k],2*k+1]:[FINP,0];
-function put(slot,pg,num){slot.textContent="";if(!pg)return;slot.appendChild(pg.el);if(num){const f=document.createElement("span");f.className="folio";f.textContent=num;slot.appendChild(f)}
+function put(slot,pg,num){slot.textContent="";if(!pg)return;slot.appendChild(pg.el);if(!pg.seen&&!PV&&!RED){pg.seen=true;const fl=pg.el.querySelector(".flow");const items=fl?[...fl.children]:[...pg.el.children].filter(c=>!c.classList.contains("folio"));items.forEach((c,i)=>{c.classList.add("rv");c.style.setProperty("--i",i)});pg.el.classList.add("reveal")}if(num){const f=document.createElement("span");f.className="folio";f.textContent=num;slot.appendChild(f)}
  if(pg.init&&!pg.done){pg.done=true;try{pg.init(pg.el)}catch(err){console.error(err)}}}
 function status(){$("#prev").disabled=pos===0;$("#next").disabled=pos>=lastPos();const n=pages.length;
  $("#folio").textContent=single?`${pos+1} / ${n}`:(pos===0?`1 / ${n}`:(2*pos+1>n?`${2*pos} / ${n}`:`${2*pos}–${2*pos+1} / ${n}`))}
