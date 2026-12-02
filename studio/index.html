@@ -403,7 +403,10 @@ hr.pb{display:none}
 @keyframes gold{to{background-position:-220% 0}}
 .vx .flour{width:min(220px,60%);margin:4px 0}
 .vx-txt{max-width:40ch;font-size:15.5px;line-height:1.55;color:#2b3148;display:grid;gap:8px}
-.vx .hint{margin-top:12px!important}
+.vx .hint{margin-top:10px!important}
+.vis{margin:16px 0 14px!important;text-align:center}.vis img{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(231,28,124,.18))}
+.pc.reveal .vis.rv{animation:visIn .9s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,.2s)}@keyframes visIn{from{opacity:0;transform:translateY(14px) rotate(-2deg) scale(.94)}to{opacity:1;transform:none}}
+.vx-hint{font:italic 600 14px "Playfair Display",Georgia,serif!important;color:#9a7b4f!important;opacity:1!important}
 .pc.reveal .vx-y{animation:pop 1s cubic-bezier(.2,1.4,.4,1) .3s both,gold 5s linear 1.3s infinite}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.pc.reveal blockquote.pull .w{animation:none!important;opacity:1;transform:none;filter:none}}
@@ -535,7 +538,7 @@ const PIC={"oeil": "<path d=\"M4 20 C12 9 28 9 36 20 C28 31 12 31 4 20 Z\"/><cir
 const pic=n=>PIC[n]?`<svg class="pic ink" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#E71C7C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#skt)">${PIC[n]}</g></svg>`:"";
 const EMO_RE=new RegExp("("+Object.keys(EMO).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","g");
 const fmt=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<strong class="pk">$1</strong>').replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,'$1<em>$2</em>').replace(EMO_RE,(m0,k)=>pic(EMO[k])).replace(/:([a-z]+):/g,(m0,k)=>PIC[k]?pic(k):m0);
-const paras=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{x=x.trim();if(/^-{3,}$/.test(x))return `<hr class="pb">`;if(/^>\s?/.test(x))return `<blockquote class="pull">${fmt(x.replace(/^>\s?/,"")).replace(/\n/g,"<br>")}</blockquote>`;return `<p>${fmt(x).replace(/\n/g,"<br>")}</p>`}).join("");
+const paras=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{x=x.trim();if(/^-{3,}$/.test(x))return `<hr class="pb">`;const im=x.match(/^!\[([^\]]*)\]\(\s*((?:https?:\/\/|\.?\/?[\w-]+\/)?[^\s)"'<>]+)\s*\)$/);if(im){const [w,h]=(im[1].match(/\|(\d+)x(\d+)$/)||[0,0,0]).slice(1);const alt=im[1].replace(/\|\d+x\d+$/,"");return `<figure class="vis rv"><img src="${e(im[2])}" alt="${e(alt)}"${w?` width="${w}" height="${h}" style="aspect-ratio:${w}/${h}"`:""} loading="eager" decoding="async"></figure>`}if(/^>\s?/.test(x))return `<blockquote class="pull">${fmt(x.replace(/^>\s?/,"")).replace(/\n/g,"<br>")}</blockquote>`;return `<p>${fmt(x).replace(/\n/g,"<br>")}</p>`}).join("");
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const BG={bleu:"#2D3F58",rose:"#E71C7C",roseclair:"#FCE7F0",gris:"#D5DAE3",nuit:"#1c283a",aurore:"",bonbon:"",defile:"",defileclair:"",blanc:"#ffffff"},LIGHT={roseclair:1,gris:1,bonbon:1,defileclair:1,blanc:1};
 const COLS=["#E71C7C","#2D3F58","#c3105f","#5f7594"];
@@ -547,12 +550,12 @@ const MOIS=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","se
 const moisKey=m=>{const k=String(m||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();return MOIS.find(x=>k.startsWith(x))||""};
 const av=(p,i)=>p.photo?`<img class="a" src="${e(p.photo)}" alt="">`:`<span class="a" style="background:${COLS[i%4]}">${e((p.prenom||"?").trim()[0]||"?")}</span>`;
 const countUp=el=>$$("[data-count]",el).forEach(n=>{const t=+n.dataset.count,t0=performance.now();const f=x=>{const k=Math.min(1,(x-t0)/1300);n.textContent=Math.round(t*(1-(1-k)**3)).toLocaleString("fr-FR");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
-function fireworks(c,el){const ctx=c.getContext("2d");let W=0,H=0,parts=[],raf=0,last=0,auto=0;const COL=["#E71C7C","#ff8cc0","#d9b25f","#f3d38a","#c3105f","#fff3c4"];
+function fireworks(c,el){const ctx=c.getContext("2d");let W=0,H=0,parts=[],raf=0,last=0,auto=0,on=false,offT;const COL=["#E71C7C","#ff8cc0","#d9b25f","#f3d38a","#c3105f","#fff3c4"];
  const size=()=>{const r=el.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
  const burst=(x,y)=>{const n=70+Math.random()*40|0,col=COL[Math.random()*COL.length|0],col2=COL[Math.random()*COL.length|0];for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,sp=1.8+Math.random()*3.2;parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,dec:.006+Math.random()*.009,col:Math.random()<.5?col:col2,r:1.6+Math.random()*2.2})}};
  const shoot=()=>{const x=W*(.18+Math.random()*.64),y=H*(.14+Math.random()*.34);parts.push({x,y:H,vx:0,vy:-(H-y)/34,life:1,dec:0,col:"#d9b25f",r:1.6,rocket:1,ty:y})};
  const step=t=>{raf=requestAnimationFrame(step);if(!el.isConnected||!W){return}ctx.clearRect(0,0,W,H);
-  if(t-last>(auto<8?420:1500)){last=t;auto++;shoot();if(auto<4||Math.random()<.35)shoot()}
+  if(on&&t-last>(auto<8?420:1500)){last=t;auto++;shoot();if(auto<4||Math.random()<.35)shoot()}
   parts=parts.filter(p=>p.life>0);
   for(const p of parts){if(p.rocket){p.y+=p.vy;ctx.fillStyle=p.col;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();if(p.y<=p.ty){p.life=0;burst(p.x,p.y)}continue}
    p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life-=p.dec;ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.6+p.life*.6),0,7);ctx.fill();
@@ -560,7 +563,9 @@ function fireworks(c,el){const ctx=c.getContext("2d");let W=0,H=0,parts=[],raf=0
   ctx.globalAlpha=1};
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  size();new ResizeObserver(size).observe(el);requestAnimationFrame(step);
- el.addEventListener("click",ev=>{if(ev.target.closest("button,input,a"))return;const r=c.getBoundingClientRect();burst(ev.clientX-r.left,ev.clientY-r.top);auto=0})}
+ el.addEventListener("pointerenter",ev=>{if(ev.pointerType==="mouse"){clearTimeout(offT);if(!on)auto=0;on=true}});
+ el.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")on=false});
+ el.addEventListener("click",ev=>{if(ev.target.closest("button,input,a"))return;const r=c.getBoundingClientRect();burst(ev.clientX-r.left,ev.clientY-r.top);if(!on){on=true;auto=0;clearTimeout(offT);offT=setTimeout(()=>on=false,6000)}})}
 const R={
  couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${ill}<div class="cov-txt flow">${paras(s.texte)}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
 
@@ -598,7 +603,7 @@ const R={
  potin:s=>[{html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="sticker"><div class="blur">${paras(s.texte)}</div></div><div class="grow"></div><button class="btn w rev" type="button" style="align-self:center">${e(s.bouton||"Lire le potin")}</button>`,
   init:el=>{$(".rev",el).onclick=ev=>{el.classList.add("unblur");ev.target.style.visibility="hidden"}}}],
  anniversaires:s=>[{auto:1,html:`${kick(s)}${h2(s)}${(s.personnes||[]).map(b=>`<div class="bd"><span>${e(b.nom)}</span><b>${e(b.date)}</b></div>`).join("")}${paras(s.texte)}`}],
- voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y">${e(s.annee||"")}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte)}</div></div>`,
+ voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y">${e(s.annee||"")}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte)}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
   init:el=>{const c=el.querySelector(".fw");if(!c)return;fireworks(c,el)}}],
  fin:s=>[{html:`${kick(s)}<div class="grow"></div>${h2(s)}${paras(s.texte)}${s.signature?`<p class="sig">${e(s.signature)}</p>`:""}<div class="grow"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn again" type="button">Revoir la gazette</button><button class="btn w shut" type="button">Refermer l'enveloppe</button></div>`,
   init:el=>{$(".again",el).onclick=()=>go(0);$(".shut",el).onclick=closeG}}]
@@ -629,7 +634,7 @@ let pages=[];
 function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE);
  P.forEach(p=>{if(p.si!==last){starts[p.si]=pages.length;last=p.si}
   if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
-   slot.textContent="";slot.appendChild(prev.el);const tz=prev.el.querySelector(".tease");prev.el.appendChild(box);
+   slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
    if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const pf=prev.el.querySelector(".flow");if(pf){let fs=parseFloat(getComputedStyle(pf).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>13.4){fs-=.3;pf.style.fontSize=fs+"px"}}}
    if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;slot.textContent="";return}
    box.remove();slot.textContent=""}
