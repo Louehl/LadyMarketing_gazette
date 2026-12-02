@@ -197,6 +197,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 
 
+
+.book:not(.single) .pg{background-color:#fbf7ee}
+.book:not(.single) .pg-l{border-radius:5px 0 0 5px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(to left,rgba(90,70,40,.18),rgba(90,70,40,0) 8%),radial-gradient(ellipse at 45% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
+.book:not(.single) .pg-r{border-radius:0 5px 5px 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(to right,rgba(90,70,40,.20),rgba(90,70,40,0) 8%),radial-gradient(ellipse at 55% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
+.book:not(.single)::before{content:"";position:absolute;inset:5px -6px -6px -6px;border-radius:7px;background:#ece3d2;box-shadow:0 1px 0 #ddd1bb,0 3px 0 #efe7d8,0 4px 0 #d9ccb4;z-index:-1}
+.book:not(.single) .pc{padding-top:40px;padding-bottom:56px}
+.book:not(.single) .lf>.pg{border-radius:0}
 /* ===== LECTURE VIVANTE ===== */
 .pc.reveal .rv{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + .2s)}
 @keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
@@ -397,7 +404,7 @@ const P=[],starts=[];
 const PV=D.__preview,RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk=html=>{const d=document.createElement("div");d.className="pc dark bg-blanc";d.innerHTML=html;return d};
 const SEAL=$(".env .seal").getAttribute("src"),TIT=$("#mTitle").textContent;
-const GARDE={el:mk(`<div class="garde"><img src="${SEAL}" alt=""><p class="cal">${e(TIT)}</p><span class="rule"></span><p class="small">Les chroniques de ${e(A.chroniqueuse||"Lady Marketing")}</p></div>`)};
+const GARDE={el:mk(`<div class="garde"><img src="${SEAL}" alt=""><span class="rule"></span><p class="cal" style="font-size:30px">Les chroniques de</p><p class="cal" style="margin-top:-6px">${e(A.chroniqueuse||"Lady Marketing")}</p><span class="rule"></span><p class="small" style="font-style:italic;color:#9a7b4f">Édition ${/^[aeiouyéè]/i.test(A.mois||"")?"d’":"de "}${e(A.mois||"")}</p></div>`)};
 const FINP={el:mk(`<div class="garde"><img src="${SEAL}" alt="" style="width:80px;opacity:.55"><p class="small">Fin de l'édition</p></div>`)};
 let pages=[];
 function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];starts.length=0;let last=-1;
@@ -435,7 +442,7 @@ function put(slot,pg,num){slot.textContent="";if(!pg)return;slot.appendChild(pg.
 function status(){$("#prev").disabled=pos===0;$("#next").disabled=pos>=lastPos();const n=pages.length;
  $("#folio").textContent=single?`${pos+1} / ${n}`:(pos===0?`1 / ${n}`:(2*pos+1>n?`${2*pos} / ${n}`:`${2*pos}–${2*pos+1} / ${n}`))}
 function render(){if(single)put(pr,pages[pos],pos+1);else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
-function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=true;book.classList.toggle("single",single);
+function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=W<820;book.classList.toggle("single",single);$("#meas").classList.toggle("single",single);
  const avH=Math.max(320,H-130);let pw,ph;
  if(single){pw=Math.min(W<820?460:600,W-24);ph=Math.min(avH,Math.round(pw*(W<820?1.5:1.36)))}else{pw=Math.min(540,Math.floor((W-80)/2));ph=Math.min(avH,Math.round(pw*1.4))}
  const changed=book.style.getPropertyValue("--pw")!==pw+"px"||book.style.getPropertyValue("--ph")!==ph+"px";[book,$("#meas")].forEach(x=>{x.style.setProperty("--pw",pw+"px");x.style.setProperty("--ph",ph+"px")});if(changed&&!busy){const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render();return}
