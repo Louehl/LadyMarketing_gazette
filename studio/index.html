@@ -980,7 +980,7 @@ function P_cont(first){let cur=first;const p=P_cur;
      while(k<ss.length){part.innerHTML=ss.slice(0,k+1).join("");if(cur.el.scrollHeight>cur.el.clientHeight+2)break;k++}
      if(k===0)part.remove();else{part.innerHTML=ss.slice(0,k).join("").trim();c.innerHTML=ss.slice(k).join("").trim();c.classList.remove("lettrine","salut");if(!c.textContent.trim())moved.shift()}}}}
    if(!moved.length)break;
-   const nx={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),done:true};
+   const nx={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),done:true};{const a0=cur.el.querySelectorAll(".flow"),b0=nx.el.querySelector(".flow"),la=a0[a0.length-1];if(la&&b0&&la.style.fontSize)b0.style.fontSize=la.style.fontSize}
    const nf=nx.el.querySelector(".flow");moved.forEach(m=>nf.appendChild(m));
    const sig=cur.el.querySelector(".sigx");if(sig)nx.el.appendChild(sig);
    const hn=cur.el.querySelector(".hint");if(hn)hn.remove();cur.el.insertAdjacentHTML("beforeend",'<p class="tease" aria-hidden="true">Tournez vite la page… <span>→</span></p>');
@@ -990,9 +990,10 @@ pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE)
  P.forEach(p=>{P_cur=p;if(p.si!==last){starts[p.si]=pages.length;last=p.si}
   if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
    slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
-   if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const pf=prev.el.querySelector(".flow");if(pf){let fs=parseFloat(getComputedStyle(pf).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;pf.style.fontSize=fs+"px"}}}
+   {const pf=prev.el.querySelector(".flow");if(pf){const fz=getComputedStyle(pf).fontSize;box.querySelectorAll(".flow").forEach(f=>{if(f!==pf)f.style.fontSize=fz})}}
+   if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const fls=[...prev.el.querySelectorAll(".flow")];if(fls.length){let fs=parseFloat(getComputedStyle(fls[0]).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;fls.forEach(f=>f.style.fontSize=fs+"px")}}}
    if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;if(starts[p.si]===pages.length)starts[p.si]=pages.length-1;slot.textContent="";return}
-   box.remove();if(p.flow){const pr2=partial(prev,box,host,gr);if(pr2&&starts[p.si]===pages.length)starts[p.si]=pages.length-1;if(pr2&&pr2.done){slot.textContent="";return}if(pr2){slot.textContent="";const cont={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),init:p.init,done:false};const nf=cont.el.querySelector(".flow");pr2.rest.forEach(n=>nf.appendChild(n));if(pr2.sig)cont.el.appendChild(pr2.sig);pages.push(cont);P_cont(cont);return}}slot.textContent=""}
+   box.remove();if(p.flow){const pr2=partial(prev,box,host,gr);if(pr2&&starts[p.si]===pages.length)starts[p.si]=pages.length-1;if(pr2&&pr2.done){slot.textContent="";return}if(pr2){slot.textContent="";const cont={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),init:p.init,done:false};const nf=cont.el.querySelector(".flow");{const bf0=box.querySelector(".flow");if(bf0&&bf0.style.fontSize)nf.style.fontSize=bf0.style.fontSize}pr2.rest.forEach(n=>nf.appendChild(n));if(pr2.sig)cont.el.appendChild(pr2.sig);pages.push(cont);P_cont(cont);return}}slot.textContent=""}
   const first={el:mk(p.html,p.cls),init:p.init,done:false};pages.push(first);if(!p.flow)return;
   if(!p.colle){const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){if(!salutDone){ps[0].classList.add("salut");salutDone=true}k=1}if(ps[k]&&ps[k].tagName==="P")ps[k].classList.add("lettrine")}}
   P_cont(first);
