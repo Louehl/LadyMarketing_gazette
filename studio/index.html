@@ -1507,10 +1507,10 @@ async function loadRemote(replace){
 async function save(id){const {error}=await sb.from("gazette").upsert({id,data:{...data,pictos:picMap()}});if(error){toast("Erreur : "+fr(error.message));return false}return true}
 $("#bDraft").onclick=async()=>{if(await save("brouillon")){toast("Brouillon enregistré (pas encore publié)");loadRemote(false)}};
 $("#bPublish").onclick=async()=>{const b=$("#bPublish");
- if(!pubArm){pubArm=true;b.textContent="Confirmer la publication";toast("Cliquez encore pour mettre la gazette en ligne pour tout le monde");clearTimeout(pubT);pubT=setTimeout(()=>{pubArm=false;b.textContent="Publier"},4000);return}
- pubArm=false;clearTimeout(pubT);clearTimeout(autoT);b.textContent="Publication…";b.disabled=true;
+ if(!confirm("Mettre cette version de la gazette en ligne ?\n\nTout le monde verra immédiatement les modifications."))return;
+ clearTimeout(autoT);b.textContent="Publication…";b.disabled=true;
  const ok=await save("en_ligne")&&await save("brouillon");b.disabled=false;b.textContent="Publier";
- if(ok){clearTimeout(autoT);setDirty(false);const s=$("#saveState");if(s)s.textContent="✓ Publiée";toast("Gazette publiée ! 🎉 Tout le monde voit la nouvelle version.");loadRemote(false)}};
+ if(ok){clearTimeout(autoT);setDirty(false);const s=$("#saveState");if(s)s.textContent="✓ Publiée à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});toast("Gazette publiée ! 🎉 Tout le monde voit la nouvelle version.");loadRemote(false)}};
 if(sb){loadLib().then(()=>{if(cvReady)cvLoad()});sb.auth.getSession().then(({data:d})=>{if(d.session)enter(d.session.user);else lock("")})}else lock("Connexion impossible. Vérifiez votre réseau.");
 }
 </script>
