@@ -760,7 +760,7 @@ function P_cont(first){let cur=first;const p=P_cur;
   slot.textContent=""}
 pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE);
  P.forEach(p=>{P_cur=p;MK_SI=p.si;if(p.si!==last){starts[p.si]=pages.length;last=p.si}
-  if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.dataset.si=p.si;box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
+  if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE&&!(pages[pages.length-1].el&&pages[pages.length-1].el.querySelector(".vx"))){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.dataset.si=p.si;box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
    slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
    {const pf=prev.el.querySelector(".flow");if(pf){const fz=getComputedStyle(pf).fontSize;box.querySelectorAll(".flow").forEach(f=>{if(f!==pf)f.style.fontSize=fz})}}
    if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const fls=[...prev.el.querySelectorAll(".flow")];if(fls.length){let fs=parseFloat(getComputedStyle(fls[0]).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;fls.forEach(f=>f.style.fontSize=fs+"px")}}}
