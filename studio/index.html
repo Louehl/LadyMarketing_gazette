@@ -161,6 +161,11 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
 .addt{border:1px dashed #c3cbd8;background:transparent;border-radius:10px;padding:7px 10px;font-size:13px;color:var(--soft);text-align:left;min-height:34px}
 .addt:hover,.addt:focus-visible,.addt[aria-expanded=true]{border-color:var(--pink);color:var(--pink);background:#fff}
 .newp{padding:0;border:0;background:none}.newp .addt{border-width:2px;font-weight:600;color:var(--navy);padding:10px 12px}
+
+#saveState{font-size:13px;opacity:.9;white-space:nowrap}
+#bPublish.dirty{box-shadow:0 0 0 3px rgba(255,255,255,.35);animation:pubPulse 2s ease-in-out infinite}
+#bPublish.dirty::after{content:" ●";color:#fff}
+@keyframes pubPulse{0%,100%{box-shadow:0 0 0 0 rgba(231,28,124,.55)}50%{box-shadow:0 0 0 7px rgba(231,28,124,0)}}
 </style>
 </head>
 <body class="locked">
@@ -185,6 +190,7 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
   <a class="b" href="../" target="_blank" rel="noopener" style="text-decoration:none">Voir en ligne ↗</a>
   <span id="who" style="font-size:13px;opacity:.85"></span>
   <button class="b" id="bLogin" type="button">Se connecter</button>
+  <span id="saveState" aria-live="polite"></span>
   <button class="b" id="bDraft" type="button" hidden>Enregistrer le brouillon</button>
   <button class="b main" id="bPublish" type="button" hidden>Publier</button>
   <button class="b" id="bLogout" type="button" hidden title="Se déconnecter">⏻</button>
@@ -656,7 +662,8 @@ img.vx-lu{height:118px;width:auto;margin-top:-6px;filter:drop-shadow(0 10px 12px
 .pc.reveal .qt-a,.pc.reveal .qt-s,.pc.reveal .qt-fl{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:2.2s}
 /* photo */
 .pc .vis.ph{margin:6px auto 4px!important}
-.pc .vis.ph img{max-height:none;width:100%}
+.pc .vis.ph img{max-height:none;width:auto;max-width:100%;margin:0 auto;display:block;object-fit:contain!important;aspect-ratio:auto!important}
+.pc .vis.ph.im-ronde img{aspect-ratio:1!important;object-fit:cover!important}
 .pc .vis.ph.sz-moyenne img{max-height:300px}.pc .vis.ph.sz-grande img{max-height:420px}.pc .vis.ph.sz-pleine img{max-height:560px}
 .vis.ph figcaption{margin-top:8px;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#6a5d4e;text-align:center}
 
@@ -900,6 +907,7 @@ document.addEventListener("keydown",ev=>{if(!$("#stage").classList.contains("on"
 function pageStory(i){let s=-1;starts.forEach((v,k)=>{if(v!==undefined&&v<=i)s=k});return s}
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(layout,150)});layout();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(busy)return;const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()});
+{const U=new Set();P.forEach(p=>String(p.html||"").replace(/<img[^>]*?\ssrc="([^"]+)"/g,(m,u)=>{U.add(u.replace(/&amp;/g,"&"))}));let rb;const reb=()=>{clearTimeout(rb);rb=setTimeout(()=>{if(busy){reb();return}const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()},150)};U.forEach(u=>{const im=new Image();im.onload=reb;im.src=u})}
 let opening=false;
 function openG(){if(opening)return;opening=true;$("#mail").classList.add("open");$("#openBtn").classList.remove("pulse");setTimeout(()=>{$("#mail").classList.add("gone");$("#stage").classList.add("on");go(0)},RED?50:1500)}
 function closeG(){$("#stage").classList.remove("on");$("#mail").classList.remove("gone","open");$("#openBtn").classList.add("pulse");opening=false}
@@ -986,7 +994,10 @@ let data,sel=-1,saveT,pvT;
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(err){}
 if(!data||!data.stories)data=JSON.parse(JSON.stringify(SAMPLE));
 const toast=t=>{const m=$("#msg");m.textContent=t;m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("on"),2200)};
-const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$("#warn").style.display="none"}catch(err){$("#warn").style.display="block"}},400)};
+let autoT,autoBusy=false;
+const setDirty=v=>{try{localStorage.setItem(KEY+":dirty",v?"1":"0")}catch(err){}const b=$("#bPublish");if(b)b.classList.toggle("dirty",!!v);const s=$("#saveState");if(s&&!v)s.textContent=""};
+const autoSave=()=>{clearTimeout(autoT);if(!sb||!user)return;const s=$("#saveState");if(s)s.textContent="Enregistrement…";autoT=setTimeout(async()=>{if(autoBusy){autoSave();return}autoBusy=true;const {error}=await sb.from("gazette").upsert({id:"brouillon",data});autoBusy=false;if(s)s.textContent=error?"⚠ Brouillon non enregistré":"✓ Brouillon enregistré · pas encore publié"},1500)};
+const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$("#warn").style.display="none"}catch(err){$("#warn").style.display="block"}},400);setDirty(true);autoSave()};
 const changed=(rebuildList)=>{persist();if(rebuildList)renderList();else updateRowLabel();schedulePv()};
 
 /* ---------- Aperçu et export ---------- */
@@ -1272,14 +1283,15 @@ async function loadRemote(replace){
  if(error){toast(fr(error.message));return}
  const pub=rows.find(r=>r.id==="en_ligne"),dr=rows.find(r=>r.id==="brouillon");
  $("#last").textContent=pub?"En ligne : publiée le "+new Date(pub.updated_at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Rien n'est encore publié";
- const src=dr||pub;if(replace&&src&&src.data&&src.data.stories){data=src.data;data.accueil=data.accueil||{};sel=-1;renderList();renderForm();changed(true);toast(dr?"Brouillon chargé":"Édition en ligne chargée")}}
+ const src=dr||pub;if(replace&&src&&src.data&&src.data.stories&&localStorage.getItem(KEY+":dirty")!=="0"&&data&&data.stories&&JSON.stringify(data)!==JSON.stringify(src.data)){sel=-1;renderList();renderForm();changed(true);toast("Tes dernières modifications ont été conservées");return}
+ if(replace&&src&&src.data&&src.data.stories){data=src.data;data.accueil=data.accueil||{};sel=-1;renderList();renderForm();changed(true);clearTimeout(autoT);setDirty(false);toast(dr?"Brouillon chargé":"Édition en ligne chargée")}}
 async function save(id){const {error}=await sb.from("gazette").upsert({id,data});if(error){toast("Erreur : "+fr(error.message));return false}return true}
-$("#bDraft").onclick=async()=>{if(await save("brouillon")){toast("Brouillon enregistré");loadRemote(false)}};
+$("#bDraft").onclick=async()=>{if(await save("brouillon")){toast("Brouillon enregistré (pas encore publié)");loadRemote(false)}};
 $("#bPublish").onclick=async()=>{const b=$("#bPublish");
  if(!pubArm){pubArm=true;b.textContent="Confirmer la publication";toast("Cliquez encore pour mettre la gazette en ligne pour tout le monde");clearTimeout(pubT);pubT=setTimeout(()=>{pubArm=false;b.textContent="Publier"},4000);return}
- pubArm=false;clearTimeout(pubT);b.textContent="Publication…";b.disabled=true;
+ pubArm=false;clearTimeout(pubT);clearTimeout(autoT);b.textContent="Publication…";b.disabled=true;
  const ok=await save("en_ligne")&&await save("brouillon");b.disabled=false;b.textContent="Publier";
- if(ok){toast("Gazette publiée ! 🎉");loadRemote(false)}};
+ if(ok){clearTimeout(autoT);setDirty(false);const s=$("#saveState");if(s)s.textContent="✓ Publiée";toast("Gazette publiée ! 🎉 Tout le monde voit la nouvelle version.");loadRemote(false)}};
 if(sb){sb.auth.getSession().then(({data:d})=>{if(d.session)enter(d.session.user);else lock("")})}else lock("Connexion impossible. Vérifiez votre réseau.");
 }
 </script>

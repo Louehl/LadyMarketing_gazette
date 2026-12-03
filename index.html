@@ -439,7 +439,8 @@ img.vx-lu{height:118px;width:auto;margin-top:-6px;filter:drop-shadow(0 10px 12px
 .pc.reveal .qt-a,.pc.reveal .qt-s,.pc.reveal .qt-fl{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:2.2s}
 /* photo */
 .pc .vis.ph{margin:6px auto 4px!important}
-.pc .vis.ph img{max-height:none;width:100%}
+.pc .vis.ph img{max-height:none;width:auto;max-width:100%;margin:0 auto;display:block;object-fit:contain!important;aspect-ratio:auto!important}
+.pc .vis.ph.im-ronde img{aspect-ratio:1!important;object-fit:cover!important}
 .pc .vis.ph.sz-moyenne img{max-height:300px}.pc .vis.ph.sz-grande img{max-height:420px}.pc .vis.ph.sz-pleine img{max-height:560px}
 .vis.ph figcaption{margin-top:8px;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#6a5d4e;text-align:center}
 
@@ -683,6 +684,7 @@ document.addEventListener("keydown",ev=>{if(!$("#stage").classList.contains("on"
 function pageStory(i){let s=-1;starts.forEach((v,k)=>{if(v!==undefined&&v<=i)s=k});return s}
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(layout,150)});layout();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(busy)return;const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()});
+{const U=new Set();P.forEach(p=>String(p.html||"").replace(/<img[^>]*?\ssrc="([^"]+)"/g,(m,u)=>{U.add(u.replace(/&amp;/g,"&"))}));let rb;const reb=()=>{clearTimeout(rb);rb=setTimeout(()=>{if(busy){reb();return}const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()},150)};U.forEach(u=>{const im=new Image();im.onload=reb;im.src=u})}
 let opening=false;
 function openG(){if(opening)return;opening=true;$("#mail").classList.add("open");$("#openBtn").classList.remove("pulse");setTimeout(()=>{$("#mail").classList.add("gone");$("#stage").classList.add("on");go(0)},RED?50:1500)}
 function closeG(){$("#stage").classList.remove("on");$("#mail").classList.remove("gone","open");$("#openBtn").classList.add("pulse");opening=false}
