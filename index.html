@@ -500,6 +500,12 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .cvmode .cv-in .sp{background:repeating-linear-gradient(45deg,rgba(231,28,124,.09) 0 6px,transparent 6px 12px);border:1px dashed rgba(231,28,124,.4);border-radius:6px;position:relative;min-height:16px;display:grid;place-items:center}
 .cv-b .pc.cv-in:has(> .sp:only-child){padding:8px 42px}
 .cvmode .cv-in .sp::after{content:"↕ Espace · " attr(data-h) " px";font:600 11px Dubai,Rubik,sans-serif;color:#c0587f;background:#fbf7ee;padding:0 6px;border-radius:4px}
+
+.cv-pg.real span{background:#2D3F58;color:#fff;padding:5px 10px;border-radius:99px;letter-spacing:.1em}
+.cv-suite{order:3;font:italic 500 11.5px Dubai,Rubik,sans-serif;color:#8a7a62;letter-spacing:0;text-transform:none}
+.cv-pg.mini{margin:4px 0 2px}.cv-pg.mini::after{display:none}
+.cv-badge{position:absolute;top:8px;left:10px;font:700 10.5px/1 Dubai,Rubik,sans-serif;color:#8a7a62;background:rgba(255,255,255,.75);border:1px solid #e3d8c4;border-radius:99px;padding:4px 8px;z-index:4;letter-spacing:.04em}
+.cv-b.sel .cv-badge{color:#E71C7C;border-color:#f3b6d1}
 </style>
 </head>
 <body class="loading">
@@ -645,18 +651,21 @@ if(D.__canvas){
  document.body.classList.remove("loading");document.body.classList.add("cvmode");
  const NM=(D.__canvas&&D.__canvas.names)||{};
  const root=document.createElement("main");root.id="cv";document.body.appendChild(root);
- let DD=D,SEL=typeof D.__canvas.sel==="number"?D.__canvas.sel:-1,dragFrom=-1,dropAt=-1;
+ let DD=D,SEL=typeof D.__canvas.sel==="number"?D.__canvas.sel:-1,dragFrom=-1,dropAt=-1,PM=null;
  const post=m=>parent.postMessage(Object.assign({gz:1},m),"*");
  const QK=[["texte","📝","Texte"],["photo","📷","Photo"],["picto","🎀","Picto"],["citation","❝","Citation"],["sondage","📊","Sondage"],["espace","↕️","Espace"]];
  const addBar=at=>`<div class="cv-add" data-at="${at}"><span class="cv-line"></span><button type="button" class="cv-plus" aria-label="Ajouter un bloc ici" title="Ajouter un bloc ici">+</button><span class="cv-line"></span><div class="cv-pick" hidden>${QK.map(([k,i,n])=>`<button type="button" data-k="${k}">${i} ${n}</button>`).join("")}<button type="button" data-k="__more">Autres blocs…</button></div></div>`;
  const draw=()=>{const sy=scrollY,S=DD.stories||[];let h="",pg=0;
   if(!S.length)h=`<div class="cv-empty">Ta gazette est vide.<br>Glisse un bloc ici depuis la palette, ou clique sur un bloc pour l’ajouter.</div>`;
   h+=addBar(0);
-  S.forEach((st,i)=>{const r=R[st.type],start=i===0||(!st.colle&&st.type!=="espace");
-   if(start){pg++;h+=`<div class="cv-pg"><span>Page ${pg}</span>${i>0?`<button type="button" class="cv-unbrk" data-i="${i}" title="Mettre ce bloc à la suite de la page précédente">✕ Supprimer ce saut de page</button>`:""}</div>`}
+  let lastMax=0,shown=0;
+  S.forEach((st,i)=>{const r=R[st.type],start=i===0||(!st.colle&&st.type!=="espace"),pm=PM&&PM[i];
+   const brk=i>0&&start?`<button type="button" class="cv-unbrk" data-i="${i}" title="Mettre ce bloc à la suite de la page précédente">⤓ saut de page forcé · ✕ retirer</button>`:"";
+   if(pm){if(i===0||pm[0]>shown){h+=`<div class="cv-pg real"><span>Page ${pm[0]}</span>${pm[0]<=lastMax&&i>0?`<em class="cv-suite">le bloc au-dessus continue sur cette page</em>`:""}${brk}</div>`;shown=pm[0]}else if(brk){h+=`<div class="cv-pg mini">${brk}</div>`}lastMax=Math.max(lastMax,pm[1])}
+   else if(start){pg++;h+=`<div class="cv-pg"><span>Page ${pg}</span>${brk}</div>`}
    const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");
    let inner="";try{inner=r?r(st).map(x=>x.html).join('<div class="cv-cont">· · · suite sur la page suivante · · ·</div>'):'<p class="hint">Bloc inconnu</p>'}catch(err){inner='<p class="hint">Ce bloc n’a pas pu être affiché.</p>'}
-   h+=`<section class="cv-b${i===SEL?" sel":""}" data-i="${i}" draggable="true" tabindex="0" aria-label="${e(NM[st.type]||st.type)}"><div class="cv-tb"><span class="cv-grip" title="Glisser pour déplacer">⋮⋮ ${e(NM[st.type]||st.type)}</span><button type="button" data-a="up" title="Monter">↑</button><button type="button" data-a="down" title="Descendre">↓</button>${i>0&&st.type!=="espace"?`<button type="button" data-a="brk" title="${start?"Mettre à la suite de la page précédente":"Commencer une nouvelle page ici"}">${start?"⤒":"⤓"}</button>`:""}<button type="button" data-a="dup" title="Dupliquer">⧉</button><button type="button" data-a="del" title="Supprimer">🗑</button></div><div class="pc dark bg-blanc reveal cv-in ${cls}">${inner}</div></section>`+addBar(i+1)});
+   h+=`<section class="cv-b${i===SEL?" sel":""}" data-i="${i}" draggable="true" tabindex="0" aria-label="${e(NM[st.type]||st.type)}"><div class="cv-tb"><span class="cv-grip" title="Glisser pour déplacer">⋮⋮ ${e(NM[st.type]||st.type)}</span><button type="button" data-a="up" title="Monter">↑</button><button type="button" data-a="down" title="Descendre">↓</button>${i>0&&st.type!=="espace"?`<button type="button" data-a="brk" title="${start?"Mettre à la suite de la page précédente":"Commencer une nouvelle page ici"}">${start?"⤒":"⤓"}</button>`:""}<button type="button" data-a="dup" title="Dupliquer">⧉</button><button type="button" data-a="del" title="Supprimer">🗑</button></div>${pm?`<span class="cv-badge" title="Page(s) de la gazette où apparaît ce bloc">${pm[0]===pm[1]?"Page "+pm[0]:"Pages "+pm[0]+" → "+pm[1]}</span>`:""}<div class="pc dark bg-blanc reveal cv-in ${cls}">${inner}</div></section>`+addBar(i+1)});
   root.innerHTML=h;
   root.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
   root.querySelectorAll(".cv-b").forEach(b=>{const st=S[+b.dataset.i];if(!st||st.colle)return;const f=b.querySelector(".flow,.cov-txt");if(!f)return;const p0=[...f.children].find(x=>x.tagName==="P"&&!x.classList.contains("salut")&&x.textContent.trim().length>40);if(p0)p0.classList.add("lettrine")});
@@ -679,14 +688,15 @@ if(D.__canvas){
  document.addEventListener("dragover",ev=>{if(!okDrag(ev))return;ev.preventDefault();ev.dataTransfer.dropEffect=dragFrom>=0?"move":"copy";dropAt=gapAt(ev.clientY);showGap(dropAt)});
  document.addEventListener("dragleave",ev=>{if(!ev.relatedTarget)showGap(-1)});
  document.addEventListener("drop",ev=>{if(!okDrag(ev))return;ev.preventDefault();const at=gapAt(ev.clientY);showGap(-1);const nt=ev.dataTransfer.getData("text/gz-new");if(nt)post({t:"add",type:nt,at});else if(dragFrom>=0&&at!==dragFrom&&at!==dragFrom+1)post({t:"move",from:dragFrom,to:at});dragFrom=-1});
- addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){DD=m.data;if(DD.pictos)Object.assign(LIB,DD.pictos);SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}}if(m.t==="sel"){SEL=m.sel;markSel()}});
+ addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){DD=m.data;if(DD.pictos)Object.assign(LIB,DD.pictos);PM=m.pmap||null;SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}}if(m.t==="sel"){SEL=m.sel;markSel()}});
  draw();post({t:"ready"});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
  return}
 const P=[],starts=[];
 (D.stories||[]).forEach((st,si)=>{const r=R[st.type];if(!r)return;const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");r(st).forEach((sl,k)=>P.push({...sl,si,cls,colle:k===0&&(!!st.colle||st.type==="espace")}))});
 const PV=D.__preview,RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const mk=(html,cls="")=>{const d=document.createElement("div");d.className="pc dark bg-blanc"+(cls?" "+cls:"");d.innerHTML=html;d.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));return d};
+let MK_SI=-1;
+const mk=(html,cls="")=>{const d=document.createElement("div");d.className="pc dark bg-blanc"+(cls?" "+cls:"");if(MK_SI>=0)d.dataset.si=MK_SI;d.innerHTML=html;d.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));return d};
 const SEAL=$(".env .seal").getAttribute("src"),TIT=$("#mTitle").textContent;
 const CV=(D.stories||[]).find(x=>x.type==="couverture")||{};
 const GM=String(A.mois||"").trim(),GL1="La Gazette",GL2=GM?((/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de ")+GM):"";
@@ -719,8 +729,8 @@ function P_cont(first){let cur=first;const p=P_cur;
    pages.push(nx);cur=nx}
   slot.textContent=""}
 pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE);
- P.forEach(p=>{P_cur=p;if(p.si!==last){starts[p.si]=pages.length;last=p.si}
-  if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
+ P.forEach(p=>{P_cur=p;MK_SI=p.si;if(p.si!==last){starts[p.si]=pages.length;last=p.si}
+  if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.dataset.si=p.si;box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
    slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
    {const pf=prev.el.querySelector(".flow");if(pf){const fz=getComputedStyle(pf).fontSize;box.querySelectorAll(".flow").forEach(f=>{if(f!==pf)f.style.fontSize=fz})}}
    if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const fls=[...prev.el.querySelectorAll(".flow")];if(fls.length){let fs=parseFloat(getComputedStyle(fls[0]).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;fls.forEach(f=>f.style.fontSize=fs+"px")}}}
@@ -772,6 +782,7 @@ book.addEventListener("pointerdown",ev=>{if(ev.target.closest("button,input,a,te
 book.addEventListener("pointerup",ev=>{if(sx===null)return;const dx=ev.clientX-sx;sx=null;if(Math.abs(dx)>45)turn(dx<0?1:-1)});
 book.addEventListener("pointercancel",()=>sx=null);
 document.addEventListener("keydown",ev=>{if(!$("#stage").classList.contains("on"))return;if(ev.target.closest&&ev.target.closest("input,textarea"))return;if(ev.key==="ArrowRight")turn(1);if(ev.key==="ArrowLeft")turn(-1);if(ev.key==="Escape")closeG()});
+if(D.__map){const _bd=build;build=function(){_bd();MK_SI=-1;try{const map=pages.map(pg=>{if(!pg||pg===GARDE||!pg.el)return [];const s=new Set();if(pg.el.dataset.si)s.add(+pg.el.dataset.si);pg.el.querySelectorAll("[data-si]").forEach(x=>s.add(+x.dataset.si));return [...s]});parent.postMessage({gz:1,t:"map",map,single},"*")}catch(err){}}}
 function pageStory(i){let s=-1;starts.forEach((v,k)=>{if(v!==undefined&&v<=i)s=k});return s}
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(layout,150)});layout();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(busy)return;const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()});
