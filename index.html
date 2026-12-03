@@ -543,7 +543,8 @@ const R={
   init:el=>{countUp(el);const arc=$(".arc",el);if(arc)setTimeout(()=>{arc.setAttribute("stroke-dasharray",pc+" "+(100-pc));$(".pct",el).textContent=pc+" %"},50)}}]},
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
- citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s))}],
+ citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
+ espace:s=>[{html:`<div class="sp sp-${e(s.hauteur||"moyen")}" aria-hidden="true"></div>`}],
  photo:s=>[{html:`${kick(s)}${h2(s)}${s.image?`<figure class="vis rv ph sz-${s.taille||"grande"} im-${s.forme||"arrondie"}"><img src="${e(srcOf(s.image))}" alt="${e(s.legende||"")}" loading="eager" decoding="async">${s.legende?`<figcaption>${e(s.legende)}</figcaption>`:""}</figure>`:`<p class="hint">Ajoutez une photo dans le studio.</p>`}${paras(s.texte)}`}],
  portraits:s=>{const L=s.personnes||[],n=Math.max(1,Math.ceil(L.length/3));return Array.from({length:n},(_,k)=>({auto:1,html:`${kick(s,n>1?` · ${k+1}/${n}`:"")}${k===0?h2(s):""}<div class="ppl">${L.slice(k*3,k*3+3).map((p,j)=>`<div class="pp">${av(p,k*3+j)}<div><h3>${e(p.civilite)} ${e(p.prenom)}</h3><p>${e(p.description)}</p>${p.anecdote?`<em>${e(p.anecdote)}</em>`:""}</div></div>`).join("")}</div>`}))},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -592,7 +593,7 @@ $("#mSur").textContent=A.surtitre||"";$("#mEd").textContent="Édition de "+(A.mo
 $("#openBtn").textContent=A.bouton||"Ouvrir la gazette";$("#mMention").textContent=A.mention||"";
 $("#hIni").textContent=A.initiales||"LM";$("#hName").textContent=A.chroniqueuse||"";$("#hMois").textContent="· "+(A.mois||"");
 const P=[],starts=[];
-(D.stories||[]).forEach((st,si)=>{const r=R[st.type];if(!r)return;const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");r(st).forEach((sl,k)=>P.push({...sl,si,cls,colle:k===0&&!!st.colle}))});
+(D.stories||[]).forEach((st,si)=>{const r=R[st.type];if(!r)return;const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");r(st).forEach((sl,k)=>P.push({...sl,si,cls,colle:k===0&&(!!st.colle||st.type==="espace")}))});
 const PV=D.__preview,RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk=(html,cls="")=>{const d=document.createElement("div");d.className="pc dark bg-blanc"+(cls?" "+cls:"");d.innerHTML=html;d.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));return d};
 const SEAL=$(".env .seal").getAttribute("src"),TIT=$("#mTitle").textContent;
@@ -602,16 +603,10 @@ const GIK=CV.illu&&CV.illu!=="auto"?CV.illu:moisKey(GM),GILL=CV.illu==="aucune"?
 const GARDE={el:mk(`<div class="garde"><img class="g-seal" src="${SEAL}" alt=""><span class="g-rule"></span><p class="cal">Les chroniques de</p><p class="cal cal2">${e(A.chroniqueuse||"Lady Marketing")}</p><span class="g-rule"></span><span class="g-pill">Édition ${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</span><div class="g-deco">${p3("rose","g-d g-rose")}${p3("plume","g-d g-plume")}</div></div>`)};
 const FINP={el:mk(`<div class="garde"><img src="${SEAL}" alt="" style="width:80px;opacity:.55"><p class="small">Fin de l'édition</p></div>`)};
 let pages=[];
-function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE);
- P.forEach(p=>{if(p.si!==last){starts[p.si]=pages.length;last=p.si}
-  if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
-   slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
-   if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const pf=prev.el.querySelector(".flow");if(pf){let fs=parseFloat(getComputedStyle(pf).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;pf.style.fontSize=fs+"px"}}}
-   if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;slot.textContent="";return}
-   box.remove();slot.textContent=""}
-  const first={el:mk(p.html,p.cls),init:p.init,done:false};pages.push(first);if(!p.flow)return;
-  {const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){if(!salutDone){ps[0].classList.add("salut");salutDone=true}k=1}if(ps[k]&&ps[k].tagName==="P")ps[k].classList.add("lettrine")}}
-  let cur=first;
+const sentSplit=(c,fl,el)=>{if(c.tagName!=="P"||c.querySelector("br"))return false;const H=c.innerHTML,cuts=[];let d=0,inTag=false;for(let x=0;x<H.length;x++){const ch=H[x];if(ch==="<"){inTag=true;if(H[x+1]==="/")d--;else if(!/^<(br|img)/i.test(H.slice(x,x+4)))d++;continue}if(ch===">"){inTag=false;continue}if(inTag||d>0)continue;if(/[.!?…]/.test(ch)){let y=x+1;while(y<H.length&&/[»”"]/.test(H[y]))y++;if(H[y]===" "||y>=H.length)cuts.push(y)}}const ss=[];let a=0;cuts.forEach(cu=>{ss.push(H.slice(a,cu));a=cu});if(a<H.length)ss.push(H.slice(a));if(ss.length<2)return false;const part=document.createElement("p");part.className=c.className;fl.appendChild(part);let k=0;while(k<ss.length-1){part.innerHTML=ss.slice(0,k+1).join("");if(el.scrollHeight>el.clientHeight+2)break;k++}if(k===0){part.remove();return false}part.innerHTML=ss.slice(0,k).join("").trim();c.innerHTML=ss.slice(k).join("").trim();c.classList.remove("lettrine","salut");return true};
+const partial=(prev,box,host,gr)=>{const bf=box.querySelector(".flow");if(!bf)return null;const items=[...bf.children];if(!items.length)return null;bf.textContent="";{const pf=prev.el.querySelector(".flow");if(pf&&pf!==bf){const fz=pf.style.fontSize||getComputedStyle(pf).fontSize;if(fz)bf.style.fontSize=fz}}const sig=box.querySelector(".sigx");if(sig)sig.remove();host.insertBefore(box,gr||null);const over=()=>prev.el.scrollHeight>prev.el.clientHeight+2;if(over()){box.remove();return null}let k=0;for(;k<items.length;k++){bf.appendChild(items[k]);if(over()){items[k].remove();break}}let placed=k>0;if(k<items.length&&sentSplit(items[k],bf,prev.el))placed=true;if(!placed){box.remove();return null}const rest=items.slice(k).filter(n=>n.textContent.trim()||n.querySelector("img,svg,figure,div")||!n.matches("p"));if(!rest.length&&sig){box.appendChild(sig);if(!over())return {rest:[],sig:null,done:true};sig.remove();const last=bf.lastElementChild;if(last&&bf.children.length>1){last.remove();rest.push(last)}}prev.el.insertAdjacentHTML("beforeend",'<p class="tease" aria-hidden="true">Tournez vite la page… <span>→</span></p>');return {rest,sig}};
+function build(){const meas=$("#meas"),slot=meas.firstElementChild;let P_cur=null;
+function P_cont(first){let cur=first;const p=P_cur;
   for(let g=0;g<10;g++){slot.textContent="";slot.appendChild(cur.el);const fl=cur.el.querySelector(".flow");if(!fl)break;
    const moved=[];let hadPB=false;{const pb=fl.querySelector(".pb");if(pb){hadPB=true;let n=pb.nextElementSibling;while(n){const nx=n.nextElementSibling;moved.push(n);n.remove();n=nx}pb.remove()}}
    if(!single){let fs=parseFloat(getComputedStyle(fl).fontSize)||15;while(cur.el.scrollHeight>cur.el.clientHeight+2&&fs>14.3){fs-=.3;fl.style.fontSize=fs+"px"}}
@@ -631,6 +626,17 @@ function build(){const meas=$("#meas"),slot=meas.firstElementChild;pages=[];star
    const sig=cur.el.querySelector(".sigx");if(sig)nx.el.appendChild(sig);
    const hn=cur.el.querySelector(".hint");if(hn)hn.remove();cur.el.insertAdjacentHTML("beforeend",'<p class="tease" aria-hidden="true">Tournez vite la page… <span>→</span></p>');
    pages.push(nx);cur=nx}
+  slot.textContent=""}
+pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE);
+ P.forEach(p=>{P_cur=p;if(p.si!==last){starts[p.si]=pages.length;last=p.si}
+  if(p.colle&&pages.length&&pages[pages.length-1]!==GARDE){const prev=pages[pages.length-1],box=document.createElement("div");box.className="joined";box.innerHTML=p.html;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
+   slot.textContent="";slot.appendChild(prev.el);const host=prev.el.querySelector(".cov")||prev.el,gr=host.querySelector(":scope>.grow");host.insertBefore(box,gr||null);
+   if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const pf=prev.el.querySelector(".flow");if(pf){let fs=parseFloat(getComputedStyle(pf).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;pf.style.fontSize=fs+"px"}}}
+   if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;slot.textContent="";return}
+   box.remove();if(p.flow){const pr2=partial(prev,box,host,gr);if(pr2&&pr2.done){slot.textContent="";return}if(pr2){slot.textContent="";const cont={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),init:p.init,done:false};const nf=cont.el.querySelector(".flow");pr2.rest.forEach(n=>nf.appendChild(n));if(pr2.sig)cont.el.appendChild(pr2.sig);pages.push(cont);P_cont(cont);return}}slot.textContent=""}
+  const first={el:mk(p.html,p.cls),init:p.init,done:false};pages.push(first);if(!p.flow)return;
+  if(!p.colle){const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){if(!salutDone){ps[0].classList.add("salut");salutDone=true}k=1}if(ps[k]&&ps[k].tagName==="P")ps[k].classList.add("lettrine")}}
+  P_cont(first);
   slot.textContent=""})}
 const book=$("#book"),pl=$("#pl"),pr=$("#pr");
 let single=false,pos=0,busy=false;
