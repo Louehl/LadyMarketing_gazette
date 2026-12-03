@@ -488,6 +488,14 @@ body.cvmode{background:#ebe5dc;overflow:auto;height:auto;min-height:100vh}
 .cv-pick button:hover{border-color:#E71C7C;color:#E71C7C}
 .cv-empty{border:2px dashed #c3b59c;border-radius:14px;padding:46px 20px;text-align:center;color:#8a7a62;font:15px/1.6 Dubai,Rubik,sans-serif;background:rgba(255,255,255,.4)}
 .cv-cont{text-align:center;font:italic 13px "Playfair Display",Georgia,serif;color:#9a8a70;padding:10px 0 0;border-top:1px dashed #d8ccb6;margin-top:6px}
+
+.pblk{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0}
+.pblk.pb-gauche{align-items:flex-start}.pblk.pb-droite{align-items:flex-end}
+img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(120,80,40,.22))}
+.pb-anim img.pbimg{animation:p3float 5s ease-in-out infinite}
+.pc.reveal .pblk{animation:p3pop .9s cubic-bezier(.2,1.4,.4,1) .2s both}
+.pb-cap{margin:0!important;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58;text-align:center}
+.pb-gauche .pb-cap{text-align:left}.pb-droite .pb-cap{text-align:right}
 </style>
 </head>
 <body class="loading">
@@ -581,6 +589,7 @@ const R={
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
  citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
  espace:s=>[{html:`<div class="sp sp-${e(s.hauteur||"moyen")}" aria-hidden="true"></div>`}],
+ picto:s=>{const k=s.picto,sz={petit:70,moyen:110,grand:170,tresgrand:240}[s.taille]||110;return[{html:`<div class="pblk pb-${["gauche","droite"].includes(s.pos)?s.pos:"centre"}${s.anim==="non"?"":" pb-anim"}">${k&&isPic(k)?p3(k,"pbimg").replace("<img ",`<img style="height:${sz}px" `):'<p class="hint">Choisis un picto dans le studio.</p>'}${s.legende?`<p class="pb-cap">${e(s.legende)}</p>`:""}</div>`}]},
  photo:s=>[{html:`${kick(s)}${h2(s)}${s.image?`<figure class="vis rv ph sz-${s.taille||"grande"} im-${s.forme||"arrondie"}"><img src="${e(srcOf(s.image))}" alt="${e(s.legende||"")}" loading="eager" decoding="async">${s.legende?`<figcaption>${e(s.legende)}</figcaption>`:""}</figure>`:`<p class="hint">Ajoutez une photo dans le studio.</p>`}${paras(s.texte)}`}],
  portraits:s=>{const L=s.personnes||[],n=Math.max(1,Math.ceil(L.length/3));return Array.from({length:n},(_,k)=>({auto:1,html:`${kick(s,n>1?` · ${k+1}/${n}`:"")}${k===0?h2(s):""}<div class="ppl">${L.slice(k*3,k*3+3).map((p,j)=>`<div class="pp">${av(p,k*3+j)}<div><h3>${e(p.civilite)} ${e(p.prenom)}</h3><p>${e(p.description)}</p>${p.anecdote?`<em>${e(p.anecdote)}</em>`:""}</div></div>`).join("")}</div>`}))},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -634,7 +643,7 @@ if(D.__canvas){
  const root=document.createElement("main");root.id="cv";document.body.appendChild(root);
  let DD=D,SEL=typeof D.__canvas.sel==="number"?D.__canvas.sel:-1,dragFrom=-1,dropAt=-1;
  const post=m=>parent.postMessage(Object.assign({gz:1},m),"*");
- const QK=[["texte","📝","Texte"],["photo","📷","Photo"],["citation","❝","Citation"],["sondage","📊","Sondage"],["espace","↕️","Espace"]];
+ const QK=[["texte","📝","Texte"],["photo","📷","Photo"],["picto","🎀","Picto"],["citation","❝","Citation"],["sondage","📊","Sondage"],["espace","↕️","Espace"]];
  const addBar=at=>`<div class="cv-add" data-at="${at}"><span class="cv-line"></span><button type="button" class="cv-plus" aria-label="Ajouter un bloc ici" title="Ajouter un bloc ici">+</button><span class="cv-line"></span><div class="cv-pick" hidden>${QK.map(([k,i,n])=>`<button type="button" data-k="${k}">${i} ${n}</button>`).join("")}<button type="button" data-k="__more">Autres blocs…</button></div></div>`;
  const draw=()=>{const sy=scrollY,S=DD.stories||[];let h="",pg=0;
   if(!S.length)h=`<div class="cv-empty">Ta gazette est vide.<br>Glisse un bloc ici depuis la palette, ou clique sur un bloc pour l’ajouter.</div>`;
@@ -666,7 +675,7 @@ if(D.__canvas){
  document.addEventListener("dragover",ev=>{if(!okDrag(ev))return;ev.preventDefault();ev.dataTransfer.dropEffect=dragFrom>=0?"move":"copy";dropAt=gapAt(ev.clientY);showGap(dropAt)});
  document.addEventListener("dragleave",ev=>{if(!ev.relatedTarget)showGap(-1)});
  document.addEventListener("drop",ev=>{if(!okDrag(ev))return;ev.preventDefault();const at=gapAt(ev.clientY);showGap(-1);const nt=ev.dataTransfer.getData("text/gz-new");if(nt)post({t:"add",type:nt,at});else if(dragFrom>=0&&at!==dragFrom&&at!==dragFrom+1)post({t:"move",from:dragFrom,to:at});dragFrom=-1});
- addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){DD=m.data;SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}}if(m.t==="sel"){SEL=m.sel;markSel()}});
+ addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){DD=m.data;if(DD.pictos)Object.assign(LIB,DD.pictos);SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}}if(m.t==="sel"){SEL=m.sel;markSel()}});
  draw();post({t:"ready"});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
  return}

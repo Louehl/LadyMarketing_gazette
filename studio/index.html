@@ -193,6 +193,8 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
 .mframe{flex:1;min-height:0}.mframe iframe{width:100%;height:100%;border:0;display:block}
 
 /* bibliothèque */
+.pkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:360px;overflow:auto;margin-bottom:8px;padding:2px}
+.pk3.on{border-color:var(--pink);box-shadow:0 0 0 2px rgba(231,28,124,.3);background:#fff5fa}
 .libadd{border:2px dashed #c3cbd8;border-radius:16px;padding:18px 12px;display:grid;justify-items:center;gap:6px;text-align:center;cursor:pointer;background:#fafbfd;color:var(--soft);font-size:13px}
 .libadd b{font-size:16px;color:var(--navy)}.libadd:hover,.libadd.over,.libadd:focus-visible{border-color:var(--pink);background:#fff5fa}
 .libsplit{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0 2px}
@@ -758,6 +760,14 @@ body.cvmode{background:#ebe5dc;overflow:auto;height:auto;min-height:100vh}
 .cv-pick button:hover{border-color:#E71C7C;color:#E71C7C}
 .cv-empty{border:2px dashed #c3b59c;border-radius:14px;padding:46px 20px;text-align:center;color:#8a7a62;font:15px/1.6 Dubai,Rubik,sans-serif;background:rgba(255,255,255,.4)}
 .cv-cont{text-align:center;font:italic 13px "Playfair Display",Georgia,serif;color:#9a8a70;padding:10px 0 0;border-top:1px dashed #d8ccb6;margin-top:6px}
+
+.pblk{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0}
+.pblk.pb-gauche{align-items:flex-start}.pblk.pb-droite{align-items:flex-end}
+img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(120,80,40,.22))}
+.pb-anim img.pbimg{animation:p3float 5s ease-in-out infinite}
+.pc.reveal .pblk{animation:p3pop .9s cubic-bezier(.2,1.4,.4,1) .2s both}
+.pb-cap{margin:0!important;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58;text-align:center}
+.pb-gauche .pb-cap{text-align:left}.pb-droite .pb-cap{text-align:right}
 </style>
 </head>
 <body class="loading">
@@ -851,6 +861,7 @@ const R={
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
  citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
  espace:s=>[{html:`<div class="sp sp-${e(s.hauteur||"moyen")}" aria-hidden="true"></div>`}],
+ picto:s=>{const k=s.picto,sz={petit:70,moyen:110,grand:170,tresgrand:240}[s.taille]||110;return[{html:`<div class="pblk pb-${["gauche","droite"].includes(s.pos)?s.pos:"centre"}${s.anim==="non"?"":" pb-anim"}">${k&&isPic(k)?p3(k,"pbimg").replace("<img ",`<img style="height:${sz}px" `):'<p class="hint">Choisis un picto dans le studio.</p>'}${s.legende?`<p class="pb-cap">${e(s.legende)}</p>`:""}</div>`}]},
  photo:s=>[{html:`${kick(s)}${h2(s)}${s.image?`<figure class="vis rv ph sz-${s.taille||"grande"} im-${s.forme||"arrondie"}"><img src="${e(srcOf(s.image))}" alt="${e(s.legende||"")}" loading="eager" decoding="async">${s.legende?`<figcaption>${e(s.legende)}</figcaption>`:""}</figure>`:`<p class="hint">Ajoutez une photo dans le studio.</p>`}${paras(s.texte)}`}],
  portraits:s=>{const L=s.personnes||[],n=Math.max(1,Math.ceil(L.length/3));return Array.from({length:n},(_,k)=>({auto:1,html:`${kick(s,n>1?` · ${k+1}/${n}`:"")}${k===0?h2(s):""}<div class="ppl">${L.slice(k*3,k*3+3).map((p,j)=>`<div class="pp">${av(p,k*3+j)}<div><h3>${e(p.civilite)} ${e(p.prenom)}</h3><p>${e(p.description)}</p>${p.anecdote?`<em>${e(p.anecdote)}</em>`:""}</div></div>`).join("")}</div>`}))},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -904,7 +915,7 @@ if(D.__canvas){
  const root=document.createElement("main");root.id="cv";document.body.appendChild(root);
  let DD=D,SEL=typeof D.__canvas.sel==="number"?D.__canvas.sel:-1,dragFrom=-1,dropAt=-1;
  const post=m=>parent.postMessage(Object.assign({gz:1},m),"*");
- const QK=[["texte","📝","Texte"],["photo","📷","Photo"],["citation","❝","Citation"],["sondage","📊","Sondage"],["espace","↕️","Espace"]];
+ const QK=[["texte","📝","Texte"],["photo","📷","Photo"],["picto","🎀","Picto"],["citation","❝","Citation"],["sondage","📊","Sondage"],["espace","↕️","Espace"]];
  const addBar=at=>`<div class="cv-add" data-at="${at}"><span class="cv-line"></span><button type="button" class="cv-plus" aria-label="Ajouter un bloc ici" title="Ajouter un bloc ici">+</button><span class="cv-line"></span><div class="cv-pick" hidden>${QK.map(([k,i,n])=>`<button type="button" data-k="${k}">${i} ${n}</button>`).join("")}<button type="button" data-k="__more">Autres blocs…</button></div></div>`;
  const draw=()=>{const sy=scrollY,S=DD.stories||[];let h="",pg=0;
   if(!S.length)h=`<div class="cv-empty">Ta gazette est vide.<br>Glisse un bloc ici depuis la palette, ou clique sur un bloc pour l’ajouter.</div>`;
@@ -936,7 +947,7 @@ if(D.__canvas){
  document.addEventListener("dragover",ev=>{if(!okDrag(ev))return;ev.preventDefault();ev.dataTransfer.dropEffect=dragFrom>=0?"move":"copy";dropAt=gapAt(ev.clientY);showGap(dropAt)});
  document.addEventListener("dragleave",ev=>{if(!ev.relatedTarget)showGap(-1)});
  document.addEventListener("drop",ev=>{if(!okDrag(ev))return;ev.preventDefault();const at=gapAt(ev.clientY);showGap(-1);const nt=ev.dataTransfer.getData("text/gz-new");if(nt)post({t:"add",type:nt,at});else if(dragFrom>=0&&at!==dragFrom&&at!==dragFrom+1)post({t:"move",from:dragFrom,to:at});dragFrom=-1});
- addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){DD=m.data;SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}}if(m.t==="sel"){SEL=m.sel;markSel()}});
+ addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){DD=m.data;if(DD.pictos)Object.assign(LIB,DD.pictos);SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}}if(m.t==="sel"){SEL=m.sel;markSel()}});
  draw();post({t:"ready"});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
  return}
@@ -1065,6 +1076,7 @@ const T={
  chiffres:{nom:"Chiffres clés (avis…)",auto:1,f:[KICK,TIT,L("chiffre1","Chiffre 1","num"),L("label1","Légende du chiffre 1"),L("chiffre2","Chiffre 2 (facultatif)","num"),L("label2","Légende du chiffre 2"),L("donut","Afficher le cercle de pourcentage (chiffre 1 sur le total)","bool"),L("donutLabel","Légende du pourcentage"),L("texte","Texte en bas","area")]},
  sondage:{nom:"Sondage",f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("intro","Introduction","area"),L("question","Question du sondage"),L("options","Réponses","list",{item:"Réponse",f:[L("emoji","Emoji"),L("texte","Réponse"),L("reaction","Réaction de Lady Marketing si on choisit cette réponse","area")],mk:()=>({emoji:"✨",texte:"",reaction:""})})]},
  citation:{nom:"Citation",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,L("texte","La citation (sans guillemets)","area",HELP),L("auteur","Initiales de l’auteur (ex. : L.M.)"),L("objet","Objet décoratif au-dessus","select",{"":"Aucun",plume:"Plume",lettre:"Lettre cachetée",journal:"Journal",cle:"Clé",the:"Tasse de thé",montre:"Montre",masque:"Masque de bal",rose:"Rose",lustre:"Lustre",couronne:"Couronne"}),L("style","Style de la citation","select",{calli:"Calligraphie",parchemin:"Classique (grande italique)",rose:"Carte rose",encre:"Sobre entre deux filets"})]},
+ picto:{nom:"Picto",nomep:1,f:[L("picto","Choisis ton picto","picto"),L("taille","Taille","select",{moyen:"Moyen",petit:"Petit",grand:"Grand",tresgrand:"Très grand"}),L("pos","Position","select",{centre:"Centré",gauche:"À gauche",droite:"À droite"}),L("anim","Animation","select",{flotte:"Flotte doucement",non:"Fixe"}),L("legende","Petit texte sous le picto (facultatif)")]},
  espace:{nom:"Espace",nomep:1,f:[L("hauteur","Hauteur de l’espace","select",{moyen:"Moyen",petit:"Petit",grand:"Grand",tresgrand:"Très grand"})]},
  photo:{nom:"Photo",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("image","Photo","image"),L("legende","Légende sous la photo (facultatif)"),L("taille","Taille","select",{grande:"Grande",moyenne:"Moyenne",pleine:"Toute la page",petite:"Petite"}),L("forme","Forme","select",{arrondie:"Coins arrondis",normale:"Normale",ronde:"Ronde",cadre:"Photo encadrée"}),L("texte","Texte sous la photo (facultatif)","area",HELP)]},
  portraits:{nom:"Portraits (nouveaux talents)",auto:1,f:[KICK,TIT,L("personnes","Personnes (3 par page, les pages se créent toutes seules)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("description","Présentation","area"),L("anecdote","Le détail croustillant"),L("photo","Photo (facultatif)","image")],mk:()=>({civilite:"Lady",prenom:"",description:"",anecdote:"",photo:""})})]},
@@ -1261,7 +1273,7 @@ function toolbar(ta){
  const wrap=document.createElement("div");wrap.className="tbw";wrap.append(tb,ip,pp,cp);return wrap}
 
 /* ---------- Pages et blocs ---------- */
-const ICO={couverture:"✉️",texte:"📝",photo:"📷",citation:"❝",sondage:"📊",espace:"↕️",voeux:"🎆",fin:"🏁",chiffres:"🔢",portraits:"👤",quiz:"❓",enquete:"🕵️",test:"🧪",horoscope:"🔮",meme:"😂",cartes:"🃏",agenda:"📅",potin:"🤫",anniversaires:"🎂"};
+const ICO={couverture:"✉️",texte:"📝",photo:"📷",picto:"🎀",citation:"❝",sondage:"📊",espace:"↕️",voeux:"🎆",fin:"🏁",chiffres:"🔢",portraits:"👤",quiz:"❓",enquete:"🕵️",test:"🧪",horoscope:"🔮",meme:"😂",cartes:"🃏",agenda:"📅",potin:"🤫",anniversaires:"🎂"};
 const QUICK=[["texte","📝 Texte"],["photo","📷 Photo"],["citation","❝ Citation"],["sondage","📊 Sondage"],["espace","↕️ Espace"]];
 const escH=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const escA=s=>escH(s).replace(/"/g,"&quot;");
@@ -1354,8 +1366,8 @@ function richField(obj,f,w){
  btn("✦<span class='lbl'>Picto</span>","Ajouter un picto dans le texte",()=>{pp.hidden=!pp.hidden;if(ip)ip.hidden=true});
  pp.querySelectorAll(".pk3").forEach(b=>{b.onmousedown=ev=>ev.preventDefault();b.onclick=()=>{restore();const s=getSelection();let r=s.rangeCount?s.getRangeAt(0):null;if(!r||!ed.contains(r.commonAncestorContainer)){r=document.createRange();r.selectNodeContents(ed.lastElementChild||ed);r.collapse(false)}r.deleteContents();const tmp=document.createElement("span");tmp.innerHTML=pictoEd(b.dataset.k)+" ";const nodes=[...tmp.childNodes];nodes.reverse().forEach(n=>r.insertNode(n));r.setStartAfter(nodes[0]);r.collapse(true);s.removeAllRanges();s.addRange(r);pp.hidden=true;sync()}});
  let ip=null;
- const splitHere=(type,file)=>{const si=data.stories.indexOf(obj);if(si<0)return;const kids=[...ed.childNodes];let k=kids.length-1;const r=ed._r;if(r&&ed.contains(r.endContainer)){let n=r.endContainer;while(n&&n.parentNode!==ed)n=n.parentNode;if(n)k=kids.indexOf(n)}const tmp=document.createElement("div");kids.slice(k+1).forEach(n=>tmp.appendChild(n));const rest=fromEd(tmp);obj[f.k]=fromEd(ed);const nb=blank(type);nb.colle=true;if(type==="citation"){nb.style="calli";nb.auteur="L.M."}const add=[nb];if(rest.trim()){const tb2=blank(obj.type);Object.assign(tb2,{texte:rest,colle:true,signature:obj.signature||"",align:obj.align||"",taille:obj.taille||""});obj.signature="";add.push(tb2)}data.stories.splice(si+1,0,...add);sel=si+1;changed(true);renderForm();toast(`Bloc « ${nomOf(nb)} » inséré à cet endroit`);if(file&&type==="photo")setTimeout(()=>{const z=document.querySelector("#form .drop");if(z&&z._go)z._go(file)},50)};
- if(isStory){ip=document.createElement("div");ip.className="tbpop ins";ip.hidden=true;ip.innerHTML=`<p class="insh">Le texte est coupé à l’endroit du curseur, le bloc est inséré, puis le texte reprend juste après.</p><div class="addr">${[["photo","📷 Photo"],["citation","❝ Citation"],["espace","↕️ Espace"],["sondage","📊 Sondage"]].map(([k,v])=>`<button type="button" data-k="${k}">+ ${v}</button>`).join("")}</div>`;ip.querySelectorAll("button").forEach(b=>{b.onmousedown=ev=>ev.preventDefault();b.onclick=()=>splitHere(b.dataset.k)});
+ const splitHere=(type,file)=>{const si=data.stories.indexOf(obj);if(si<0)return;const kids=[...ed.childNodes];let k=kids.length-1;const r=ed._r;if(r&&ed.contains(r.endContainer)){let n=r.endContainer;while(n&&n.parentNode!==ed)n=n.parentNode;if(n)k=kids.indexOf(n)}const tmp=document.createElement("div");kids.slice(k+1).forEach(n=>tmp.appendChild(n));const rest=fromEd(tmp);obj[f.k]=fromEd(ed);const nb=(typeof newBlock==="function"?newBlock(type):blank(type));nb.colle=true;const add=[nb];if(rest.trim()){const tb2=blank(obj.type);Object.assign(tb2,{texte:rest,colle:true,signature:obj.signature||"",align:obj.align||"",taille:obj.taille||""});obj.signature="";add.push(tb2)}data.stories.splice(si+1,0,...add);sel=si+1;changed(true);renderForm();toast(`Bloc « ${nomOf(nb)} » inséré à cet endroit`);if(file&&type==="photo")setTimeout(()=>{const z=document.querySelector("#form .drop");if(z&&z._go)z._go(file)},50)};
+ if(isStory){ip=document.createElement("div");ip.className="tbpop ins";ip.hidden=true;ip.innerHTML=`<p class="insh">Le texte est coupé à l’endroit du curseur, le bloc est inséré, puis le texte reprend juste après.</p><div class="addr">${[["photo","📷 Photo"],["picto","🎀 Picto"],["citation","❝ Citation"],["espace","↕️ Espace"],["sondage","📊 Sondage"]].map(([k,v])=>`<button type="button" data-k="${k}">+ ${v}</button>`).join("")}</div>`;ip.querySelectorAll("button").forEach(b=>{b.onmousedown=ev=>ev.preventDefault();b.onclick=()=>splitHere(b.dataset.k)});
   btn("＋<span class='lbl'>Insérer ici</span>","Insérer une photo, une citation ou un espace à l’endroit du curseur",()=>{ip.hidden=!ip.hidden;pp.hidden=true},"ins-b")}
  ed.addEventListener("input",sync);
  ed.addEventListener("click",ev=>{const x=ev.target.closest(".chx");if(x){x.closest(".chip").remove();sync()}});
@@ -1395,17 +1407,17 @@ function renderForm(){if(sel===-3){renderLib();return}const F=$("#form");F.inner
 }
 
 /* ---------- Constructeur (palette + page) ---------- */
-const PAL1=["texte","photo","citation","sondage","espace"];
+const PAL1=["texte","photo","picto","citation","sondage","espace"];
 const NAMES=()=>Object.fromEntries(Object.entries(T).map(([k,v])=>[k,k==="couverture"?"Intro":v.nom.split(" (")[0]]));
 let cvReady=false,cvT,undo=[],moreAt=-1;
 const cvf=()=>$("#cvf");
-const cvSend=(focus)=>{clearTimeout(cvT);cvT=setTimeout(()=>{if(!cvReady||!cvf().contentWindow)return;cvf().contentWindow.postMessage({gz:1,t:"data",data,sel,focus:!!focus},"*")},focus?0:90)};
+const cvSend=(focus)=>{clearTimeout(cvT);cvT=setTimeout(()=>{if(!cvReady||!cvf().contentWindow)return;cvf().contentWindow.postMessage({gz:1,t:"data",data:{...data,pictos:picMap()},sel,focus:!!focus},"*")},focus?0:90)};
 const cvLoad=()=>{cvReady=false;cvf().srcdoc=build({...data,__canvas:{names:NAMES(),sel}})};
 const snap=()=>{undo.push(JSON.stringify(data.stories));if(undo.length>40)undo.shift();$("#bUndo").disabled=false};
 const doUndo=()=>{const s=undo.pop();if(!s)return;data.stories=JSON.parse(s);sel=Math.min(sel,data.stories.length-1);$("#bUndo").disabled=!undo.length;changed(true);renderForm();toast("Action annulée")};
 const showSet=()=>{$("#palTab").hidden=true;$("#setTab").hidden=false;$("#side").scrollTop=0};
 const showPal=()=>{$("#setTab").hidden=true;$("#palTab").hidden=false};
-const newBlock=type=>{const nb=blank(type);if(type==="citation"){nb.style="calli";nb.auteur="L.M."}if(type==="texte"&&nb.signature===undefined)nb.signature="";return nb};
+const newBlock=type=>{const nb=blank(type);if(type==="citation"){nb.style="calli";nb.auteur="L.M."}if(type==="picto"){nb.picto="rose";nb.taille="moyen";nb.pos="centre";nb.anim="flotte"}if(type==="texte"&&nb.signature===undefined)nb.signature="";return nb};
 const addAt=(type,at)=>{if(!T[type])return;snap();const S=data.stories;at=Math.max(0,Math.min(at,S.length));const nb=newBlock(type);nb.colle=at>0;if(at===0&&S[0])S[0].colle=true;S.splice(at,0,nb);sel=at;changed(true);renderForm();showSet();cvSend(true);toast(`Bloc « ${NAMES()[type]||type} » ajouté`);setTimeout(()=>{const f=document.querySelector("#form .edc,#form .drop,#form input[type=text],#form textarea");if(f)f.focus()},80)};
 const moveFlat=(from,to)=>{const S=data.stories;if(from<0||from>=S.length)return;to=Math.max(0,Math.min(to,S.length));if(to===from||to===from+1)return;snap();const obj=S[from];const wasStart=from===0||!obj.colle;S.splice(from,1);if(wasStart&&S[from]&&from>0&&S[from].colle)S[from].colle=false;if(to>from)to--;S.splice(to,0,obj);obj.colle=to>0;if(to===0&&S[1])S[1].colle=true;if(S[0])S[0].colle=false;sel=to;changed(true);renderForm();cvSend(true)};
 const cvAct=(a,i)=>{const S=data.stories,s=S[i];if(!s)return;
@@ -1444,6 +1456,7 @@ function field(obj,f,box){
  if(f.t==="image_old"){const r=document.createElement("div");r.className="imgf";if(obj[f.k]){const im=document.createElement("img");im.src=obj[f.k];im.alt="";r.appendChild(im)}const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.id=id;inp.onchange=async()=>{const fl=inp.files[0];if(!fl)return;if(sb&&user){toast("Envoi de la photo…");try{obj[f.k]=await upImg(fl);changed();renderForm();toast("Photo ajoutée")}catch(err){toast("Échec de l’envoi : "+(err.message||err))}}else resize(fl,u=>{obj[f.k]=u;changed();renderForm()})};r.appendChild(inp);
   if(obj[f.k]){const b=document.createElement("button");b.type="button";b.className="b lt sm";b.textContent="Retirer";b.onclick=()=>{obj[f.k]="";changed();renderForm()};r.appendChild(b)}w.appendChild(r);box.appendChild(w);return}
  if(f.t==="area"&&!(box.classList&&box.classList.contains("grp"))){richField(obj,f,w);box.appendChild(w);return}
+ if(f.t==="picto"){const g=document.createElement("div");g.className="pkgrid";g.setAttribute("role","radiogroup");g.setAttribute("aria-label",f.l);const draw=()=>{g.innerHTML="";Object.entries(P3N).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.className="pk3"+(obj[f.k]===k?" on":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",String(obj[f.k]===k));b.title=v;b.innerHTML=`<img src="${escA(srcUrl(PURL[k]||("picto/"+k+".webp")))}" alt="" loading="lazy"><span>${escH(v)}</span>`;b.onclick=()=>{obj[f.k]=k;changed();draw()};g.appendChild(b)})};draw();const a=document.createElement("button");a.type="button";a.className="b lt sm";a.textContent="＋ Ajouter un picto à ma bibliothèque";a.onclick=()=>{sel=-3;renderLib();showSet()};w.append(g,a);box.appendChild(w);return}
  let i;
  if(f.t==="area"){i=document.createElement("textarea")}
  else if(f.t==="select"){i=document.createElement("select");i.innerHTML=Object.entries(f.o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
