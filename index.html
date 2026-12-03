@@ -506,6 +506,35 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .cv-pg.mini{margin:4px 0 2px}.cv-pg.mini::after{display:none}
 .cv-badge{position:absolute;top:8px;left:10px;font:700 10.5px/1 Dubai,Rubik,sans-serif;color:#8a7a62;background:rgba(255,255,255,.75);border:1px solid #e3d8c4;border-radius:99px;padding:4px 8px;z-index:4;letter-spacing:.04em}
 .cv-b.sel .cv-badge{color:#E71C7C;border-color:#f3b6d1}
+
+/* vœux : centrage + 2026 → 2027 */
+.pc:has(> .vx){justify-content:center}
+.vx{margin:auto!important}
+.vx-y{display:inline-flex;align-items:baseline;justify-content:center;background:none!important;color:inherit;animation:none!important}
+.vx-dg{background:linear-gradient(180deg,#f2479a 0%,#E71C7C 48%,#b30f57 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(231,28,124,.12))}
+.vx-mo{position:relative;display:inline-grid}
+.vx-mo>.vx-dg{grid-area:1/1;text-align:center}
+.vx-old{opacity:1}.vx-new{opacity:0}
+.vx-spk{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.vx-spk i{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:radial-gradient(circle,#fffbe8 0 25%,#f3cf6b 55%,rgba(233,196,106,0) 72%);box-shadow:0 0 8px rgba(243,207,107,.8);opacity:0}
+.pc.reveal .vx-y{animation:pop 1s cubic-bezier(.2,1.4,.4,1) .3s both!important}
+.pc.reveal .vx-old{animation:yOut 1.1s cubic-bezier(.6,0,.8,.4) 1.6s both}
+.pc.reveal .vx-new{animation:yIn 1.2s cubic-bezier(.2,1.5,.35,1) 2.3s both}
+@keyframes yOut{0%{opacity:1;filter:blur(0);transform:none}35%{opacity:1;transform:rotate(-6deg) scale(1.06)}100%{opacity:0;filter:blur(10px);transform:translateY(-.35em) scale(.55) rotate(-18deg)}}
+@keyframes yIn{0%{opacity:0;filter:blur(12px);transform:translateY(.35em) scale(1.5) rotate(10deg)}60%{opacity:1;filter:blur(0)}100%{opacity:1;filter:none;transform:none}}
+.pc.reveal .vx-spk i{animation:spk 1.1s ease-out 2.35s both}
+.vx-spk i:nth-child(1){--x:0px;--y:-60px}
+.vx-spk i:nth-child(2){--x:49px;--y:-42px}
+.vx-spk i:nth-child(3){--x:70px;--y:0px}
+.vx-spk i:nth-child(4){--x:49px;--y:42px}
+.vx-spk i:nth-child(5){--x:0px;--y:60px}
+.vx-spk i:nth-child(6){--x:-49px;--y:42px}
+.vx-spk i:nth-child(7){--x:-70px;--y:0px}
+.vx-spk i:nth-child(8){--x:-49px;--y:-42px}
+.vx-spk i:nth-child(9){--x:28px;--y:-54px}
+.vx-spk i:nth-child(10){--x:-28px;--y:54px}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+@media (prefers-reduced-motion: reduce){.pc.reveal .vx-old,.pc.reveal .vx-new,.pc.reveal .vx-spk i{animation:none}.vx-old{opacity:0}.vx-new{opacity:1}}
 </style>
 </head>
 <body class="loading">
@@ -551,6 +580,7 @@ const fmt=x=>tagz(e(x).replace(/\*\*(.+?)\*\*/g,'<strong class="pk">$1</strong>'
 const TAGS={rose:"c-rose",bleu:"c-bleu",or:"c-or",gris:"c-gris",grand:"t-grand",tresgrand:"t-tgrand",petit:"t-petit",calli:"calli",souligne:"soul"};
 const tagz=x=>{for(let n=0;n<4;n++){const y=x.replace(/\[(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne)\]([\s\S]*?)\[\/\1\]/g,(m0,k,c)=>`<span class="${TAGS[k]}">${c}</span>`);if(y===x)break;x=y}return x.replace(/\[\/?(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne)\]/g,"")};
 const srcOf=u=>/^(https?:|data:image\/)/.test(u)?u:ROOT+u.replace(/^\.?\//,"");
+const yearMorph=y=>{if(!/^\d{2,6}$/.test(y))return `<span class="vx-dg">${e(y)}</span>`;const pv=String(+y-1).padStart(y.length,"0");let k=0;while(k<y.length&&y[k]===pv[k])k++;if(k>=y.length)return `<span class="vx-dg">${e(y)}</span>`;return `<span class="vx-dg" aria-hidden="true">${y.slice(0,k)}</span><span class="vx-mo" aria-hidden="true"><span class="vx-old vx-dg">${pv.slice(k)}</span><span class="vx-new vx-dg">${y.slice(k)}</span><span class="vx-spk">${"<i></i>".repeat(10)}</span></span>`};
 const ini=a=>{a=String(a||"").trim();if(!a)return "";if(a.length<=6||/\./.test(a))return a;return a.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+".").join("")};
 const qtHTML=(st,txt,au,src,ob,kh="",inl=false)=>{au=ini(au);src="";const w=h=>h.split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/(\S+)/g,'<span class="qw">$1</span>')).join("");let n=0;const q=w(fmt(txt||"").replace(/\n/g,"<br>")).replace(/class="qw"/g,()=>`class="qw" style="--w:${n++}"`);st=["parchemin","rose","calli","encre"].includes(st)?st:"parchemin";const o=ob&&isPic(ob)?`<div class="qt-ob">${p3(ob,"p3big")}</div>`:"";return `<div class="qt qt-${st}${inl?" qt-inline":""}">${kh}${o}<span class="qt-mk" aria-hidden="true">“</span><blockquote class="qt-t">${q}</blockquote><svg class="qt-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg>${au?`<p class="qt-a">${e(au)}</p>`:""}${src?`<p class="qt-s">${e(src)}</p>`:""}</div>`};
 const qtBlock=x=>{const L=x.split("\n"),hd=L.shift(),st=((hd.match(/^\[citation\s*([a-zé]*)/i)||[])[1]||"").toLowerCase().replace("classique","parchemin").replace("carte","rose").replace("sobre","encre").replace("calligraphie","calli");let au="",src="",ob="";const b=[];L.forEach(l=>{l=l.trim();let m;if(!l||/^\[\/citation\]$/i.test(l))return;if((m=l.match(/^[—–-]\s*(.+)$/)))au=m[1];else if((m=l.match(/^[·•]\s*(.+)$/)))src=m[1];else if((m=l.match(/^:([a-z0-9]+):$/))&&isPic(m[1]))ob=m[1];else b.push(l)});const rest=hd.replace(/^\[citation[^\]]*\]\s*/i,"").trim();if(rest)b.unshift(rest);return qtHTML(st,b.join("\n").replace(/\s*\[\/citation\]$/i,""),au,src,ob,"",true)};
@@ -630,7 +660,7 @@ const R={
  potin:s=>[{html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="sticker"><div class="blur">${paras(s.texte)}</div></div><div class="grow"></div><button class="btn w rev" type="button" style="align-self:center">${e(s.bouton||"Lire le potin")}</button>`,
   init:el=>{$(".rev",el).onclick=ev=>{el.classList.add("unblur");ev.target.style.visibility="hidden"}}}],
  anniversaires:s=>[{auto:1,html:`${kick(s)}${h2(s)}${(s.personnes||[]).map(b=>`<div class="bd"><span>${e(b.nom)}</span><b>${e(b.date)}</b></div>`).join("")}${paras(s.texte)}`}],
- voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx-lus" aria-hidden="true"><span class="vx-ch"></span>${p3("lustre","vx-lu")}</div><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y">${e(s.annee||"")}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte)}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
+ voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y" aria-label="${e(s.annee||"")}">${yearMorph(String(s.annee||""))}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte)}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
   init:el=>{const c=el.querySelector(".fw");if(!c)return;fireworks(c,el)}}],
  fin:s=>[{html:`${kick(s)}<div class="grow"></div>${h2(s)}${paras(s.texte)}${s.signature?`<p class="sig">${e(s.signature)}</p>`:""}<div class="grow"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn again" type="button">Revoir la gazette</button><button class="btn w shut" type="button">Refermer l'enveloppe</button></div>`,
   init:el=>{$(".again",el).onclick=()=>go(0);$(".shut",el).onclick=closeG}}]
