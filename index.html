@@ -496,6 +496,10 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .pc.reveal .pblk{animation:p3pop .9s cubic-bezier(.2,1.4,.4,1) .2s both}
 .pb-cap{margin:0!important;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58;text-align:center}
 .pb-gauche .pb-cap{text-align:left}.pb-droite .pb-cap{text-align:right}
+
+.cvmode .cv-in .sp{background:repeating-linear-gradient(45deg,rgba(231,28,124,.09) 0 6px,transparent 6px 12px);border:1px dashed rgba(231,28,124,.4);border-radius:6px;position:relative;min-height:16px;display:grid;place-items:center}
+.cv-b .pc.cv-in:has(> .sp:only-child){padding:8px 42px}
+.cvmode .cv-in .sp::after{content:"↕ Espace · " attr(data-h) " px";font:600 11px Dubai,Rubik,sans-serif;color:#c0587f;background:#fbf7ee;padding:0 6px;border-radius:4px}
 </style>
 </head>
 <body class="loading">
@@ -588,7 +592,7 @@ const R={
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
  citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
- espace:s=>[{html:`<div class="sp sp-${e(s.hauteur||"moyen")}" aria-hidden="true"></div>`}],
+ espace:s=>{const h=Math.max(0,Math.min(400,+s.px||({petit:8,moyen:24,grand:48,tresgrand:84}[s.hauteur]||24)));return[{html:`<div class="sp" data-h="${h}" style="height:${h}px" aria-hidden="true"></div>`}]},
  picto:s=>{const k=s.picto,sz={petit:70,moyen:110,grand:170,tresgrand:240}[s.taille]||110;return[{html:`<div class="pblk pb-${["gauche","droite"].includes(s.pos)?s.pos:"centre"}${s.anim==="non"?"":" pb-anim"}">${k&&isPic(k)?p3(k,"pbimg").replace("<img ",`<img style="height:${sz}px" `):'<p class="hint">Choisis un picto dans le studio.</p>'}${s.legende?`<p class="pb-cap">${e(s.legende)}</p>`:""}</div>`}]},
  photo:s=>[{html:`${kick(s)}${h2(s)}${s.image?`<figure class="vis rv ph sz-${s.taille||"grande"} im-${s.forme||"arrondie"}"><img src="${e(srcOf(s.image))}" alt="${e(s.legende||"")}" loading="eager" decoding="async">${s.legende?`<figcaption>${e(s.legende)}</figcaption>`:""}</figure>`:`<p class="hint">Ajoutez une photo dans le studio.</p>`}${paras(s.texte)}`}],
  portraits:s=>{const L=s.personnes||[],n=Math.max(1,Math.ceil(L.length/3));return Array.from({length:n},(_,k)=>({auto:1,html:`${kick(s,n>1?` · ${k+1}/${n}`:"")}${k===0?h2(s):""}<div class="ppl">${L.slice(k*3,k*3+3).map((p,j)=>`<div class="pp">${av(p,k*3+j)}<div><h3>${e(p.civilite)} ${e(p.prenom)}</h3><p>${e(p.description)}</p>${p.anecdote?`<em>${e(p.anecdote)}</em>`:""}</div></div>`).join("")}</div>`}))},
