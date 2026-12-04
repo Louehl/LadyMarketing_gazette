@@ -883,6 +883,16 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 /* ===== Évolutions de service : cartons ===== */
 .evs{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;padding-top:18px;margin:0 0 auto}
 .ev:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.evs.c3{grid-template-columns:repeat(3,1fr);gap:26px 9px}
+.evs.c3 .ev:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+.evs.c3 .ev:nth-child(4):nth-last-child(2){grid-column:1/2;margin-left:50%;margin-right:-50%}
+.evs.c3 .ev:nth-child(5):last-child{margin-left:50%;margin-right:-50%}
+.evs.c3 .ev{padding:26px 6px 12px}
+.evs.c3 .ev-nm{font-size:clamp(24px,6cqi,28px)}
+.evs.c3 .ev-t{font-size:11.5px}
+.evs.c3 .ev-to{font-size:11.5px;padding:5px 9px;max-width:100%;box-sizing:border-box}
+.evs.c3 .ev-old{font-size:10px}
+.evs.c3 img.ev-seal{width:38px;top:-15px}
 .ev{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 10px 14px;border-radius:8px;background:linear-gradient(170deg,#fffefa,#fbefe6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.5),0 12px 18px -14px rgba(110,60,30,.6)}
 .ev::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(231,28,124,.3);border-radius:5px;pointer-events:none}
 img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-width:none;margin:0;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 4px 4px rgba(120,0,40,.3));z-index:2;animation:none}
@@ -1071,10 +1081,10 @@ const R={
   const row=(p,i)=>`<article class="pp2" style="--i:${i}">${med(p)}<div class="pp2-t"><p class="pp2-n">${p.civilite?`<span class="pp2-c">${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p>${paras(p.description)}${p.anecdote?`<p class="pp2-a">${fmt(p.anecdote)}</p>`:""}</div></article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,flow:1,html:`${head}<div class="flow court2">${L.map(row).join("")}</div><div class="grow"></div>`}]},
- evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres);
+ evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres).slice(0,6);
   const row=(p,i)=>{const f=/^(lady|madame|mme|mlle|miss)/i.test(p.civilite||"");return `<article class="ev" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm">${e(p.prenom)}</span><span class="ev-t">${f?"rejoint désormais":"rejoint désormais"}</span>${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}${p.avant?`<span class="ev-old">anciennement ${e(p.avant)}</span>`:""}</article>`};
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
-  return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
+  return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
   init:el=>{const box=$(".quiz",el),Q=(s.questions||[]).filter(q=>q.question);let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
@@ -1356,7 +1366,7 @@ const T={
  espace:{nom:"Espace",nomep:1,f:[L("px","Hauteur de l’espace","range",{min:0,max:240,step:2})]},
  photo:{nom:"Photo",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("image","Photo","image"),L("legende","Légende sous la photo (facultatif)"),L("taille","Taille","select",{grande:"Grande",moyenne:"Moyenne",pleine:"Toute la page",petite:"Petite"}),L("forme","Forme","select",{arrondie:"Coins arrondis",normale:"Normale",ronde:"Ronde",cadre:"Photo encadrée"}),L("texte","Texte sous la photo (facultatif)","area",HELP)]},
  portraits:{nom:"Portraits (nouveaux talents)",auto:1,f:[KICK,TIT,L("personnes","Personnes (les pages se créent toutes seules selon la longueur des textes)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("description","Présentation (une ligne vide = nouveau paragraphe, **mots** = gras rose)","area"),L("anecdote","Phrase de fin en gras (le mot de Lady Marketing)"),L("photo","Photo (facultatif)","image")],mk:()=>({civilite:"Lady",prenom:"",description:"",anecdote:"",photo:""})})]},
- evolutions:{nom:"Évolutions (changements de service)",auto:1,f:[KICK,TIT,L("intro","Petit texte d’introduction (facultatif)","area"),L("personnes","Personnes (les pages se créent toutes seules)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("avant","Ancien service (ex. : Front Office)"),L("apres","Nouveau service (ex. : Back Office)")],mk:()=>({civilite:"Lady",prenom:"",avant:"",apres:""})})]},
+ evolutions:{nom:"Évolutions (changements de service)",auto:1,f:[KICK,TIT,L("intro","Petit texte d’introduction (facultatif)","area"),L("personnes","Personnes (jusqu’à 6 par bloc : au-delà, ajoute un 2e bloc Évolutions)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("avant","Ancien service (ex. : Front Office)"),L("apres","Nouveau service (ex. : Back Office)")],mk:()=>({civilite:"Lady",prenom:"",avant:"",apres:""})})]},
  quiz:{nom:"Quiz",f:[KICK,TIT,L("intro","Introduction","area"),L("melanger","Mélanger l'ordre des questions","bool"),L("questions","Questions","list",{item:"Question",f:[L("question","Question"),L("r1","Réponse 1"),L("r2","Réponse 2"),L("r3","Réponse 3 (facultatif)"),L("bonne","Bonne réponse","select",{1:"Réponse 1",2:"Réponse 2",3:"Réponse 3"})],mk:()=>({question:"",r1:"",r2:"",r3:"",bonne:"1"})}),L("bravo","Message si 80 % ou plus de bonnes réponses"),L("moyen","Message entre 50 et 80 %"),L("rate","Message sous 50 %")]},
  enquete:{nom:"Enquête",f:[KICK,TIT,L("consigne","Consigne"),L("suspects","Suspects","list",{item:"Suspect",f:[L("emoji","Emoji"),L("service","Service"),L("surnom","Surnom"),L("temoignage","Témoignage","area")],mk:()=>({emoji:"🕵️",service:"",surnom:"",temoignage:""})}),L("coupable","Numéro du coupable (1 = premier suspect de la liste)","num"),L("bouton","Texte du bouton"),L("victoire","Message si on trouve le coupable","area"),L("echec","Message si on se trompe","area")]},
  test:{nom:"Test de personnalité",f:[KICK,TIT,L("profils","Les 4 profils (A, B, C, D)","list",{item:"Profil",fixed:4,f:[L("nom","Nom du profil"),L("description","Description","area")]}),L("questions","Questions (chaque réponse A, B, C, D donne un point au profil du même rang)","list",{item:"Question",f:[L("question","Question"),L("a","Réponse A"),L("b","Réponse B"),L("c","Réponse C"),L("d","Réponse D")],mk:()=>({question:"",a:"",b:"",c:"",d:""})})]},
@@ -1756,7 +1766,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796397696";
+const STUDIO_V="1796397792";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
