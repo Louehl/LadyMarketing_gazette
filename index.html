@@ -655,13 +655,16 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .bh{display:flex;flex-direction:column;justify-content:center;flex:none;height:var(--bh,auto);min-height:0}
 .bh0{display:contents}
 .bh.sq *:not(.qt-mk){margin-top:0!important;margin-bottom:0!important}
+.bh>*{flex-shrink:0}
 .bh>.qt{flex:1}
+.bh.sq:not(.sqm)>:is(.ill3,svg.ill,figure,.qt-ob,.pblk){flex:1 1 0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.bh.sq:not(.sqm)>:is(.ill3,figure,.qt-ob,.pblk) img{height:auto!important;max-height:100%!important;min-height:0;width:auto;max-width:100%;object-fit:contain;flex:1 1 0}
 .cv-rs{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:7;display:none;cursor:ns-resize;touch-action:none;user-select:none}
 .cv-rs span{display:block;min-width:30px;padding:4px 9px;border-radius:99px;background:#E71C7C;color:#fff;font:700 11.5px/1 Dubai,Rubik,sans-serif;text-align:center;box-shadow:0 6px 14px -6px rgba(231,28,124,.8)}
 .cv-b:hover .cv-rs,.cv-b.sel .cv-rs,.cv-b.resizing .cv-rs{display:block}
 .cv-b.editing .cv-rs{display:none!important}
 .cv-b.resizing{outline:2px dashed #E71C7C!important}
-.cv-b.resizing .cv-in>.bh{background:repeating-linear-gradient(45deg,rgba(231,28,124,.05) 0 8px,transparent 8px 16px)}
+.cv-b.resizing .cv-in .bh{background:repeating-linear-gradient(45deg,rgba(231,28,124,.05) 0 8px,transparent 8px 16px)}
 
 
 </style>
@@ -692,7 +695,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 <script>
 {
 const INLINE=null;
-const GZ_V="1796392720";
+const GZ_V="1796392989";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -728,6 +731,7 @@ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])
 const BG={bleu:"#2D3F58",rose:"#E71C7C",roseclair:"#FCE7F0",gris:"#D5DAE3",nuit:"#1c283a",aurore:"",bonbon:"",defile:"",defileclair:"",blanc:"#ffffff"},LIGHT={roseclair:1,gris:1,bonbon:1,defileclair:1,blanc:1};
 const COLS=["#E71C7C","#2D3F58","#c3105f","#5f7594"];
 let CVM=false;
+const bhw=(st,x)=>{const h=Math.max(0,Math.min(680,+st.h||0));if(!h&&!CVM)return x;return `<div class="bh${h?(st.sq?" sq":""):" bh0"}"${h?` style="--bh:${h}px"`:""}>${x}</div>`};
 const kick=(s,x="")=>s.kicker?`<span class="kick"${CVM?' data-f="kicker" title="Clique pour modifier"':""}>${e(s.kicker)}${x}</span>`:"";
 const h2=(s,c="")=>s.titre?`<h2 class="${c}"${CVM?' data-f="titre" title="Clique pour modifier"':""}>${e(s.titre)}</h2>`:"";
 const SV=b=>`<svg class="ill" viewBox="0 0 300 230" aria-hidden="true">${b}</svg>`;
@@ -753,7 +757,7 @@ function fireworks(c,el){const ctx=c.getContext("2d");let W=0,H=0,parts=[],raf=0
  el.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")on=false});
  el.addEventListener("click",ev=>{if(ev.target.closest("button,input,a"))return;const r=c.getBoundingClientRect(),zk=c.offsetWidth/(r.width||1);burst((ev.clientX-r.left)*zk,(ev.clientY-r.top)*zk);if(!on){on=true;auto=0;clearTimeout(offT);offT=setTimeout(()=>on=false,6000)}})}
 const R={
- couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":isPic(ik)?`<div class="ill3">${p3(ik,"p3big")}</div>`:(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${ill}<div class="cov-txt flow">${paras(s.texte,"texte")}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
+ couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":isPic(ik)?`<div class="ill3">${p3(ik,"p3big")}</div>`:(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${bhw(s,`${ill}<div class="cov-txt flow">${paras(s.texte,"texte")}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}`)}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
 
  texte:s=>[{auto:1,flow:1,kick:s.kicker||s.titre||"",html:`${kick(s)}${h2(s)}<div class="flow">${paras(s.texte,"texte")}</div><div class="grow"></div>${s.signature?`<p class="sig sigx">${p3("plume","sig-pl")}<span>${e(s.signature)}</span></p>`:""}`}],
  chiffres:s=>{const num=v=>{const m=String(v??"").replace(/\s/g,"").replace(",",".").match(/-?\d+(\.\d+)?/);return m?{v:+m[0],d:(m[1]||"").length?m[1].length-1:0}:null};
@@ -831,7 +835,7 @@ $("#mSur").textContent=A.surtitre||"";$("#mEd").textContent="Édition de "+(A.mo
 ["#mSur","#mMention"].forEach(s=>{if(!$(s).textContent.trim())$(s).hidden=true});
 $("#openBtn").textContent=A.bouton||"Ouvrir la gazette";$("#mMention").textContent=A.mention||"";
 $("#hIni").textContent=A.initiales||"LM";$("#hName").textContent=A.chroniqueuse||"";$("#hMois").textContent="· "+(A.mois||"");
-{const NOH=new Set(["voeux","espace","couverture"]);Object.keys(R).forEach(k=>{if(NOH.has(k))return;const f=R[k];R[k]=st=>{const a=f(st);if(!a||!a.length)return a;const h=Math.max(0,Math.min(680,+st.h||0));if(!h&&!CVM)return a;a[0]=Object.assign({},a[0],{html:`<div class="bh${h?(st.sq?" sq":""):" bh0"}"${h?` style="--bh:${h}px"`:""}>${a[0].html}</div>`});return a}})}
+{const NOH=new Set(["voeux","espace","couverture"]);Object.keys(R).forEach(k=>{if(NOH.has(k))return;const f=R[k];R[k]=st=>{const a=f(st);if(!a||!a.length)return a;a[0]=Object.assign({},a[0],{html:bhw(st,a[0].html)});return a}})}
 if(D.__canvas){
  document.body.classList.remove("loading");document.body.classList.add("cvmode");CVM=true;
  const NM=(D.__canvas&&D.__canvas.names)||{};
@@ -850,7 +854,7 @@ if(D.__canvas){
    if(i===0)h+=addBar(0);
    const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");
    let inner="";try{inner=r?r(st).map(x=>x.html).join('<div class="cv-cont">· · · suite sur la page suivante · · ·</div>'):'<p class="hint">Bloc inconnu</p>'}catch(err){inner='<p class="hint">Ce bloc n’a pas pu être affiché.</p>'}
-   h+=`<section class="cv-b${i===SEL?" sel":""}" data-i="${i}" draggable="true" tabindex="0" aria-label="${e(NM[st.type]||st.type)}"><div class="cv-tb"><span class="cv-grip" title="Glisser pour déplacer">⋮⋮ ${e(NM[st.type]||st.type)}</span><button type="button" data-a="edit" title="Tous les réglages du bloc">⚙︎</button><button type="button" data-a="up" title="Monter">↑</button><button type="button" data-a="down" title="Descendre">↓</button>${i>0&&st.type!=="espace"?`<button type="button" data-a="brk" title="${start?"Mettre à la suite de la page précédente":"Commencer une nouvelle page ici"}">${start?"⤒":"⤓"}</button>`:""}<button type="button" data-a="dup" title="Dupliquer">⧉</button><button type="button" data-a="del" title="Supprimer">🗑</button></div><div class="pc dark bg-blanc reveal cv-in ${cls}">${inner}</div>${["voeux","espace","couverture"].includes(st.type)?"":`<div class="cv-rs" title="Glisse vers le haut ou le bas pour réduire ou agrandir le bloc · double-clic : taille automatique"><span>⇕</span></div>`}</section>`+addBar(i+1)});
+   h+=`<section class="cv-b${i===SEL?" sel":""}" data-i="${i}" draggable="true" tabindex="0" aria-label="${e(NM[st.type]||st.type)}"><div class="cv-tb"><span class="cv-grip" title="Glisser pour déplacer">⋮⋮ ${e(NM[st.type]||st.type)}</span><button type="button" data-a="edit" title="Tous les réglages du bloc">⚙︎</button><button type="button" data-a="up" title="Monter">↑</button><button type="button" data-a="down" title="Descendre">↓</button>${i>0&&st.type!=="espace"?`<button type="button" data-a="brk" title="${start?"Mettre à la suite de la page précédente":"Commencer une nouvelle page ici"}">${start?"⤒":"⤓"}</button>`:""}<button type="button" data-a="dup" title="Dupliquer">⧉</button><button type="button" data-a="del" title="Supprimer">🗑</button></div><div class="pc dark bg-blanc reveal cv-in ${cls}">${inner}</div>${["voeux","espace"].includes(st.type)?"":`<div class="cv-rs" title="Glisse vers le haut ou le bas pour réduire ou agrandir le bloc · double-clic : taille automatique"><span>⇕</span></div>`}</section>`+addBar(i+1)});
   if(open)h+=`</div>`;
   root.innerHTML=h;
   root.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
@@ -858,8 +862,8 @@ if(D.__canvas){
   folds();scrollTo(0,sy)};
  const folds=()=>root.querySelectorAll(".cv-sheet").forEach(sh=>{sh.querySelectorAll(".cv-fold").forEach(x=>x.remove());const p0=+sh.dataset.p0||0,mx=sh.querySelectorAll(".cv-pmx"),p1=mx.length?+mx[mx.length-1].dataset.last:p0;const lab=sh.querySelector(".cv-shl span");if(lab&&p1>p0)lab.textContent=`Pages ${p0} → ${p1}`;for(let k=1;p0+k<=p1&&k<12;k++){const d=document.createElement("div");d.className="cv-fold";d.style.top=k*700+"px";d.innerHTML=`<span>↓ environ ici, la suite passe page ${p0+k}</span>`;sh.appendChild(d)}});
  /* ---- redimensionner un bloc ---- */
- root.addEventListener("pointerdown",ev=>{const hd=ev.target.closest(".cv-rs");if(!hd)return;ev.preventDefault();ev.stopPropagation();if(EDIT)stopEdit(true);const b=hd.closest(".cv-b"),i=+b.dataset.i,w=b.querySelector(".cv-in>.bh");if(!w)return;
-  const pc=w.className,ps=w.getAttribute("style")||"";w.className="bh";w.removeAttribute("style");const nat=w.offsetHeight;w.classList.add("sq");const tight=w.offsetHeight;w.className=pc;if(ps)w.setAttribute("style",ps);else w.removeAttribute("style");
+ root.addEventListener("pointerdown",ev=>{const hd=ev.target.closest(".cv-rs");if(!hd)return;ev.preventDefault();ev.stopPropagation();if(EDIT)stopEdit(true);const b=hd.closest(".cv-b"),i=+b.dataset.i,w=b.querySelector(".cv-in .bh");if(!w)return;
+  const pc=w.className,ps=w.getAttribute("style")||"";w.className="bh";w.removeAttribute("style");const nat=w.offsetHeight;w.classList.add("sq");w.classList.add("sqm");const shr=[...w.querySelectorAll(":scope>:is(.ill3,svg.ill,figure,.qt-ob,.pblk)")].reduce((a,x)=>a+Math.max(0,x.offsetHeight-44),0);const tight=Math.max(30,w.offsetHeight-shr);w.classList.remove("sqm");w.className=pc;if(ps)w.setAttribute("style",ps);else w.removeAttribute("style");
   const h0=w.getBoundingClientRect().height,y0=ev.clientY,lab=hd.querySelector("span");let hv=Math.round(h0),moved=false;
   b.classList.add("resizing");root.classList.add("resizing");try{hd.setPointerCapture(ev.pointerId)}catch(x){}
   const mv=e2=>{moved=true;hv=Math.round(Math.max(tight,Math.min(680,h0+(e2.clientY-y0))));w.className="bh"+(hv<nat-1?" sq":"");w.style.setProperty("--bh",hv+"px");lab.textContent=hv<=tight?"minimum":hv+" px"};
