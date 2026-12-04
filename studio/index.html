@@ -891,7 +891,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .evs.c3 .ev:nth-child(4):nth-last-child(2){grid-column:1/2;margin-left:50%;margin-right:-50%}
 .evs.c3 .ev:nth-child(5):last-child{margin-left:50%;margin-right:-50%}
 .evs.c3 .ev{padding:22px 6px 8px}
-.evs.c3 .ev-nm{font-size:clamp(28px,7cqi,32px);margin:2px 0 6px}
+.evs.c3 .ev-nm{font-size:calc(clamp(28px,7cqi,32px)*var(--nz,1));margin:0 0 3px}
 .evs.c3 .ev-old{font-size:12px;min-height:3.75em}
 .evs.c3 .ev-to{font-size:13px;padding:5px 6px}
 .evs.c3 img.ev-seal{width:38px;top:-15px}
@@ -901,7 +901,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .ev::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(231,28,124,.3);border-radius:5px;pointer-events:none}
 img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-width:none;margin:0;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 4px 4px rgba(120,0,40,.3));z-index:2;animation:none}
 .ev-c{font:600 11.5px/1 Dubai,Rubik,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a7a48}
-.ev-nm{font:400 clamp(30px,7.5cqi,36px)/1.05 "Pinyon Script","Great Vibes",cursive;color:#1c2340;margin:3px 0 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-nm{font:400 calc(clamp(30px,7.5cqi,36px)*var(--nz,1))/1.3 "Pinyon Script","Great Vibes",cursive;color:#1c2340;margin:0 0 4px;padding:0 6px;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:visible}
 .ev-old{box-sizing:border-box;width:100%;min-height:2.5em;display:flex;align-items:center;justify-content:center;padding:0 4px;font:600 12.5px/1.25 Dubai,Rubik,system-ui,sans-serif;color:#6b5d4c;overflow-wrap:anywhere}
 .ev-dn{width:16px;height:18px;margin:5px 0;flex:none}
 .ev-to{flex:none;box-sizing:border-box;width:100%;height:calc(3.6em + 12px);display:flex;align-items:center;justify-content:center;text-align:center;font:700 14px/1.2 Dubai,Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);padding:6px 8px;border-radius:12px;overflow-wrap:anywhere;box-shadow:0 6px 12px -6px rgba(231,28,124,.7)}
@@ -1086,7 +1086,7 @@ const R={
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,flow:1,html:`${head}<div class="flow court2">${L.map(row).join("")}</div><div class="grow"></div>`}]},
  evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres).slice(0,6);
-  const row=(p,i)=>`<article class="ev" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
+  const row=(p,i)=>`<article class="ev" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm" style="--nz:${Math.min(1,9/Math.max(9,String(p.prenom||"").length)).toFixed(2)}">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -1771,7 +1771,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796398781";
+const STUDIO_V="1796399089";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
