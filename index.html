@@ -591,6 +591,11 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .tl.done .tl-n{animation:tlPop .45s cubic-bezier(.2,1.8,.4,1)}
 @keyframes tlPop{40%{transform:scale(1.08)}}
 .cvmode .tl .tl-n::after{width:34cqi}
+.f-ele{font-family:"Playfair Display",Georgia,serif;font-size:1.06em}
+.f-plume{font-family:"Great Vibes","Pinyon Script",cursive;font-size:1.45em;line-height:1.1;font-weight:400}
+.f-caps{text-transform:uppercase;letter-spacing:.14em;font-size:.88em;font-weight:600}
+.cvf.ed span[data-t=elegante]{font-family:"Playfair Display",Georgia,serif}.cvf.ed span[data-t=plume]{font-family:"Great Vibes",cursive;font-size:1.45em}.cvf.ed span[data-t=capitales]{text-transform:uppercase;letter-spacing:.14em;font-size:.88em}
+.cv-etb select{all:unset;cursor:pointer;color:#fff;font:600 12.5px/28px Dubai,Rubik,sans-serif;height:28px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.1)}.cv-etb select option{color:#2D3F58;background:#fff}
 /* ===== Évolutions de service : cartons ===== */
 .evs{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;padding-top:18px;margin:0 0 auto}
 .ev:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
@@ -690,7 +695,7 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 <script>
 {
 const INLINE=null;
-const GZ_V="1796397270";
+const GZ_V="1796397696";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -706,8 +711,8 @@ const emo=x=>{const s=String(x||"").trim(),k=EMO[s]||EMO[s.replace(/\uFE0F/g,"")
 const pic=n=>isPic(n)?p3(n):PIC[n]?`<svg class="pic ink" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#E71C7C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#skt)">${PIC[n]}</g></svg>`:"";
 const EMO_RE=new RegExp("("+Object.keys(EMO).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","g");
 const fmt=x=>tagz(e(x).replace(/\*\*(.+?)\*\*/g,'<strong class="pk">$1</strong>').replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,'$1<em>$2</em>').replace(EMO_RE,(m0,k)=>{for(const n of String(EMO[k]).split("|")){const h=pic(n);if(h)return h}return m0}).replace(/:([a-z0-9]+):/g,(m0,k)=>PIC[k]||isPic(k)?pic(k):m0));
-const TAGS={rose:"c-rose",bleu:"c-bleu",or:"c-or",gris:"c-gris",grand:"t-grand",tresgrand:"t-tgrand",petit:"t-petit",calli:"calli",souligne:"soul"};
-const tagz=x=>{for(let n=0;n<4;n++){const y=x.replace(/\[(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne)\]([\s\S]*?)\[\/\1\]/g,(m0,k,c)=>`<span class="${TAGS[k]}">${c}</span>`);if(y===x)break;x=y}return x.replace(/\[\/?(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne)\]/g,"")};
+const TAGS={rose:"c-rose",bleu:"c-bleu",or:"c-or",gris:"c-gris",grand:"t-grand",tresgrand:"t-tgrand",petit:"t-petit",calli:"calli",souligne:"soul",elegante:"f-ele",plume:"f-plume",capitales:"f-caps"};
+const tagz=x=>{for(let n=0;n<4;n++){const y=x.replace(/\[(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne|elegante|plume|capitales)\]([\s\S]*?)\[\/\1\]/g,(m0,k,c)=>`<span class="${TAGS[k]}">${c}</span>`);if(y===x)break;x=y}return x.replace(/\[\/?(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne|elegante|plume|capitales)\]/g,"")};
 const srcOf=u=>/^(https?:|data:image\/)/.test(u)?u:ROOT+u.replace(/^\.?\//,"");
 const yearMorph=y=>{if(!/^\d{2,6}$/.test(y))return `<span class="vx-dg">${e(y)}</span>`;const pv=String(+y-1).padStart(y.length,"0");let k=0;while(k<y.length&&y[k]===pv[k])k++;if(k>=y.length)return `<span class="vx-dg">${e(y)}</span>`;return `<span class="vx-dg" aria-hidden="true">${y.slice(0,k)}</span><span class="vx-mo" aria-hidden="true"><span class="vx-old vx-dg">${pv.slice(k)}</span><span class="vx-new vx-dg">${y.slice(k)}</span><span class="vx-spk">${"<i></i>".repeat(10)}</span></span>`};
 const ini=a=>{a=String(a||"").trim();if(!a)return "";if(a.length<=6||/\./.test(a))return a;return a.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+".").join("")};
@@ -870,7 +875,7 @@ if(D.__canvas){
  /* ---- édition directe ---- */
  const escA=e,escH=e;
  const pictoEd=k=>`<span class="edp" data-p="${k}" contenteditable="false">${pic(k)}</span>`;
- const inlEd=x=>{let h=escH(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,"$1<i>$2</i>");for(let n=0;n<4;n++){const y=h.replace(/\[(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne)\]([\s\S]*?)\[\/\1\]/g,'<span data-t="$1">$2</span>');if(y===h)break;h=y}return h.replace(/:([a-z0-9]+):/g,(m,k)=>PIC[k]||isPic(k)?pictoEd(k):m).replace(/\n/g,"<br>")};
+ const inlEd=x=>{let h=escH(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*(?=\S)(.+?)\*/g,"$1<i>$2</i>");for(let n=0;n<4;n++){const y=h.replace(/\[(rose|bleu|or|gris|grand|tresgrand|petit|calli|souligne|elegante|plume|capitales)\]([\s\S]*?)\[\/\1\]/g,'<span data-t="$1">$2</span>');if(y===h)break;h=y}return h.replace(/:([a-z0-9]+):/g,(m,k)=>PIC[k]||isPic(k)?pictoEd(k):m).replace(/\n/g,"<br>")};
  const chipEd=raw=>`<div class="chip" contenteditable="false" data-raw="${escA(raw)}" title="Élément à modifier dans le panneau de gauche">${parasR(raw)}</div>`;
  const toEd=md=>{const ps=String(md||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);if(!ps.length)return "<p><br></p>";return ps.map(raw=>{let x=raw;if(/^(!\[|\[citation|>|-{3,}$)/i.test(x)||/^\[(?:(?:petit|moyen|grand|tres grand)\s+)?espace(?:\s+\w+)?\]$/i.test(x))return chipEd(x);let al="",cad=false,m;while((m=x.match(/^\[(centre|droite|gauche|justifie|cadre)\]\s*/i))){const k=m[1].toLowerCase();if(k==="cadre")cad=true;else if(k!=="gauche")al=k;x=x.slice(m[0].length)}x=x.replace(/\s*\[\/(centre|droite|gauche|justifie|cadre)\]/gi,"");if(/^!\[/.test(x))return chipEd(raw);return `<p${al?` data-al="${al}"`:""}${cad?' data-cadre="1"':""}>${inlEd(x)||"<br>"}</p>`}).join("")};
  const serEd=n=>{if(n.nodeType===3)return n.nodeValue.replace(/ /g," ").replace(/\n/g," ");if(n.nodeType!==1)return "";const tg=n.tagName,inner=()=>[...n.childNodes].map(serEd).join("");if(tg==="BR")return "\n";if(n.dataset&&n.dataset.p)return `:${n.dataset.p}:`;if(n.classList.contains("chip"))return "";const W=(a,b)=>{const s=inner(),m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[2]?m[1]+a+m[2]+b+m[3]:s};if(tg==="B"||tg==="STRONG")return W("**","**");if(tg==="I"||tg==="EM")return W("*","*");if(tg==="SPAN"&&n.dataset.t)return W(`[${n.dataset.t}]`,`[/${n.dataset.t}]`);if(/^(P|DIV|LI|H[1-6])$/.test(tg))return inner()+"\n";return inner()};
@@ -878,11 +883,16 @@ if(D.__canvas){
  try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(err){}
  let EDIT=null,PEND=null;
  const tbar=document.createElement("div");tbar.className="cv-etb";tbar.hidden=true;tbar.setAttribute("role","toolbar");tbar.setAttribute("aria-label","Mise en forme");
- tbar.innerHTML=`<button type="button" data-c="b" title="Gras rose (Ctrl+B)"><b>G</b></button><button type="button" data-c="i" title="Italique (Ctrl+I)"><i>I</i></button><button type="button" data-c="rose" title="Texte rose" class="c-r">A</button><button type="button" data-c="or" title="Texte doré" class="c-o">A</button><button type="button" data-c="grand" title="Texte plus grand">A+</button><button type="button" data-c="al" title="Centrer le paragraphe">≡</button><button type="button" data-c="ok" class="ok">✓ Terminé</button>`;
+ tbar.innerHTML=`<button type="button" data-c="b" title="Gras rose (Ctrl+B)"><b>G</b></button><button type="button" data-c="i" title="Italique (Ctrl+I)"><i>I</i></button><button type="button" data-c="rose" title="Texte rose" class="c-r">A</button><button type="button" data-c="or" title="Texte doré" class="c-o">A</button><button type="button" data-c="grand" title="Texte plus grand">A+</button><select data-c="font" title="Écriture des mots sélectionnés"><option value="">Écriture…</option><option value="__n">Normale</option><option value="elegante">Élégante</option><option value="calli">Calligraphie</option><option value="plume">Plume</option><option value="capitales">CAPITALES</option></select><button type="button" data-c="al" title="Centrer le paragraphe">≡</button><button type="button" data-c="ok" class="ok">✓ Terminé</button>`;
  document.body.appendChild(tbar);
  const posBar=()=>{if(!EDIT)return;const r=EDIT.el.getBoundingClientRect();tbar.style.top=Math.max(4,r.top+scrollY-46)+"px";tbar.style.left=Math.max(6,r.left+scrollX)+"px"};
  const wrapT=t=>{const sl=getSelection();if(!sl.rangeCount||sl.isCollapsed)return;const r=sl.getRangeAt(0);if(!EDIT.el.contains(r.commonAncestorContainer))return;const cur=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement).closest("span[data-t]");if(cur&&cur.dataset.t===t&&EDIT.el.contains(cur)){cur.replaceWith(...cur.childNodes);return}const sp=document.createElement("span");sp.dataset.t=t;sp.appendChild(r.extractContents());r.insertNode(sp);sl.removeAllRanges();const r2=document.createRange();r2.selectNodeContents(sp);sl.addRange(r2)};
- tbar.addEventListener("mousedown",ev=>ev.preventDefault());
+ let svR=null;
+ tbar.addEventListener("mousedown",ev=>{if(ev.target.closest("select")){const sl=getSelection();svR=sl.rangeCount?sl.getRangeAt(0).cloneRange():null;return}ev.preventDefault()});
+ tbar.addEventListener("change",ev=>{const sel=ev.target.closest("select");if(!sel||!EDIT)return;const v=sel.value;sel.value="";EDIT.el.focus();if(svR){const sl=getSelection();sl.removeAllRanges();sl.addRange(svR)}if(!v)return;const FN=["calli","elegante","plume","capitales"];
+  const sl=getSelection();if(!sl.rangeCount||sl.isCollapsed)return;const r=sl.getRangeAt(0);
+  [...EDIT.el.querySelectorAll("span[data-t]")].forEach(x=>{if(FN.includes(x.dataset.t)&&r.intersectsNode(x)&&(v==="__n"||x.dataset.t!=="capitales"&&v!=="capitales"))x.replaceWith(...x.childNodes)});
+  if(v!=="__n")wrapT(v);EDIT.el.normalize()});
  tbar.addEventListener("click",ev=>{const bt=ev.target.closest("button");if(!bt||!EDIT)return;const c=bt.dataset.c;if(c==="ok"){stopEdit(true);return}if(!EDIT.rich)return;
   if(c==="b")document.execCommand("bold");else if(c==="i")document.execCommand("italic");else if(c==="rose"||c==="or"||c==="grand")wrapT(c);
   else if(c==="al"){const sl=getSelection();let n=sl.anchorNode;n=n&&(n.nodeType===1?n:n.parentElement);const pp=n&&n.closest("p");if(pp&&EDIT.el.contains(pp)){if(pp.dataset.al==="centre")delete pp.dataset.al;else pp.dataset.al="centre"}}});
@@ -898,7 +908,7 @@ if(D.__canvas){
   const v=rich?fromEd(el):el.textContent.replace(/\s+/g," ").trim();el.contentEditable="false";b.draggable=true;
   if(save&&v!==orig){if(DD.stories&&DD.stories[i])DD.stories[i][f]=v;post({t:"set",i,f,v})}
   if(PEND){const m=PEND;PEND=null;onData(m)}else draw()};
- root.addEventListener("focusout",ev=>{if(!EDIT||ev.target!==EDIT.el)return;setTimeout(()=>{if(EDIT&&!EDIT.el.contains(document.activeElement))stopEdit(true)},120)});
+ root.addEventListener("focusout",ev=>{if(!EDIT||ev.target!==EDIT.el)return;setTimeout(()=>{if(EDIT&&!EDIT.el.contains(document.activeElement)&&!tbar.contains(document.activeElement))stopEdit(true)},120)});
  root.addEventListener("keydown",ev=>{if(!EDIT||!EDIT.el.contains(ev.target))return;ev.stopPropagation();if(ev.key==="Escape"){ev.preventDefault();stopEdit(true)}else if(ev.key==="Enter"&&!EDIT.rich){ev.preventDefault();stopEdit(true)}},true);
  root.addEventListener("paste",ev=>{if(!EDIT||!EDIT.el.contains(ev.target))return;ev.preventDefault();const tx=(ev.clipboardData||window.clipboardData).getData("text/plain");if(!EDIT.rich){document.execCommand("insertText",false,tx.replace(/\s+/g," "));return}const parts=tx.replace(/\r/g,"").split(/\n\s*\n/);parts.forEach((pt,k)=>{if(k)document.execCommand("insertParagraph");document.execCommand("insertText",false,pt.replace(/\n/g," "))})});
  addEventListener("scroll",posBar,{passive:true});addEventListener("resize",posBar);
