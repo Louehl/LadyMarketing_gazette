@@ -695,7 +695,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 <script>
 {
 const INLINE=null;
-const GZ_V="1796392989";
+const GZ_V="1796393311";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -757,7 +757,7 @@ function fireworks(c,el){const ctx=c.getContext("2d");let W=0,H=0,parts=[],raf=0
  el.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")on=false});
  el.addEventListener("click",ev=>{if(ev.target.closest("button,input,a"))return;const r=c.getBoundingClientRect(),zk=c.offsetWidth/(r.width||1);burst((ev.clientX-r.left)*zk,(ev.clientY-r.top)*zk);if(!on){on=true;auto=0;clearTimeout(offT);offT=setTimeout(()=>on=false,6000)}})}
 const R={
- couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":isPic(ik)?`<div class="ill3">${p3(ik,"p3big")}</div>`:(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${bhw(s,`${ill}<div class="cov-txt flow">${paras(s.texte,"texte")}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}`)}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
+ couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":isPic(ik)?`<div class="ill3">${p3(ik,"p3big")}</div>`:(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${bhw(s,`${ill}<div class="cov-txt flow">${paras(s.texte,"texte")}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}`)}<div class="grow"></div></div>`}]},
 
  texte:s=>[{auto:1,flow:1,kick:s.kicker||s.titre||"",html:`${kick(s)}${h2(s)}<div class="flow">${paras(s.texte,"texte")}</div><div class="grow"></div>${s.signature?`<p class="sig sigx">${p3("plume","sig-pl")}<span>${e(s.signature)}</span></p>`:""}`}],
  chiffres:s=>{const num=v=>{const m=String(v??"").replace(/\s/g,"").replace(",",".").match(/-?\d+(\.\d+)?/);return m?{v:+m[0],d:(m[1]||"").length?m[1].length-1:0}:null};
