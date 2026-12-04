@@ -610,6 +610,26 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .f-caps{text-transform:uppercase;letter-spacing:.14em;font-size:.88em;font-weight:600}
 .cvf.ed span[data-t=elegante]{font-family:"Playfair Display",Georgia,serif}.cvf.ed span[data-t=plume]{font-family:"Great Vibes",cursive;font-size:1.45em}.cvf.ed span[data-t=capitales]{text-transform:uppercase;letter-spacing:.14em;font-size:.88em}
 .cv-etb select{all:unset;cursor:pointer;color:#fff;font:600 12.5px/28px Dubai,Rubik,sans-serif;height:28px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.1)}.cv-etb select option{color:#2D3F58;background:#fff}
+
+/* ===== Boîte à ragots ===== */
+.rg{display:flex;flex-direction:column;gap:10px;margin:auto 0;padding:6px 0}
+.rg-box{position:relative;border-radius:14px;background:linear-gradient(170deg,#fffefa,#fbefe6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.5),0 12px 18px -14px rgba(110,60,30,.6);padding:18px 14px 12px}
+.rg-box::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(231,28,124,.3);border-radius:10px;pointer-events:none}
+img.rg-seal{position:absolute;top:-18px;right:16px;width:46px;height:auto;max-width:none;margin:0;transform:rotate(10deg);filter:drop-shadow(0 4px 4px rgba(120,0,40,.3));z-index:2;animation:none}
+.rg textarea{position:relative;z-index:1;box-sizing:border-box;width:100%;min-height:118px;resize:vertical;border:0;background:transparent;outline:none;font:italic 400 16px/1.55 "Playfair Display",Georgia,serif;color:#2D3F58;background-image:repeating-linear-gradient(transparent 0 24px,rgba(201,151,47,.25) 24px 25px);background-position:0 -1px}
+.rg textarea::placeholder{color:#b39b7a}
+.rg-sig{display:flex;align-items:center;gap:8px;font:500 13.5px Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;cursor:pointer;align-self:center}
+.rg-sig input{width:17px;height:17px;accent-color:#E71C7C}
+.rg-nom{align-self:center;width:min(260px,90%);box-sizing:border-box;text-align:center;font:500 14px Dubai,Rubik,sans-serif;padding:9px 12px;border-radius:10px;border:1.5px solid #e3d3b5;background:#fff;color:#2D3F58}
+.rg-nom[hidden]{display:none}
+.rg-go{align-self:center;font:700 15px Dubai,Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);border:0;border-radius:99px;padding:12px 26px;cursor:pointer;box-shadow:0 8px 16px -8px rgba(231,28,124,.8)}
+.rg-go:disabled{opacity:.6;cursor:wait}
+.rg-out{margin:0;min-height:1.3em;text-align:center;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58}
+.rg-out b{color:#E71C7C}
+.rg.sent .rg-box{animation:rgSend .9s cubic-bezier(.5,0,.3,1)}
+@keyframes rgSend{30%{transform:scale(.97) rotate(-1deg)}60%{transform:translateY(-14px) scale(.9);opacity:.25}100%{transform:none;opacity:1}}
+.rg.sent img.rg-seal{animation:rgSeal .6s .15s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rgSeal{0%{transform:rotate(10deg) scale(1)}40%{transform:rotate(-12deg) scale(1.5)}100%{transform:rotate(10deg) scale(1)}}
 /* ===== Évolutions de service : cartons ===== */
 .evs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:28px 12px;padding-top:18px;margin:0 0 auto}
 .ev:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
@@ -721,7 +741,7 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 <script>
 {
 const INLINE=null;
-const GZ_V="1796399733";
+const GZ_V="1796400172";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -820,6 +840,20 @@ const R={
   const row=(p,i)=>`<article class="ev" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm" style="--nz:${Math.min(1,9/Math.max(9,String(p.prenom||"").length)).toFixed(2)}">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
+ ragots:s=>{const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">La boîte à ragots</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
+  return[{auto:1,html:`${head}${paras(s.intro||"Un secret à souffler à votre Lady ? Une rumeur de couloir, une anecdote, une idée pour la prochaine gazette ? Glissez-la ici… elle restera entre nous.","intro")}<form class="rg" autocomplete="off"><div class="rg-box">${isPic("cachet")?p3("cachet","rg-seal"):""}<textarea maxlength="2000" rows="5" placeholder="${e(s.placeholder||"Très chère Lady, figurez-vous que…")}" aria-label="Votre message"></textarea></div><label class="rg-sig"><input type="checkbox"> <span>Signer de mon nom</span></label><input class="rg-nom" type="text" maxlength="80" placeholder="Prénom Nom" autocomplete="name" hidden><button class="rg-go" type="submit">${e(s.bouton||"Glisser dans la boîte")}</button><p class="rg-out" aria-live="polite"></p></form>`,
+  init:el=>{const f=$(".rg",el);if(!f)return;const ta=$("textarea",f),cb=$(".rg-sig input",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f);let busyR=false;
+   cb.onchange=()=>{nm.hidden=!cb.checked;if(cb.checked){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}};
+   ["keydown","keyup","pointerdown","touchstart"].forEach(t=>f.addEventListener(t,ev=>ev.stopPropagation()));
+   f.onsubmit=async ev=>{ev.preventDefault();if(busyR)return;const msg=ta.value.trim();if(!msg){out.textContent="Votre Lady attend au moins quelques mots…";ta.focus();return}
+    const nom=cb.checked?nm.value.replace(/\s+/g," ").trim().slice(0,80):"";if(cb.checked&&!nom){out.textContent="Indiquez votre nom, ou décochez la case pour rester anonyme.";nm.focus();return}
+    if(D.__preview||!/^https?:$/.test(location.protocol)){out.textContent="Aperçu : rien n’est envoyé depuis le studio.";return}
+    busyR=true;go.disabled=true;out.textContent="Envoi de votre missive…";
+    let vid=null;try{vid=localStorage.getItem("gz-vid")}catch(x){}
+    try{const r=await fetch(SB_URL+"/rest/v1/gazette_ragots",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({edition:typeof GZ_ED==="string"?GZ_ED:null,visitor:vid,nom:nom||null,message:msg})});
+     if(!r.ok)throw new Error(r.status);if(nom&&typeof gzSetNom==="function")gzSetNom(nom);ta.value="";f.classList.add("sent");out.innerHTML=`<b>Missive bien reçue.</b> Votre Lady en fera… bon usage. 🤫`;setTimeout(()=>f.classList.remove("sent"),1600)}
+    catch(err){out.textContent="Oups, la missive s’est égarée. Réessayez dans un instant."}
+    busyR=false;go.disabled=false}}}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
   init:el=>{const box=$(".quiz",el),Q=(s.questions||[]).filter(q=>q.question);let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};

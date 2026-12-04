@@ -239,6 +239,22 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
 .st-names span{font:500 11.5px Dubai,Rubik,sans-serif;color:#2D3F58;background:#fdeef4;border-radius:99px;padding:3px 9px}
 .st-names span.an{background:#f1f1f1;color:#8a8f99}
 .st-wait{color:#7b8699;font:500 14px Dubai,Rubik,sans-serif}
+
+#rgBadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:#E71C7C;color:#fff;font:700 11.5px/1 Dubai,Rubik,sans-serif}
+#rgBadge[hidden]{display:none}
+#rgBody{overflow:auto;padding:18px 22px 28px;background:#f7f4ef;flex:1}
+.rg-f{display:flex;gap:8px;margin-bottom:14px}
+.rg-f button{border:1px solid #e3dccf;background:#fff;border-radius:99px;padding:6px 12px;font:600 12.5px Dubai,Rubik,sans-serif;color:#5b6474;cursor:pointer}
+.rg-f button.on{background:#2D3F58;color:#fff;border-color:#2D3F58}
+.rg-m{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;border:1px solid #eee5d8;position:relative}
+.rg-m.new{border-color:#f3a9cb;box-shadow:0 0 0 3px rgba(231,28,124,.08)}
+.rg-m .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 12px Dubai,Rubik,sans-serif;color:#9aa1af;margin-bottom:6px}
+.rg-m .hd b{font-size:13.5px;color:#2D3F58}.rg-m .hd b.an{color:#9aa1af;font-style:italic;font-weight:600}
+.rg-m .hd .nw{background:#E71C7C;color:#fff;border-radius:4px;padding:2px 6px;font-size:10.5px;letter-spacing:.06em}
+.rg-m .tx{font:400 14.5px/1.55 Dubai,Rubik,sans-serif;color:#2D3F58;white-space:pre-wrap;overflow-wrap:anywhere}
+.rg-m .ac{display:flex;gap:6px;margin-top:10px}
+.rg-m .ac button{border:1px solid #e3dccf;background:#fff;border-radius:8px;padding:5px 10px;font:600 12px Dubai,Rubik,sans-serif;color:#5b6474;cursor:pointer}
+.rg-m .ac button:hover{border-color:#E71C7C;color:#E71C7C}
 </style>
 </head>
 <body class="locked">
@@ -262,6 +278,7 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
   <button class="b" id="bExport" type="button" title="Copie de secours de la gazette en fichier">Télécharger</button>
   <a class="b" href="../" target="_blank" rel="noopener" style="text-decoration:none">Voir en ligne ↗</a>
   <button class="b" id="bStats" type="button">📈 Statistiques</button>
+  <button class="b" id="bRagots" type="button">🤫 Ragots <span id="rgBadge" hidden></span></button>
   <span id="who" style="font-size:13px;opacity:.85"></span>
   <button class="b" id="bLogin" type="button">Se connecter</button>
   <span id="saveState" aria-live="polite"></span>
@@ -306,6 +323,12 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
   <div class="mbox stbox">
     <div class="mhead"><b id="stTitle">📈 Statistiques de lecture</b><select id="stEd" aria-label="Édition"></select><span class="sp"></span><button class="b lt sm" id="stRef" type="button">↻ Actualiser</button><button class="b lt sm" id="stClose" type="button">✕ Fermer</button></div>
     <div id="stBody"></div>
+  </div>
+</div>
+<div class="modal" id="rgModal" hidden role="dialog" aria-modal="true" aria-labelledby="rgTitle">
+  <div class="mbox stbox">
+    <div class="mhead"><b id="rgTitle">🤫 La boîte à ragots</b><span class="sp"></span><button class="b lt sm" id="rgRef" type="button">↻ Actualiser</button><button class="b lt sm" id="rgClose" type="button">✕ Fermer</button></div>
+    <div id="rgBody"></div>
   </div>
 </div>
 <div class="msg" id="msg"></div>
@@ -925,6 +948,26 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .f-caps{text-transform:uppercase;letter-spacing:.14em;font-size:.88em;font-weight:600}
 .cvf.ed span[data-t=elegante]{font-family:"Playfair Display",Georgia,serif}.cvf.ed span[data-t=plume]{font-family:"Great Vibes",cursive;font-size:1.45em}.cvf.ed span[data-t=capitales]{text-transform:uppercase;letter-spacing:.14em;font-size:.88em}
 .cv-etb select{all:unset;cursor:pointer;color:#fff;font:600 12.5px/28px Dubai,Rubik,sans-serif;height:28px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.1)}.cv-etb select option{color:#2D3F58;background:#fff}
+
+/* ===== Boîte à ragots ===== */
+.rg{display:flex;flex-direction:column;gap:10px;margin:auto 0;padding:6px 0}
+.rg-box{position:relative;border-radius:14px;background:linear-gradient(170deg,#fffefa,#fbefe6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.5),0 12px 18px -14px rgba(110,60,30,.6);padding:18px 14px 12px}
+.rg-box::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(231,28,124,.3);border-radius:10px;pointer-events:none}
+img.rg-seal{position:absolute;top:-18px;right:16px;width:46px;height:auto;max-width:none;margin:0;transform:rotate(10deg);filter:drop-shadow(0 4px 4px rgba(120,0,40,.3));z-index:2;animation:none}
+.rg textarea{position:relative;z-index:1;box-sizing:border-box;width:100%;min-height:118px;resize:vertical;border:0;background:transparent;outline:none;font:italic 400 16px/1.55 "Playfair Display",Georgia,serif;color:#2D3F58;background-image:repeating-linear-gradient(transparent 0 24px,rgba(201,151,47,.25) 24px 25px);background-position:0 -1px}
+.rg textarea::placeholder{color:#b39b7a}
+.rg-sig{display:flex;align-items:center;gap:8px;font:500 13.5px Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;cursor:pointer;align-self:center}
+.rg-sig input{width:17px;height:17px;accent-color:#E71C7C}
+.rg-nom{align-self:center;width:min(260px,90%);box-sizing:border-box;text-align:center;font:500 14px Dubai,Rubik,sans-serif;padding:9px 12px;border-radius:10px;border:1.5px solid #e3d3b5;background:#fff;color:#2D3F58}
+.rg-nom[hidden]{display:none}
+.rg-go{align-self:center;font:700 15px Dubai,Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);border:0;border-radius:99px;padding:12px 26px;cursor:pointer;box-shadow:0 8px 16px -8px rgba(231,28,124,.8)}
+.rg-go:disabled{opacity:.6;cursor:wait}
+.rg-out{margin:0;min-height:1.3em;text-align:center;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58}
+.rg-out b{color:#E71C7C}
+.rg.sent .rg-box{animation:rgSend .9s cubic-bezier(.5,0,.3,1)}
+@keyframes rgSend{30%{transform:scale(.97) rotate(-1deg)}60%{transform:translateY(-14px) scale(.9);opacity:.25}100%{transform:none;opacity:1}}
+.rg.sent img.rg-seal{animation:rgSeal .6s .15s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rgSeal{0%{transform:rotate(10deg) scale(1)}40%{transform:rotate(-12deg) scale(1.5)}100%{transform:rotate(10deg) scale(1)}}
 /* ===== Évolutions de service : cartons ===== */
 .evs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:28px 12px;padding-top:18px;margin:0 0 auto}
 .ev:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
@@ -1135,6 +1178,20 @@ const R={
   const row=(p,i)=>`<article class="ev" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm" style="--nz:${Math.min(1,9/Math.max(9,String(p.prenom||"").length)).toFixed(2)}">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
+ ragots:s=>{const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">La boîte à ragots</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
+  return[{auto:1,html:`${head}${paras(s.intro||"Un secret à souffler à votre Lady ? Une rumeur de couloir, une anecdote, une idée pour la prochaine gazette ? Glissez-la ici… elle restera entre nous.","intro")}<form class="rg" autocomplete="off"><div class="rg-box">${isPic("cachet")?p3("cachet","rg-seal"):""}<textarea maxlength="2000" rows="5" placeholder="${e(s.placeholder||"Très chère Lady, figurez-vous que…")}" aria-label="Votre message"></textarea></div><label class="rg-sig"><input type="checkbox"> <span>Signer de mon nom</span></label><input class="rg-nom" type="text" maxlength="80" placeholder="Prénom Nom" autocomplete="name" hidden><button class="rg-go" type="submit">${e(s.bouton||"Glisser dans la boîte")}</button><p class="rg-out" aria-live="polite"></p></form>`,
+  init:el=>{const f=$(".rg",el);if(!f)return;const ta=$("textarea",f),cb=$(".rg-sig input",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f);let busyR=false;
+   cb.onchange=()=>{nm.hidden=!cb.checked;if(cb.checked){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}};
+   ["keydown","keyup","pointerdown","touchstart"].forEach(t=>f.addEventListener(t,ev=>ev.stopPropagation()));
+   f.onsubmit=async ev=>{ev.preventDefault();if(busyR)return;const msg=ta.value.trim();if(!msg){out.textContent="Votre Lady attend au moins quelques mots…";ta.focus();return}
+    const nom=cb.checked?nm.value.replace(/\s+/g," ").trim().slice(0,80):"";if(cb.checked&&!nom){out.textContent="Indiquez votre nom, ou décochez la case pour rester anonyme.";nm.focus();return}
+    if(D.__preview||!/^https?:$/.test(location.protocol)){out.textContent="Aperçu : rien n’est envoyé depuis le studio.";return}
+    busyR=true;go.disabled=true;out.textContent="Envoi de votre missive…";
+    let vid=null;try{vid=localStorage.getItem("gz-vid")}catch(x){}
+    try{const r=await fetch(SB_URL+"/rest/v1/gazette_ragots",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({edition:typeof GZ_ED==="string"?GZ_ED:null,visitor:vid,nom:nom||null,message:msg})});
+     if(!r.ok)throw new Error(r.status);if(nom&&typeof gzSetNom==="function")gzSetNom(nom);ta.value="";f.classList.add("sent");out.innerHTML=`<b>Missive bien reçue.</b> Votre Lady en fera… bon usage. 🤫`;setTimeout(()=>f.classList.remove("sent"),1600)}
+    catch(err){out.textContent="Oups, la missive s’est égarée. Réessayez dans un instant."}
+    busyR=false;go.disabled=false}}}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
   init:el=>{const box=$(".quiz",el),Q=(s.questions||[]).filter(q=>q.question);let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
@@ -1437,6 +1494,7 @@ const T={
  photo:{nom:"Photo",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("image","Photo","image"),L("legende","Légende sous la photo (facultatif)"),L("taille","Taille","select",{grande:"Grande",moyenne:"Moyenne",pleine:"Toute la page",petite:"Petite"}),L("forme","Forme","select",{arrondie:"Coins arrondis",normale:"Normale",ronde:"Ronde",cadre:"Photo encadrée"}),L("texte","Texte sous la photo (facultatif)","area",HELP)]},
  portraits:{nom:"Portraits (nouveaux talents)",auto:1,f:[KICK,TIT,L("personnes","Personnes (les pages se créent toutes seules selon la longueur des textes)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("description","Présentation (une ligne vide = nouveau paragraphe, **mots** = gras rose)","area"),L("anecdote","Phrase de fin en gras (le mot de Lady Marketing)"),L("photo","Photo (facultatif)","image")],mk:()=>({civilite:"Lady",prenom:"",description:"",anecdote:"",photo:""})})]},
  evolutions:{nom:"Évolutions (changements de service)",auto:1,f:[KICK,TIT,L("intro","Petit texte d’introduction (facultatif)","area"),L("personnes","Personnes (jusqu’à 6 par bloc : au-delà, ajoute un 2e bloc Évolutions)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("avant","Ancien service (ex. : Front Office)"),L("apres","Nouveau service (ex. : Back Office)")],mk:()=>({civilite:"Lady",prenom:"",avant:"",apres:""})})]},
+ ragots:{nom:"Boîte à ragots (messages privés)",f:[KICK,TIT,L("intro","Texte d’invitation (facultatif)","area"),L("placeholder","Texte d’exemple dans la boîte (facultatif)"),L("bouton","Texte du bouton (facultatif)")]},
  quiz:{nom:"Quiz",f:[KICK,TIT,L("intro","Introduction","area"),L("melanger","Mélanger l'ordre des questions","bool"),L("questions","Questions","list",{item:"Question",f:[L("question","Question"),L("r1","Réponse 1"),L("r2","Réponse 2"),L("r3","Réponse 3 (facultatif)"),L("bonne","Bonne réponse","select",{1:"Réponse 1",2:"Réponse 2",3:"Réponse 3"})],mk:()=>({question:"",r1:"",r2:"",r3:"",bonne:"1"})}),L("bravo","Message si 80 % ou plus de bonnes réponses"),L("moyen","Message entre 50 et 80 %"),L("rate","Message sous 50 %")]},
  enquete:{nom:"Enquête",f:[KICK,TIT,L("consigne","Consigne"),L("suspects","Suspects","list",{item:"Suspect",f:[L("emoji","Emoji"),L("service","Service"),L("surnom","Surnom"),L("temoignage","Témoignage","area")],mk:()=>({emoji:"🕵️",service:"",surnom:"",temoignage:""})}),L("coupable","Numéro du coupable (1 = premier suspect de la liste)","num"),L("bouton","Texte du bouton"),L("victoire","Message si on trouve le coupable","area"),L("echec","Message si on se trompe","area")]},
  test:{nom:"Test de personnalité",f:[KICK,TIT,L("profils","Les 4 profils (A, B, C, D)","list",{item:"Profil",fixed:4,f:[L("nom","Nom du profil"),L("description","Description","area")]}),L("questions","Questions (chaque réponse A, B, C, D donne un point au profil du même rang)","list",{item:"Question",f:[L("question","Question"),L("a","Réponse A"),L("b","Réponse B"),L("c","Réponse C"),L("d","Réponse D")],mk:()=>({question:"",a:"",b:"",c:"",d:""})})]},
@@ -1630,7 +1688,7 @@ function toolbar(ta){
  const wrap=document.createElement("div");wrap.className="tbw";wrap.append(tb,ip,pp,cp);return wrap}
 
 /* ---------- Pages et blocs ---------- */
-const ICO={couverture:"✉️",texte:"📝",photo:"📷",picto:"🎀",citation:"❝",sondage:"📊",espace:"↕️",voeux:"🎆",fin:"🏁",chiffres:"🔢",portraits:"👤",evolutions:"🌟",quiz:"❓",enquete:"🕵️",test:"🧪",horoscope:"🔮",meme:"😂",cartes:"🃏",agenda:"📅",potin:"🤫",anniversaires:"🎂"};
+const ICO={couverture:"✉️",texte:"📝",photo:"📷",picto:"🎀",citation:"❝",sondage:"📊",espace:"↕️",voeux:"🎆",fin:"🏁",chiffres:"🔢",portraits:"👤",evolutions:"🌟",ragots:"🤫",quiz:"❓",enquete:"🕵️",test:"🧪",horoscope:"🔮",meme:"😂",cartes:"🃏",agenda:"📅",potin:"🤫",anniversaires:"🎂"};
 const QUICK=[["texte","📝 Texte"],["photo","📷 Photo"],["citation","❝ Citation"],["sondage","📊 Sondage"],["espace","↕️ Espace"]];
 const escH=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const escA=s=>escH(s).replace(/"/g,"&quot;");
@@ -1836,7 +1894,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796399733";
+const STUDIO_V="1796400172";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
@@ -1847,6 +1905,26 @@ $("#pvOpen").onclick=()=>{$("#pvModal").hidden=false;$("#pv").srcdoc=build(data,
 $("#pvClose").onclick=()=>{$("#pvModal").hidden=true;$("#pv").srcdoc="";$("#pvOpen").focus()};
 $("#pvModal").onclick=ev=>{if(ev.target===$("#pvModal"))$("#pvClose").click()};
 
+
+
+/* ---------- Boîte à ragots ---------- */
+{let F="nonlus",M=[];
+ const badge=async()=>{if(!sb||!user)return;const {count}=await sb.from("gazette_ragots").select("id",{count:"exact",head:true}).eq("lu",false);const b=$("#rgBadge");if(b){b.hidden=!count;b.textContent=count||""}};
+ window.__rgBadge=badge;
+ const draw=()=>{const B=$("#rgBody"),L=M.filter(m=>F==="tous"||!m.lu),nl=M.filter(m=>!m.lu).length;
+  const fd=d=>new Date(d).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  B.innerHTML=`<div class="rg-f"><button type="button" data-f="nonlus" class="${F==="nonlus"?"on":""}">Non lus (${nl})</button><button type="button" data-f="tous" class="${F==="tous"?"on":""}">Tous (${M.length})</button></div>`+(L.length?L.map(m=>`<div class="rg-m${m.lu?"":" new"}" data-id="${m.id}"><div class="hd">${m.nom?`<b>${escH(m.nom)}</b>`:`<b class="an">Anonyme</b>`}<span>· ${fd(m.created_at)}</span>${m.edition?`<span>· gazette ${escH(String(m.edition).replace(/-/," "))}</span>`:""}${m.lu?"":`<span class="nw">NOUVEAU</span>`}</div><div class="tx">${escH(m.message)}</div><div class="ac">${m.lu?`<button type="button" data-a="nonlu">Marquer non lu</button>`:`<button type="button" data-a="lu">✓ Marquer comme lu</button>`}<button type="button" data-a="del">🗑 Supprimer</button></div></div>`).join(""):`<p class="st-wait">${F==="nonlus"?"Aucun nouveau ragot. Les murs sont bien silencieux… pour l’instant. 🤫":"La boîte est vide pour l’instant."}</p>`)};
+ const load=async()=>{const B=$("#rgBody");B.innerHTML='<p class="st-wait">Ouverture de la boîte…</p>';if(!sb||!user){B.innerHTML='<p class="st-wait">Connecte-toi pour lire les ragots.</p>';return}
+  const {data:r,error}=await sb.from("gazette_ragots").select("*").order("created_at",{ascending:false}).limit(500);if(error){B.innerHTML=`<p class="st-wait">⚠ ${escH(error.message)}</p>`;return}M=r||[];draw();badge()};
+ $("#rgBody").addEventListener("click",async ev=>{const fb=ev.target.closest(".rg-f button");if(fb){F=fb.dataset.f;draw();return}const b=ev.target.closest(".ac button");if(!b)return;const card=b.closest(".rg-m"),id=+card.dataset.id,m=M.find(x=>x.id===id);if(!m)return;
+  if(b.dataset.a==="del"){if(!confirm("Supprimer définitivement ce ragot ?"))return;const {error}=await sb.from("gazette_ragots").delete().eq("id",id);if(error){toast("⚠ "+error.message);return}M=M.filter(x=>x.id!==id)}
+  else{const lu=b.dataset.a==="lu";const {error}=await sb.from("gazette_ragots").update({lu}).eq("id",id);if(error){toast("⚠ "+error.message);return}m.lu=lu}
+  draw();badge()});
+ $("#bRagots").onclick=()=>{$("#rgModal").hidden=false;load();$("#rgClose").focus()};
+ $("#rgClose").onclick=()=>{$("#rgModal").hidden=true;$("#bRagots").focus()};
+ $("#rgRef").onclick=load;
+ $("#rgModal").onclick=ev=>{if(ev.target===$("#rgModal"))$("#rgClose").click()};
+ setInterval(()=>{try{badge()}catch(x){}},60000)}
 
 /* ---------- Statistiques ---------- */
 {const fmtT=ms=>{const sc=Math.round(ms/1000);return sc<60?sc+" s":Math.floor(sc/60)+" min "+String(sc%60).padStart(2,"0")+" s"};
@@ -1903,7 +1981,7 @@ const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_W
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,pubArm=false,pubT;
 const fr=m=>/invalid login/i.test(m)?"E-mail ou mot de passe incorrect.":/network|fetch/i.test(m)?"Connexion impossible. Vérifiez votre réseau.":/row-level|permission|policy/i.test(m)?"Ce compte n'a pas le droit de publier la gazette.":m;
-const setUser=u=>{user=u;$("#who").textContent=u?u.email:"";["bDraft","bPublish","bLogout"].forEach(id=>$("#"+id).hidden=!u);["bSave","bLoad"].forEach(id=>$("#"+id).hidden=!!u);$("#bLogin").hidden=!!u};
+const setUser=u=>{user=u;setTimeout(()=>{try{window.__rgBadge&&window.__rgBadge()}catch(x){}},300);$("#who").textContent=u?u.email:"";["bDraft","bPublish","bLogout"].forEach(id=>$("#"+id).hidden=!u);["bSave","bLoad"].forEach(id=>$("#"+id).hidden=!!u);$("#bLogin").hidden=!!u};
 const openLogin=()=>{document.body.classList.add("locked")};
 $("#bLogin").hidden=true;
 const lock=msg=>{document.body.classList.add("locked");$("#gErr").textContent=msg||"";setTimeout(()=>$("#gEmail").focus(),50)};
