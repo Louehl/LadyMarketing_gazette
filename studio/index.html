@@ -950,6 +950,11 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .cv-etb select{all:unset;cursor:pointer;color:#fff;font:600 12.5px/28px Dubai,Rubik,sans-serif;height:28px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.1)}.cv-etb select option{color:#2D3F58;background:#fff}
 
 /* ===== Boîte à ragots ===== */
+.rg-intro{text-align:center;margin:0 auto;max-width:34ch}
+.rg-intro p{margin:0;font:italic 400 16.5px/1.6 "Playfair Display",Georgia,serif;color:#4a4f5e}
+.rg-intro em{font-style:italic;font-weight:700;color:#E71C7C}
+.rg-intro p::before,.rg-intro p::after{content:"❦";display:block;color:#c9972f;font-style:normal;font-size:15px;line-height:1;margin:4px 0}
+.rg-intro p::after{transform:rotate(180deg);margin-top:8px}
 .rg{display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto 0;padding:10px 0 4px}
 .rg-stage{position:relative;width:100%;perspective:900px}
 .rg-letter{position:relative;box-sizing:border-box;width:100%;padding:22px 24px 16px;background:
@@ -1204,7 +1209,7 @@ const R={
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  ragots:s=>{const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">La boîte à ragots</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
-  return[{auto:1,html:`${head}${paras(s.intro||"Un secret à souffler à votre Lady ? Une rumeur de couloir, une anecdote, une idée pour la prochaine gazette ? Glissez-la ici… elle restera entre nous.","intro")}<form class="rg" autocomplete="off"><div class="rg-stage"><div class="rg-letter">${isPic("plume")?p3("plume","rg-plume"):""}<p class="rg-to">Très chère Lady,</p><textarea maxlength="2000" rows="5" placeholder="${e(s.placeholder||"figurez-vous que…")}" aria-label="Votre message"></textarea><p class="rg-from">— <span>Un admirateur secret</span></p></div><div class="rg-env" aria-hidden="true"><div class="rg-env-b"></div><div class="rg-env-f"></div>${isPic("cachet")?p3("cachet","rg-envseal"):""}</div></div><div class="rg-mode" role="group" aria-label="Signature"><button type="button" data-m="anon" class="on">🎭 Rester anonyme</button><button type="button" data-m="sig">✍️ Signer</button></div><input class="rg-nom" type="text" maxlength="80" placeholder="Votre prénom et nom" autocomplete="name" hidden><button class="rg-go" type="submit">${isPic("cachet")?p3("cachet","rg-goseal"):""}<span>${e(s.bouton||"Sceller et envoyer")}</span></button><p class="rg-out" aria-live="polite"></p></form>`,
+  return[{auto:1,html:`${head}<div class="rg-intro">${paras(s.intro||"Un secret à souffler à votre Lady ? Une rumeur de couloir, une anecdote, une idée pour la prochaine gazette ? Glissez-la ici… *elle restera entre nous.*","intro")}</div><form class="rg" autocomplete="off"><div class="rg-stage"><div class="rg-letter">${isPic("plume")?p3("plume","rg-plume"):""}<p class="rg-to">Très chère Lady,</p><textarea maxlength="2000" rows="5" placeholder="${e(s.placeholder||"figurez-vous que…")}" aria-label="Votre message"></textarea><p class="rg-from">— <span>Un admirateur secret</span></p></div><div class="rg-env" aria-hidden="true"><div class="rg-env-b"></div><div class="rg-env-f"></div>${isPic("cachet")?p3("cachet","rg-envseal"):""}</div></div><div class="rg-mode" role="group" aria-label="Signature"><button type="button" data-m="anon" class="on">🎭 Rester anonyme</button><button type="button" data-m="sig">✍️ Signer</button></div><input class="rg-nom" type="text" maxlength="80" placeholder="Votre prénom et nom" autocomplete="name" hidden><button class="rg-go" type="submit">${isPic("cachet")?p3("cachet","rg-goseal"):""}<span>${e(s.bouton||"Sceller et envoyer")}</span></button><p class="rg-out" aria-live="polite"></p></form>`,
   init:el=>{const f=$(".rg",el);if(!f)return;const ta=$("textarea",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f),fr=$(".rg-from span",f);let busyR=false,SIG=false;
    const upd=()=>{fr.textContent=SIG?(nm.value.trim()||"Votre nom"):"Un admirateur secret"};
    $$(".rg-mode button",f).forEach(b=>b.onclick=()=>{SIG=b.dataset.m==="sig";$$(".rg-mode button",f).forEach(x=>x.classList.toggle("on",x===b));nm.hidden=!SIG;if(SIG){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}upd()});
@@ -1326,7 +1331,7 @@ if(D.__canvas){
   else if(c==="al"){const sl=getSelection();let n=sl.anchorNode;n=n&&(n.nodeType===1?n:n.parentElement);const pp=n&&n.closest("p");if(pp&&EDIT.el.contains(pp)){if(pp.dataset.al==="centre")delete pp.dataset.al;else pp.dataset.al="centre"}}});
  const startEdit=(el,ev)=>{const b=el.closest(".cv-b"),i=+b.dataset.i,f=el.dataset.f,st=(DD.stories||[])[i];if(!st)return;if(EDIT)stopEdit(true);
   const rich=el.classList.contains("cvf");EDIT={el,i,f,rich,orig:String(st[f]??""),b};b.draggable=false;b.classList.add("editing");root.classList.add("editing");
-  if(rich){el.classList.add("ed");el.innerHTML=toEd(st[f]);el.contentEditable="true"}else{el.classList.add("ed1");el.textContent=st[f]||"";try{el.contentEditable="plaintext-only"}catch(x){el.contentEditable="true"}if(el.contentEditable!=="plaintext-only")el.contentEditable="true"}
+  if(rich){el.classList.add("ed");el.innerHTML=toEd(st[f]||el.textContent.trim());el.contentEditable="true"}else{el.classList.add("ed1");el.textContent=st[f]||"";try{el.contentEditable="plaintext-only"}catch(x){el.contentEditable="true"}if(el.contentEditable!=="plaintext-only")el.contentEditable="true"}
   el.spellcheck=true;el.focus();
   let placed=false;if(ev&&document.caretRangeFromPoint){const r=document.caretRangeFromPoint(ev.clientX,ev.clientY);if(r&&el.contains(r.startContainer)){const sl=getSelection();sl.removeAllRanges();sl.addRange(r);placed=true}}
   if(!placed){const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}
@@ -1921,7 +1926,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796400782";
+const STUDIO_V="1796401735";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
