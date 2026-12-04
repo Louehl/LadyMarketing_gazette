@@ -193,6 +193,8 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
 .mframe{flex:1;min-height:0}.mframe iframe{width:100%;height:100%;border:0;display:block}
 
 /* bibliothèque */
+.pktg img{height:22px;vertical-align:middle;margin-right:4px}
+.pkgrid[hidden]{display:none!important}
 .pkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:360px;overflow:auto;margin-bottom:8px;padding:2px}
 .pk3.on{border-color:var(--pink);box-shadow:0 0 0 2px rgba(231,28,124,.3);background:#fff5fa}
 .libadd{border:2px dashed #c3cbd8;border-radius:16px;padding:18px 12px;display:grid;justify-items:center;gap:6px;text-align:center;cursor:pointer;background:#fafbfd;color:var(--soft);font-size:13px}
@@ -849,6 +851,46 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .pp2-n strong{color:#E71C7C}
 .pp2-a{font-weight:700;color:#2D3F58}
 .pc.reveal .pp2{animation:camIn .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*180ms + .2s)}
+
+/* ===== Chiffres clés ===== */
+.figs{display:grid;gap:14px;margin:auto 0;width:100%}
+.figs.n1{grid-template-columns:1fr;max-width:340px;margin:auto}
+.figs.n2{grid-template-columns:1fr 1fr}
+.figs.n3{grid-template-columns:1fr 1fr}.figs.n3 .fig:first-child{grid-column:1/-1}
+.figs.n4{grid-template-columns:1fr 1fr}
+.fig{position:relative;border-radius:18px;padding:18px 12px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(170deg,#fffaf2,#fbeee3);box-shadow:inset 0 0 0 1px rgba(201,151,47,.45),0 14px 24px -20px rgba(120,80,20,.7)}
+.fig::before{content:"";position:absolute;inset:5px;border-radius:14px;border:1px solid rgba(201,151,47,.25);pointer-events:none}
+.fig-p img.fig-pi{height:clamp(42px,11cqi,58px);width:auto;max-width:90px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(120,80,40,.2))}
+.fig-n{display:inline-flex;align-items:baseline;gap:2px;font:900 clamp(40px,11cqi,62px)/1 "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#f2479a 0%,#E71C7C 50%,#b30f57 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.figs.n1 .fig-n{font-size:clamp(56px,16cqi,92px)}
+.fig-n small{font-size:.5em;font-weight:800}
+.fig-l{font:600 14px/1.35 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;max-width:22ch}
+.fig-s{font:italic 400 13px/1.3 "Playfair Display",Georgia,serif;color:#9a7b4f}
+.fig-ring{position:relative;width:clamp(112px,30cqi,150px);aspect-ratio:1;display:grid;place-items:center}
+.fig-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.fig-ring circle{fill:none;stroke-width:7}.fr-bg{stroke:rgba(201,151,47,.18)}
+.fr-arc{stroke:url(#figGold);stroke:#c9972f;stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray 1.5s cubic-bezier(.3,.8,.3,1)}
+.fig-ring .fig-n{font-size:clamp(30px,8cqi,42px)}
+.pc.reveal .fig:not(.go) .fr-arc{stroke-dasharray:0 100}
+.fig-spk{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.fig-spk i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fffbe8 0 25%,#f3cf6b 55%,rgba(233,196,106,0) 72%);opacity:0}
+.pc.reveal .fig{animation:figIn .8s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*180ms + .15s)}
+@keyframes figIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.fig.done .fig-n{animation:figPop .55s cubic-bezier(.2,1.8,.4,1)}
+@keyframes figPop{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-2deg)}100%{transform:none}}
+.fig.done .fig-spk i{animation:spk 1s ease-out both}
+.fig.done .fig-p img{animation:p3pop .6s cubic-bezier(.2,1.6,.4,1)}
+.fig-spk i:nth-child(1){--x:0px;--y:-60px}
+.fig-spk i:nth-child(2){--x:56px;--y:-42px}
+.fig-spk i:nth-child(3){--x:80px;--y:0px}
+.fig-spk i:nth-child(4){--x:56px;--y:42px}
+.fig-spk i:nth-child(5){--x:0px;--y:60px}
+.fig-spk i:nth-child(6){--x:-56px;--y:42px}
+.fig-spk i:nth-child(7){--x:-80px;--y:0px}
+.fig-spk i:nth-child(8){--x:-56px;--y:-42px}
+.fig-spk i:nth-child(9){--x:32px;--y:-54px}
+.fig-spk i:nth-child(10){--x:-32px;--y:54px}
+.cvmode .fig-v{}
 </style>
 </head>
 <body class="loading">
@@ -939,8 +981,16 @@ const R={
  couverture:s=>{const m=String((D.accueil||{}).mois||"").trim(),ik=s.illu&&s.illu!=="auto"?s.illu:moisKey(m),ill=s.illu==="aucune"?"":isPic(ik)?`<div class="ill3">${p3(ik,"p3big")}</div>`:(ILL[ik]||"");return[{flow:1,kick:"La lettre de "+((D.accueil||{}).chroniqueuse||"Lady Marketing"),html:`<div class="cov">${ill}<div class="cov-txt flow">${paras(s.texte)}</div>${s.signature?`<p class="cov-sig sigx">${e(s.signature)}</p>`:""}<div class="grow"></div>${s.consigne?`<p class="hint">${e(s.consigne)}</p>`:""}</div>`}]},
 
  texte:s=>[{auto:1,flow:1,kick:s.kicker||s.titre||"",html:`${kick(s)}${h2(s)}<div class="flow">${paras(s.texte)}</div><div class="grow"></div>${s.signature?`<p class="sig sigx">${p3("plume","sig-pl")}<span>${e(s.signature)}</span></p>`:""}`}],
- chiffres:s=>{const a=+s.chiffre1||0,b=+s.chiffre2||0,pc=a+b?Math.round(a/(a+b)*100):0,two=s.label2||b;return[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="nums"><div><div class="num" data-count="${a}">0</div>${e(s.label1)}</div>${two?`<div><div class="num dim" data-count="${b}">0</div>${e(s.label2)}</div>`:""}</div>${s.donut&&two&&a+b?`<div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="5"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.3s"/></svg><div><span class="pct">0 %</span><small>${e(s.donutLabel)}</small></div></div>`:""}<div class="grow"></div>${paras(s.texte)}`,
-  init:el=>{countUp(el);const arc=$(".arc",el);if(arc)setTimeout(()=>{arc.setAttribute("stroke-dasharray",pc+" "+(100-pc));$(".pct",el).textContent=pc+" %"},50)}}]},
+ chiffres:s=>{const num=v=>{const m=String(v??"").replace(/\s/g,"").replace(",",".").match(/-?\d+(\.\d+)?/);return m?{v:+m[0],d:(m[1]||"").length?m[1].length-1:0}:null};
+  let IT=(s.items||[]).filter(x=>String(x.valeur??"").trim()!==""||x.legende);
+  if(!IT.length){if(s.chiffre1!==undefined&&s.chiffre1!=="")IT.push({valeur:s.chiffre1,legende:s.label1});if(s.chiffre2!==undefined&&s.chiffre2!==""&&(s.label2||+s.chiffre2))IT.push({valeur:s.chiffre2,legende:s.label2})}
+  IT=IT.slice(0,4);const n=IT.length||1;
+  const card=(x,i)=>{const nb=num(x.valeur),pct=nb&&/%/.test(x.apres||"")&&nb.v>=0&&nb.v<=100,fmtN=nb?nb.v.toLocaleString("fr-FR",{minimumFractionDigits:nb.d,maximumFractionDigits:nb.d}):e(x.valeur||"");
+   const core=`<span class="fig-n">${x.avant?`<small>${e(x.avant)}</small>`:""}<span class="fig-v"${nb?` data-v="${nb.v}" data-d="${nb.d}"`:""}>${fmtN}</span>${x.apres?`<small>${e(x.apres)}</small>`:""}</span>`;
+   return `<div class="fig" style="--i:${i}">${x.picto&&isPic(x.picto)?`<div class="fig-p">${p3(x.picto,"fig-pi")}</div>`:""}${pct?`<div class="fig-ring" style="--p:${nb.v}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fr-bg"/><circle cx="60" cy="60" r="52" class="fr-arc" pathLength="100"/></svg>${core}</div>`:core}${x.legende?`<span class="fig-l">${fmt(x.legende)}</span>`:""}${x.note?`<span class="fig-s">${e(x.note)}</span>`:""}<span class="fig-spk" aria-hidden="true">${"<i></i>".repeat(10)}</span></div>`};
+  return[{auto:1,html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="figs n${n}">${IT.map(card).join("")}</div>${paras(s.texte)}`,
+  init:el=>{el.querySelectorAll(".fig").forEach((f,i)=>{const v=f.querySelector(".fig-v[data-v]");const delay=500+i*350;if(v){const T=+v.dataset.v,D=+v.dataset.d;v.textContent=(0).toLocaleString("fr-FR",{minimumFractionDigits:D,maximumFractionDigits:D});setTimeout(()=>{const t0=performance.now(),dur=1500;const st=x=>{const k=Math.min(1,(x-t0)/dur),y=T*(1-(1-k)**3);v.textContent=y.toLocaleString("fr-FR",{minimumFractionDigits:D,maximumFractionDigits:D});if(k<1)requestAnimationFrame(st);else f.classList.add("done")};requestAnimationFrame(st);f.classList.add("go")},delay)}else setTimeout(()=>f.classList.add("go","done"),delay)})}}]},
+
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
  citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
@@ -1167,7 +1217,7 @@ const THEMES={auto:"Automatique : thème du mois de l'édition",janvier:"Janvier
 const T={
  couverture:{nom:"Couverture",auto:1,f:[L("titre2","Sous-titre sous le titre manuscrit"),L("illu","Dessin du thème","select",THEMES),L("texte","Texte de la couverture","area",HELP),L("signature","Signature"),L("consigne","Petite consigne en bas")]},
  texte:{nom:"Texte (édito, article…)",auto:1,f:[KICK,TIT,L("texte","Texte","area",HELP),L("signature","Signature (facultatif)")]},
- chiffres:{nom:"Chiffres clés (avis…)",auto:1,f:[KICK,TIT,L("chiffre1","Chiffre 1","num"),L("label1","Légende du chiffre 1"),L("chiffre2","Chiffre 2 (facultatif)","num"),L("label2","Légende du chiffre 2"),L("donut","Afficher le cercle de pourcentage (chiffre 1 sur le total)","bool"),L("donutLabel","Légende du pourcentage"),L("texte","Texte en bas","area")]},
+ chiffres:{nom:"Chiffres clés",auto:1,f:[KICK,TIT,L("intro","Petit texte au-dessus (facultatif)","area"),L("items","Chiffres (jusqu’à 4)","list",{item:"Chiffre",f:[L("valeur","Le chiffre (ex. : 128 ou 4,8)"),L("avant","Avant le chiffre (ex. : +)"),L("apres","Après le chiffre (ex. : %, ★, avis, €). Avec %, un anneau doré se remplit"),L("legende","Légende (ex. : nouveaux avis ce mois-ci)"),L("note","Petite note en italique (facultatif)"),L("picto","Picto au-dessus (facultatif)","picto")],mk:()=>({valeur:"",avant:"",apres:"",legende:"",note:"",picto:""})}),L("texte","Texte en bas (facultatif)","area")]},
  sondage:{nom:"Sondage",f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("intro","Introduction","area"),L("question","Question du sondage"),L("options","Réponses","list",{item:"Réponse",f:[L("emoji","Emoji"),L("texte","Réponse"),L("reaction","Réaction de Lady Marketing si on choisit cette réponse","area")],mk:()=>({emoji:"✨",texte:"",reaction:""})})]},
  citation:{nom:"Citation",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,L("texte","La citation (sans guillemets)","area",HELP),L("auteur","Initiales de l’auteur (ex. : L.M.)"),L("objet","Objet décoratif au-dessus","select",{"":"Aucun",plume:"Plume",lettre:"Lettre cachetée",journal:"Journal",cle:"Clé",the:"Tasse de thé",montre:"Montre",masque:"Masque de bal",rose:"Rose",lustre:"Lustre",couronne:"Couronne"}),L("style","Style de la citation","select",{calli:"Calligraphie",parchemin:"Classique (grande italique)",rose:"Carte rose",encre:"Sobre entre deux filets"})]},
  picto:{nom:"Picto",nomep:1,f:[L("picto","Choisis ton picto","picto"),L("taille","Taille","select",{moyen:"Moyen",petit:"Petit",grand:"Grand",tresgrand:"Très grand"}),L("pos","Position","select",{centre:"Centré",gauche:"À gauche",droite:"À droite"}),L("anim","Animation","select",{flotte:"Flotte doucement",non:"Fixe"}),L("legende","Petit texte sous le picto (facultatif)")]},
@@ -1554,7 +1604,7 @@ function field(obj,f,box){
   if(obj[f.k]){const b=document.createElement("button");b.type="button";b.className="b lt sm";b.textContent="Retirer";b.onclick=()=>{obj[f.k]="";changed();renderForm()};r.appendChild(b)}w.appendChild(r);box.appendChild(w);return}
  if(f.t==="area"&&!(box.classList&&box.classList.contains("grp"))){richField(obj,f,w);box.appendChild(w);return}
  if(f.t==="range"){const o=f.o||{};const cur=+obj[f.k]||(obj.type==="espace"?spH(obj):(o.min||0));const r=document.createElement("div");r.className="rng";r.innerHTML=`<input type="range" min="${o.min||0}" max="${o.max||200}" step="${o.step||1}" value="${cur}" aria-label="${escA(f.l)}"><output>${cur} px</output>`;const inp=r.querySelector("input"),out=r.querySelector("output");const set=v=>{v=Math.max(o.min||0,Math.min(o.max||200,Math.round(+v)));obj[f.k]=v;inp.value=v;out.textContent=v+" px";pb.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v===v));changed()};inp.oninput=()=>set(inp.value);const pb=document.createElement("div");pb.className="rngp";[["Petit",12],["Moyen",28],["Grand",56],["Très grand",96]].forEach(([n,v])=>{const b=document.createElement("button");b.type="button";b.className="b lt sm"+(v===cur?" on":"");b.dataset.v=v;b.textContent=n;b.onclick=()=>set(v);pb.appendChild(b)});w.append(r,pb);box.appendChild(w);return}
- if(f.t==="picto"){const g=document.createElement("div");g.className="pkgrid";g.setAttribute("role","radiogroup");g.setAttribute("aria-label",f.l);const draw=()=>{g.innerHTML="";Object.entries(P3N).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.className="pk3"+(obj[f.k]===k?" on":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",String(obj[f.k]===k));b.title=v;b.innerHTML=`<img src="${escA(srcUrl(PURL[k]||("picto/"+k+".webp")))}" alt="" loading="lazy"><span>${escH(v)}</span>`;b.onclick=()=>{obj[f.k]=k;changed();draw()};g.appendChild(b)})};draw();const a=document.createElement("button");a.type="button";a.className="b lt sm";a.textContent="＋ Ajouter un picto à ma bibliothèque";a.onclick=()=>{sel=-3;renderLib();showSet()};w.append(g,a);box.appendChild(w);return}
+ if(f.t==="picto"){const inList=box.classList&&box.classList.contains("grp");const g=document.createElement("div");g.className="pkgrid";if(inList){g.hidden=true;const tg=document.createElement("button");tg.type="button";tg.className="b lt sm pktg";const lab=()=>{tg.innerHTML=obj[f.k]&&P3N[obj[f.k]]?`<img src="${escA(srcUrl(PURL[obj[f.k]]||("picto/"+obj[f.k]+".webp")))}" alt=""> ${escH(P3N[obj[f.k]])} · changer`:"✦ Choisir un picto"};lab();tg.onclick=()=>{g.hidden=!g.hidden};w.appendChild(tg);g._lab=lab}g.setAttribute("role","radiogroup");g.setAttribute("aria-label",f.l);const draw=()=>{g.innerHTML="";Object.entries(P3N).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.className="pk3"+(obj[f.k]===k?" on":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",String(obj[f.k]===k));b.title=v;b.innerHTML=`<img src="${escA(srcUrl(PURL[k]||("picto/"+k+".webp")))}" alt="" loading="lazy"><span>${escH(v)}</span>`;b.onclick=()=>{obj[f.k]=obj[f.k]===k&&g._lab?"":k;changed();draw();if(g._lab){g._lab();g.hidden=true}};g.appendChild(b)})};draw();const a=document.createElement("button");a.type="button";a.className="b lt sm";a.textContent="＋ Ajouter un picto à ma bibliothèque";a.onclick=()=>{sel=-3;renderLib();showSet()};w.append(g,a);box.appendChild(w);return}
  let i;
  if(f.t==="area"){i=document.createElement("textarea")}
  else if(f.t==="select"){i=document.createElement("select");i.innerHTML=Object.entries(f.o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
@@ -1567,7 +1617,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796381131";
+const STUDIO_V="1796381665";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
