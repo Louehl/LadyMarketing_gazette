@@ -591,6 +591,30 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .tl.done .tl-n{animation:tlPop .45s cubic-bezier(.2,1.8,.4,1)}
 @keyframes tlPop{40%{transform:scale(1.08)}}
 .cvmode .tl .tl-n::after{width:34cqi}
+/* ===== Évolutions de service ===== */
+.ev{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:14px 0;border-bottom:1px dashed #dccbaf}
+.ev:last-child{border-bottom:0}
+.ev .cam-f{width:clamp(70px,19cqi,92px)}
+.ev .cam-i .ini{font:700 clamp(28px,7cqi,38px)/1 Dubai,Rubik,system-ui,sans-serif;transform:none}
+.ev-rib{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:#E71C7C;color:#fff;font:700 9.5px/1 Dubai,Rubik,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px 4px;border-radius:3px;white-space:nowrap;box-shadow:0 4px 8px -4px rgba(195,16,95,.7)}
+.ev-t{display:grid;gap:7px;min-width:0}
+.ev-t p{margin:0}
+.ev-n{font:700 1.08em/1.2 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58}
+.ev-n strong{color:#E71C7C}
+.ev-path{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ev-from,.ev-to{font:600 12.5px/1.25 Dubai,Rubik,system-ui,sans-serif;padding:6px 11px;border-radius:99px}
+.ev-from{color:#8a7a62;background:#f3ebdd;box-shadow:inset 0 0 0 1px #e2d4bb}
+.ev-to{color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);box-shadow:0 6px 12px -6px rgba(231,28,124,.7)}
+.ev-ar{width:34px;height:14px;flex:none}
+.ev-po{font:italic 600 13.5px/1.35 "Playfair Display",Georgia,serif;color:#2D3F58}
+.ev-po span{font-weight:400;color:#a8844f}
+.ev-m{font-size:.92em;line-height:1.5;color:#3c4656}
+.pc.reveal .ev .ev-ar path{stroke-dasharray:60;stroke-dashoffset:60;animation:evAr .7s ease-out forwards;animation-delay:calc(var(--i,0)*.25s + .7s)}
+@keyframes evAr{to{stroke-dashoffset:0}}
+.pc.reveal .ev .ev-to{animation:evTo .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0)*.25s + 1.15s)}
+@keyframes evTo{from{opacity:0;transform:translateX(-10px) scale(.85)}}
+.pc.reveal .ev .ev-rib{animation:evTo .5s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0)*.25s + 1.4s)}
+
 /* ===== Canvas : pages et édition directe ===== */
 #cv{max-width:560px;padding:20px 16px 200px}
 .cv-sheet{position:relative;width:500px;max-width:100%;min-height:700px;margin:0 auto 34px;box-sizing:border-box;padding:36px 48px 54px;background:#fbf7ee;border-radius:4px;box-shadow:0 1px 2px rgba(60,40,20,.1),0 22px 40px -26px rgba(60,40,20,.6);display:flex;flex-direction:column}
@@ -668,7 +692,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 <script>
 {
 const INLINE=null;
-const GZ_V="1796396273";
+const GZ_V="1796396534";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -759,6 +783,11 @@ const R={
   const row=(p,i)=>`<article class="pp2" style="--i:${i}">${med(p)}<div class="pp2-t"><p class="pp2-n">${p.civilite?`<span class="pp2-c">${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p>${paras(p.description)}${p.anecdote?`<p class="pp2-a">${fmt(p.anecdote)}</p>`:""}</div></article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,flow:1,html:`${head}<div class="flow court2">${L.map(row).join("")}</div><div class="grow"></div>`}]},
+ evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres||p.photo);
+  const med=p=>`<div class="cam-f"><div class="cam-i">${p.photo?`<img src="${e(srcOf(p.photo))}" alt="" loading="eager" decoding="async">`:`<span class="ini" aria-hidden="true">${e((p.prenom||"?").trim().charAt(0).toUpperCase())}</span>`}</div><span class="ev-rib">Promu${/^(lady|madame|mme|mlle|miss)/i.test(p.civilite||"")?"e":""}</span></div>`;
+  const row=(p,i)=>`<article class="ev" style="--i:${i}">${med(p)}<div class="ev-t"><p class="ev-n">${p.civilite?`<span>${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p><div class="ev-path">${p.avant?`<span class="ev-from">${e(p.avant)}</span><svg class="ev-ar" viewBox="0 0 44 16" aria-hidden="true"><path d="M2 8h36M31 2.5l7.5 5.5-7.5 5.5" fill="none" stroke="#c9972f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</div>${p.poste?`<p class="ev-po">${e(p.poste)}${p.date?` <span>· ${e(p.date)}</span>`:""}</p>`:p.date?`<p class="ev-po"><span>${e(p.date)}</span></p>`:""}${p.mot?`<p class="ev-m">${fmt(p.mot)}</p>`:""}</div></article>`;
+  const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
+  return[{auto:1,flow:1,html:`${head}${paras(s.intro,"intro")}<div class="flow court2 evs">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
   init:el=>{const box=$(".quiz",el),Q=(s.questions||[]).filter(q=>q.question);let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
