@@ -575,12 +575,12 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 /* ===== Chiffres clés : tuiles ===== */
 .tiles{display:grid;grid-template-columns:repeat(var(--c,3),1fr);gap:12px;width:100%;margin:auto 0;padding:6px 0}
 .tiles.n1{--c:1;width:58%;margin-inline:auto}.tiles.n2{--c:2;width:84%;margin-inline:auto}.tiles.n4{--c:2;width:84%;margin-inline:auto}
-.tl{container-type:inline-size;aspect-ratio:1;border-radius:20px;background:linear-gradient(160deg,#fffefb,#fcf3ea);box-shadow:inset 0 0 0 1px rgba(201,151,47,.45),0 14px 22px -16px rgba(110,60,30,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px;text-align:center;position:relative;overflow:hidden}
+.tl{container-type:inline-size;aspect-ratio:.86;border-radius:20px;background:linear-gradient(160deg,#fffefb,#fcf3ea);box-shadow:inset 0 0 0 1px rgba(201,151,47,.45),0 14px 22px -16px rgba(110,60,30,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px;text-align:center;position:relative;overflow:hidden}
 .tl::before{content:"";position:absolute;inset:6px;border-radius:14px;border:1px solid rgba(231,28,124,.18);pointer-events:none}
-.tl-p img{height:26cqi;width:auto;max-width:60%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(120,80,40,.18))}
-.tl-n{font:900 calc(var(--fz,1)*30cqi)/1 "Playfair Display",Georgia,serif;color:#E71C7C;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.tl-p img{height:42cqi;margin:-6cqi 0 -4cqi;width:auto;max-width:60%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(120,80,40,.18))}
+.tl-n{font:900 calc(var(--fz,1)*28cqi)/1 "Playfair Display",Georgia,serif;color:#E71C7C;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .tl-n small{font-size:.5em;font-weight:800}
-.tl-l{font:600 clamp(10px,9.5cqi,15px)/1.22 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.tl-l{font:700 clamp(11.5px,11cqi,17px)/1.2 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;margin-top:2px;overflow-wrap:break-word;hyphens:auto;max-width:100%}
 .tl-o{font:italic 400 clamp(9.5px,8cqi,13px)/1.25 "Playfair Display",Georgia,serif;color:#a8844f}
 .tl-n::after{content:"";display:block;height:2px;width:0;margin:6px auto 0;border-radius:2px;background:linear-gradient(90deg,#f3cf6b,#E71C7C);transition:width .7s .1s ease-out}
 .tl.done .tl-n::after{width:34cqi}
@@ -666,7 +666,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 <script>
 {
 const INLINE=null;
-const GZ_V="1796394598";
+const GZ_V="1796395516";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -735,8 +735,10 @@ const R={
   let IT=(s.items||[]).filter(x=>String(x.valeur??"").trim()!==""||x.legende);
   if(!IT.length){if(s.chiffre1!==undefined&&s.chiffre1!=="")IT.push({valeur:s.chiffre1,legende:s.label1});if(s.chiffre2!==undefined&&s.chiffre2!==""&&(s.label2||+s.chiffre2))IT.push({valeur:s.chiffre2,legende:s.label2})}
   IT=IT.slice(0,9);const n=IT.length||1;
-  const tile=x=>{const nb=num(x.valeur),fmtN=nb?nb.v.toLocaleString("fr-FR",{minimumFractionDigits:nb.d,maximumFractionDigits:nb.d}):e(x.valeur||""),len=String(fmtN).replace(/&[a-z#0-9]+;/g," ").length+(x.avant?String(x.avant).length*.5:0)+(x.apres?String(x.apres).length*.5:0),fz=len>4?Math.max(.5,4.4/len):1;
-   return `<div class="tl" role="group" aria-label="${e([x.avant,x.valeur,x.apres,x.legende].filter(Boolean).join(" "))}">${x.picto&&isPic(x.picto)?`<span class="tl-p">${p3(x.picto,"tl-pi")}</span>`:""}<span class="tl-n" style="--fz:${fz.toFixed(3)}">${x.avant?`<small>${e(x.avant)}</small>`:""}<span class="tl-v"${nb?` data-v="${nb.v}" data-d="${nb.d}"`:""}>${fmtN}</span>${x.apres?`<small>${e(x.apres)}</small>`:""}</span>${x.legende?`<span class="tl-l">${fmt(x.legende)}</span>`:""}${String(x.note||"").trim()?`<span class="tl-o">${e(x.note)}</span>`:""}</div>`};
+  const AUTO=[[/avis|note|etoile|review|trustpilot|google/,"bulles"],[/client|assure|souscripteur/,"poignee"],[/recrue|embauche|arrivee|recrutement|collaborat|salarie|equipe/,"equipe"],[/affaire|contrat|vente|devis|souscription/,"cible"],[/commande|repas|refectory|dejeuner|cafe|the\b/,"gobelet"],[/evolution|promotion|croissance|progression|hausse/,"croissance"],[/appel|telephone|standard/,"casque"],[/mail|courrier|newsletter/,"email"],[/formation|lecture|livre/,"livres"],[/projet|idee|innovation/,"idee"],[/sinistre|dossier|tache/,"checklist"],[/anniversaire|gateau/,"gateau"],[/fete|soiree|evenement/,"fete"],[/post|reseau|abonne|social|publication/,"megaphone"],[/heure|minute|delai|temps/,"montre"],[/jour|mois|calendrier/,"calendrier"]];
+  const autoPic=t=>{const x=String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");for(const[r,k]of AUTO)if(r.test(x)&&isPic(k))return k;return ""};
+  const tile=x=>{const pk=x.picto==="aucun"?"":(x.picto&&isPic(x.picto)?x.picto:autoPic(x.legende));const nb=num(x.valeur),fmtN=nb?nb.v.toLocaleString("fr-FR",{minimumFractionDigits:nb.d,maximumFractionDigits:nb.d}):e(x.valeur||""),len=String(fmtN).replace(/&[a-z#0-9]+;/g," ").length+(x.avant?String(x.avant).length*.5:0)+(x.apres?String(x.apres).length*.5:0),fz=len>4?Math.max(.5,4.4/len):1;
+   return `<div class="tl" role="group" aria-label="${e([x.avant,x.valeur,x.apres,x.legende].filter(Boolean).join(" "))}">${pk?`<span class="tl-p">${p3(pk,"tl-pi")}</span>`:""}<span class="tl-n" style="--fz:${fz.toFixed(3)}">${x.avant?`<small>${e(x.avant)}</small>`:""}<span class="tl-v"${nb?` data-v="${nb.v}" data-d="${nb.d}"`:""}>${fmtN}</span>${x.apres?`<small>${e(x.apres)}</small>`:""}</span>${x.legende?`<span class="tl-l">${fmt(x.legende)}</span>`:""}${String(x.note||"").trim()?`<span class="tl-o">${e(x.note)}</span>`:""}</div>`};
   return[{auto:1,html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="tiles n${n}">${IT.map(tile).join("")}</div>${paras(s.texte,"texte")}`,
   init:el=>{const T=[...el.querySelectorAll(".tl")];if(!T.length)return;const t0=performance.now()+850,dur=1700;
    const V=T.map(t=>{const v=t.querySelector(".tl-v[data-v]");if(!v)return null;const D=+v.dataset.d,F=y=>y.toLocaleString("fr-FR",{minimumFractionDigits:D,maximumFractionDigits:D});v.textContent=F(0);return{v,T:+v.dataset.v,F}});
@@ -821,7 +823,7 @@ if(D.__canvas){
   if(open)h+=`</div>`;
   root.innerHTML=h;
   root.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
-  root.querySelectorAll(".cv-b").forEach(b=>{const st=S[+b.dataset.i];if(!st||st.colle)return;const f=b.querySelector(".flow,.cov-txt");if(!f)return;const p0=[...f.querySelectorAll(":scope>p,:scope>.cvf>p")].find(x=>!x.classList.contains("salut")&&!x.classList.contains("cv-ph")&&x.textContent.trim().length>40);if(p0)p0.classList.add("lettrine")});
+  root.querySelectorAll(".cv-b").forEach(b=>{const st=S[+b.dataset.i];if(!st||st.colle)return;const f=b.querySelector(".flow,.cov-txt");if(!f)return;const p0=[...f.querySelectorAll(":scope>p,:scope>.cvf>p")].find(x=>!x.classList.contains("salut")&&!x.classList.contains("cv-ph")&&x.textContent.trim().length>60&&!/al-(centre|droite)/.test(x.className)&&/^[A-Za-zÀ-ÿ«“"]/.test(x.textContent.trim()));if(p0)p0.classList.add("lettrine")});
   folds();scrollTo(0,sy)};
  const folds=()=>root.querySelectorAll(".cv-sheet").forEach(sh=>{sh.querySelectorAll(".cv-fold").forEach(x=>x.remove());const p0=+sh.dataset.p0||0,mx=sh.querySelectorAll(".cv-pmx"),p1=mx.length?+mx[mx.length-1].dataset.last:p0;const lab=sh.querySelector(".cv-shl span");if(lab&&p1>p0)lab.textContent=`Pages ${p0} → ${p1}`;for(let k=1;p0+k<=p1&&k<12;k++){const d=document.createElement("div");d.className="cv-fold";d.style.top=k*700+"px";d.innerHTML=`<span>↓ environ ici, la suite passe page ${p0+k}</span>`;sh.appendChild(d)}});
  /* ---- redimensionner un bloc ---- */
@@ -939,7 +941,7 @@ pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE)
    if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;if(starts[p.si]===pages.length)starts[p.si]=pages.length-1;slot.textContent="";return}
    box.remove();if(p.type==="espace"){slot.textContent="";if(starts[p.si]===pages.length)starts[p.si]=pages.length-1;return}if(p.flow){const pr2=partial(prev,box,host,gr);if(pr2&&starts[p.si]===pages.length)starts[p.si]=pages.length-1;if(pr2&&pr2.done){slot.textContent="";return}if(pr2){slot.textContent="";const cont={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),init:p.init,done:false};const nf=cont.el.querySelector(".flow");{const bf0=box.querySelector(".flow");if(bf0&&bf0.style.fontSize)nf.style.fontSize=bf0.style.fontSize}pr2.rest.forEach(n=>nf.appendChild(n));if(pr2.sig)cont.el.appendChild(pr2.sig);pages.push(cont);P_cont(cont);return}}slot.textContent=""}
   const first={el:mk(p.html,p.cls),init:p.init,done:false};pages.push(first);if(!p.flow)return;
-  if(!p.colle){const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){if(!salutDone){ps[0].classList.add("salut");salutDone=true}k=1}if(ps[k]&&ps[k].tagName==="P")ps[k].classList.add("lettrine")}}
+  if(!p.colle){const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){if(!salutDone){ps[0].classList.add("salut");salutDone=true}k=1}if(ps[k]&&ps[k].tagName==="P"&&ps[k].textContent.trim().length>60&&!/al-(centre|droite)/.test(ps[k].className)&&/^[A-Za-zÀ-ÿ«“"]/.test(ps[k].textContent.trim()))ps[k].classList.add("lettrine")}}
   P_cont(first);
   slot.textContent=""})}
 const book=$("#book"),pl=$("#pl"),pr=$("#pr");
