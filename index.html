@@ -565,7 +565,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 <script>
 {
 const INLINE=null;
-const GZ_V="1796315679";
+const GZ_V="1796380033";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -727,7 +727,7 @@ if(D.__canvas){
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
  return}
 const P=[],starts=[];
-(D.stories||[]).forEach((st,si)=>{const r=R[st.type];if(!r)return;const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");r(st).forEach((sl,k)=>P.push({...sl,si,cls,colle:k===0&&(!!st.colle||st.type==="espace")}))});
+(D.stories||[]).forEach((st,si)=>{const r=R[st.type];if(!r)return;const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");r(st).forEach((sl,k)=>P.push({...sl,si,cls,type:st.type,colle:st.type==="voeux"?false:k===0&&(!!st.colle||st.type==="espace")}))});
 const PV=D.__preview,RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let MK_SI=-1;
 const mk=(html,cls="")=>{const d=document.createElement("div");d.className="pc dark bg-blanc"+(cls?" "+cls:"");if(MK_SI>=0)d.dataset.si=MK_SI;d.innerHTML=html;d.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));return d};
@@ -769,7 +769,7 @@ pages=[];starts.length=0;let last=-1,salutDone=false;if(single)pages.push(GARDE)
    {const pf=prev.el.querySelector(".flow");if(pf){const fz=getComputedStyle(pf).fontSize;box.querySelectorAll(".flow").forEach(f=>{if(f!==pf)f.style.fontSize=fz})}}
    if(!single&&prev.el.scrollHeight>prev.el.clientHeight+2){const fls=[...prev.el.querySelectorAll(".flow")];if(fls.length){let fs=parseFloat(getComputedStyle(fls[0]).fontSize)||15;while(prev.el.scrollHeight>prev.el.clientHeight+2&&fs>14.3){fs-=.3;fls.forEach(f=>f.style.fontSize=fs+"px")}}}
    if(prev.el.scrollHeight<=prev.el.clientHeight+2){const oi=prev.init;prev.init=p.init?(x=>{if(oi)oi(x);p.init(box)}):oi;if(starts[p.si]===pages.length)starts[p.si]=pages.length-1;slot.textContent="";return}
-   box.remove();if(p.flow){const pr2=partial(prev,box,host,gr);if(pr2&&starts[p.si]===pages.length)starts[p.si]=pages.length-1;if(pr2&&pr2.done){slot.textContent="";return}if(pr2){slot.textContent="";const cont={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),init:p.init,done:false};const nf=cont.el.querySelector(".flow");{const bf0=box.querySelector(".flow");if(bf0&&bf0.style.fontSize)nf.style.fontSize=bf0.style.fontSize}pr2.rest.forEach(n=>nf.appendChild(n));if(pr2.sig)cont.el.appendChild(pr2.sig);pages.push(cont);P_cont(cont);return}}slot.textContent=""}
+   box.remove();if(p.type==="espace"){slot.textContent="";if(starts[p.si]===pages.length)starts[p.si]=pages.length-1;return}if(p.flow){const pr2=partial(prev,box,host,gr);if(pr2&&starts[p.si]===pages.length)starts[p.si]=pages.length-1;if(pr2&&pr2.done){slot.textContent="";return}if(pr2){slot.textContent="";const cont={el:mk(`<div class="flow"></div><div class="grow"></div>`,p.cls),init:p.init,done:false};const nf=cont.el.querySelector(".flow");{const bf0=box.querySelector(".flow");if(bf0&&bf0.style.fontSize)nf.style.fontSize=bf0.style.fontSize}pr2.rest.forEach(n=>nf.appendChild(n));if(pr2.sig)cont.el.appendChild(pr2.sig);pages.push(cont);P_cont(cont);return}}slot.textContent=""}
   const first={el:mk(p.html,p.cls),init:p.init,done:false};pages.push(first);if(!p.flow)return;
   if(!p.colle){const f0=first.el.querySelector(".flow");if(f0){const ps=[...f0.children];let k=0;if(ps[0]&&ps[0].tagName==="P"&&ps[0].textContent.trim().length<45&&/[,:]$/.test(ps[0].textContent.trim())){if(!salutDone){ps[0].classList.add("salut");salutDone=true}k=1}if(ps[k]&&ps[k].tagName==="P")ps[k].classList.add("lettrine")}}
   P_cont(first);
