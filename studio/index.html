@@ -852,45 +852,52 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .pp2-a{font-weight:700;color:#2D3F58}
 .pc.reveal .pp2{animation:camIn .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*180ms + .2s)}
 
-/* ===== Chiffres clés ===== */
-.figs{display:grid;gap:14px;margin:auto 0;width:100%}
-.figs.n1{grid-template-columns:1fr;max-width:340px;margin:auto}
-.figs.n2{grid-template-columns:1fr 1fr}
-.figs.n3{grid-template-columns:1fr 1fr}.figs.n3 .fig:first-child{grid-column:1/-1}
-.figs.n4{grid-template-columns:1fr 1fr}
-.fig{position:relative;border-radius:18px;padding:18px 12px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(170deg,#fffaf2,#fbeee3);box-shadow:inset 0 0 0 1px rgba(201,151,47,.45),0 14px 24px -20px rgba(120,80,20,.7)}
-.fig::before{content:"";position:absolute;inset:5px;border-radius:14px;border:1px solid rgba(201,151,47,.25);pointer-events:none}
-.fig-p img.fig-pi{height:clamp(42px,11cqi,58px);width:auto;max-width:90px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(120,80,40,.2))}
-.fig-n{display:inline-flex;align-items:baseline;gap:2px;font:900 clamp(40px,11cqi,62px)/1 "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#f2479a 0%,#E71C7C 50%,#b30f57 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
-.figs.n1 .fig-n{font-size:clamp(56px,16cqi,92px)}
-.fig-n small{font-size:.5em;font-weight:800}
-.fig-l{font:600 14px/1.35 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;max-width:22ch}
-.fig-s{font:italic 400 13px/1.3 "Playfair Display",Georgia,serif;color:#9a7b4f}
-.fig-ring{position:relative;width:clamp(112px,30cqi,150px);aspect-ratio:1;display:grid;place-items:center}
-.fig-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.fig-ring circle{fill:none;stroke-width:7}.fr-bg{stroke:rgba(201,151,47,.18)}
-.fr-arc{stroke:url(#figGold);stroke:#c9972f;stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray 1.5s cubic-bezier(.3,.8,.3,1)}
-.fig-ring .fig-n{font-size:clamp(30px,8cqi,42px)}
-.pc.reveal .fig:not(.go) .fr-arc{stroke-dasharray:0 100}
-.fig-spk{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
-.fig-spk i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fffbe8 0 25%,#f3cf6b 55%,rgba(233,196,106,0) 72%);opacity:0}
-.pc.reveal .fig{animation:figIn .8s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*180ms + .15s)}
-@keyframes figIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
-.fig.done .fig-n{animation:figPop .55s cubic-bezier(.2,1.8,.4,1)}
-@keyframes figPop{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-2deg)}100%{transform:none}}
-.fig.done .fig-spk i{animation:spk 1s ease-out both}
-.fig.done .fig-p img{animation:p3pop .6s cubic-bezier(.2,1.6,.4,1)}
-.fig-spk i:nth-child(1){--x:0px;--y:-60px}
-.fig-spk i:nth-child(2){--x:56px;--y:-42px}
-.fig-spk i:nth-child(3){--x:80px;--y:0px}
-.fig-spk i:nth-child(4){--x:56px;--y:42px}
-.fig-spk i:nth-child(5){--x:0px;--y:60px}
-.fig-spk i:nth-child(6){--x:-56px;--y:42px}
-.fig-spk i:nth-child(7){--x:-80px;--y:0px}
-.fig-spk i:nth-child(8){--x:-56px;--y:-42px}
-.fig-spk i:nth-child(9){--x:32px;--y:-54px}
-.fig-spk i:nth-child(10){--x:-32px;--y:54px}
-.cvmode .fig-v{}
+/* ===== Chiffres clés : cartes à jouer ===== */
+.deck{--w:min(34cqi,172px);position:relative;width:100%;height:calc(var(--w)*1.42 + 70px);margin:auto 0;perspective:1100px}
+.deck.n1{--w:min(54cqi,230px)}.deck.n2{--w:min(44cqi,200px)}.deck.n4{--w:min(26.5cqi,138px)}
+.pk{all:unset;box-sizing:border-box;white-space:normal;text-align:center;position:absolute;left:50%;top:calc(50% - 22px);width:var(--w);height:calc(var(--w)*1.42);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:var(--z,1);
+ transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r));transition:transform .55s cubic-bezier(.2,1.2,.35,1),filter .4s,opacity .4s}
+.pk:focus-visible .pk-f{outline:2px solid #E71C7C;outline-offset:3px}
+.pk-d{position:absolute;inset:0;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.pk:hover .pk-d{transform:translateY(-10px) rotate(-1.5deg)}
+.pk-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.25,.4,1)}
+.pk-f,.pk-b{position:absolute;inset:0;border-radius:calc(var(--w)*.08);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px rgba(201,151,47,.5),0 18px 26px -16px rgba(90,40,20,.6)}
+.pk-f{min-width:0;background:linear-gradient(165deg,#fffefa,#fbf1e6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w)*.03);padding:14% 13%;text-align:center}
+.pk-f::before,.pk-b::before{content:"";position:absolute;inset:calc(var(--w)*.045);border-radius:calc(var(--w)*.05);border:1px solid rgba(231,28,124,.32);pointer-events:none}
+.pk-c{position:absolute;font:700 calc(var(--w)*.1)/1 "Playfair Display",Georgia,serif;color:#E71C7C;text-align:center}
+.pk-c.tl{top:7%;left:9%}.pk-c.br{bottom:7%;right:9%;transform:rotate(180deg)}
+.pk-c b{display:block;font-size:.95em}
+.pk-p img{height:calc(var(--w)*.3);width:auto;max-width:70%;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(120,80,40,.2))}
+.pk-n{font:900 calc(var(--w)*.27)/1 "Playfair Display",Georgia,serif;color:#E71C7C;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.deck.n1 .pk-n{font-size:calc(var(--w)*.3)}
+.pk-n small{font-size:.5em;font-weight:800}
+.pk-l{font:600 clamp(11px,calc(var(--w)*.085),14px)/1.25 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58;width:100%;overflow-wrap:break-word;hyphens:auto;white-space:normal}
+.pk-b{transform:rotateY(180deg);background:radial-gradient(circle at 50% 45%,#f3529c,#E71C7C 55%,#b5115d);display:grid;place-items:center}
+.pk-b::before{border-color:rgba(255,226,160,.75)}
+.pk-b::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px);pointer-events:none}
+.pk-seal{position:relative;z-index:1;width:44%;filter:drop-shadow(0 6px 8px rgba(80,0,30,.45));transition:opacity .3s}
+.pk-sec{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16%;text-align:center;color:#fff}
+.pk-sec span{font:italic 600 clamp(12px,calc(var(--w)*.1),17px)/1.3 "Playfair Display",Georgia,serif}
+.pk-sec small{font:500 10px/1 Dubai,Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a0}
+.pk.done.has .pk-seal{display:none}.pk.done.has .pk-sec{display:flex}
+.pk.on .pk-in{transform:rotateY(180deg)}
+.pk.on{z-index:20;transform:translate(-50%,-50%) translate(0,-4px) rotate(0) scale(1.16)}
+.pk.on .pk-d{transform:none}
+.deck.pick .pk:not(.on){filter:saturate(.7) blur(.6px);opacity:.6}
+.pk.wig .pk-d{animation:pkWig .5s}
+@keyframes pkWig{25%{transform:rotate(-5deg) translateY(-8px)}60%{transform:rotate(4deg) translateY(-8px)}}
+.pk-hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font:italic 400 12.5px/1.2 "Playfair Display",Georgia,serif;color:#9a7b4f;opacity:0;transition:opacity .6s}
+.deck.ready .pk-hint{opacity:1}
+.pc.reveal .pk .pk-d{animation:pkDeal .7s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--i,0)*160ms + .15s)}
+@keyframes pkDeal{from{opacity:0;transform:translate(calc(var(--x)*-1),calc(var(--w)*1.1)) rotate(calc(var(--r)*-1.6)) scale(.8)}}
+.pc.reveal .pk:not(.go) .pk-in{transform:rotateY(180deg)}
+.pk.done .pk-n{animation:figPop .55s cubic-bezier(.2,1.8,.4,1)}
+@keyframes figPop{0%{transform:scale(1)}40%{transform:scale(1.16) rotate(-3deg)}100%{transform:none}}
+.pk-spk{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
+.pk-spk i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fffbe8 0 25%,#f3cf6b 55%,rgba(233,196,106,0) 72%);opacity:0}
+.pk.done .pk-spk i{animation:spk 1s ease-out both}
+.pk-spk i:nth-child(1){--x:0px;--y:-80px}.pk-spk i:nth-child(2){--x:62px;--y:-58px}.pk-spk i:nth-child(3){--x:80px;--y:0px}.pk-spk i:nth-child(4){--x:62px;--y:58px}.pk-spk i:nth-child(5){--x:0px;--y:84px}.pk-spk i:nth-child(6){--x:-62px;--y:58px}.pk-spk i:nth-child(7){--x:-80px;--y:0px}.pk-spk i:nth-child(8){--x:-62px;--y:-58px}
+.cvmode .pk{cursor:default}
 </style>
 </head>
 <body class="loading">
@@ -984,12 +991,21 @@ const R={
  chiffres:s=>{const num=v=>{const m=String(v??"").replace(/\s/g,"").replace(",",".").match(/-?\d+(\.\d+)?/);return m?{v:+m[0],d:(m[1]||"").length?m[1].length-1:0}:null};
   let IT=(s.items||[]).filter(x=>String(x.valeur??"").trim()!==""||x.legende);
   if(!IT.length){if(s.chiffre1!==undefined&&s.chiffre1!=="")IT.push({valeur:s.chiffre1,legende:s.label1});if(s.chiffre2!==undefined&&s.chiffre2!==""&&(s.label2||+s.chiffre2))IT.push({valeur:s.chiffre2,legende:s.label2})}
-  IT=IT.slice(0,4);const n=IT.length||1;
-  const card=(x,i)=>{const nb=num(x.valeur),pct=nb&&/%/.test(x.apres||"")&&nb.v>=0&&nb.v<=100,fmtN=nb?nb.v.toLocaleString("fr-FR",{minimumFractionDigits:nb.d,maximumFractionDigits:nb.d}):e(x.valeur||"");
-   const core=`<span class="fig-n">${x.avant?`<small>${e(x.avant)}</small>`:""}<span class="fig-v"${nb?` data-v="${nb.v}" data-d="${nb.d}"`:""}>${fmtN}</span>${x.apres?`<small>${e(x.apres)}</small>`:""}</span>`;
-   return `<div class="fig" style="--i:${i}">${x.picto&&isPic(x.picto)?`<div class="fig-p">${p3(x.picto,"fig-pi")}</div>`:""}${pct?`<div class="fig-ring" style="--p:${nb.v}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fr-bg"/><circle cx="60" cy="60" r="52" class="fr-arc" pathLength="100"/></svg>${core}</div>`:core}${x.legende?`<span class="fig-l">${fmt(x.legende)}</span>`:""}${x.note?`<span class="fig-s">${e(x.note)}</span>`:""}<span class="fig-spk" aria-hidden="true">${"<i></i>".repeat(10)}</span></div>`};
-  return[{auto:1,html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="figs n${n}">${IT.map(card).join("")}</div>${paras(s.texte)}`,
-  init:el=>{el.querySelectorAll(".fig").forEach((f,i)=>{const v=f.querySelector(".fig-v[data-v]");const delay=500+i*350;if(v){const T=+v.dataset.v,D=+v.dataset.d;v.textContent=(0).toLocaleString("fr-FR",{minimumFractionDigits:D,maximumFractionDigits:D});setTimeout(()=>{const t0=performance.now(),dur=1500;const st=x=>{const k=Math.min(1,(x-t0)/dur),y=T*(1-(1-k)**3);v.textContent=y.toLocaleString("fr-FR",{minimumFractionDigits:D,maximumFractionDigits:D});if(k<1)requestAnimationFrame(st);else f.classList.add("done")};requestAnimationFrame(st);f.classList.add("go")},delay)}else setTimeout(()=>f.classList.add("go","done"),delay)})}}]},
+  IT=IT.slice(0,4);const n=IT.length||1,SU=["♥","♦","♣","♠"],LAY={1:[[0,0,0]],2:[[-.56,4,-6],[.56,4,6]],3:[[-.93,12,-9],[0,-4,0],[.93,12,9]],4:[[-1.42,18,-10],[-.47,0,-3],[.47,0,3],[1.42,18,10]]}[n];
+  const card=(x,i)=>{const nb=num(x.valeur),fmtN=nb?nb.v.toLocaleString("fr-FR",{minimumFractionDigits:nb.d,maximumFractionDigits:nb.d}):e(x.valeur||""),[px,py,pr]=LAY[i],su=SU[i%4],has=!!String(x.note||"").trim();
+   return `<button type="button" class="pk${has?" has":""}" style="--i:${i};--x:calc(var(--w)*${px});--y:${py}px;--r:${pr}deg;--z:${n-Math.abs(i-(n-1)/2)|0}" aria-label="${e([x.avant,x.valeur,x.apres,x.legende].filter(Boolean).join(" "))}${has?" : touchez pour lire le secret":""}"><span class="pk-d"><span class="pk-in">
+   <span class="pk-f"><span class="pk-c tl">${su}</span>${x.picto&&isPic(x.picto)?`<span class="pk-p">${p3(x.picto,"pk-pi")}</span>`:""}<span class="pk-n">${x.avant?`<small>${e(x.avant)}</small>`:""}<span class="pk-v"${nb?` data-v="${nb.v}" data-d="${nb.d}"`:""}>${fmtN}</span>${x.apres?`<small>${e(x.apres)}</small>`:""}</span>${x.legende?`<span class="pk-l">${fmt(x.legende)}</span>`:""}<span class="pk-c br">${su}</span></span>
+   <span class="pk-b"><img class="pk-seal" src="${(document.querySelector(".env .seal")||{src:""}).getAttribute?document.querySelector(".env .seal").getAttribute("src"):""}" alt=""><span class="pk-sec"><small>Le secret</small><span>${e(x.note||"")}</span></span></span>
+   </span></span><span class="pk-spk" aria-hidden="true">${"<i></i>".repeat(8)}</span></button>`};
+  const anyNote=IT.some(x=>String(x.note||"").trim());
+  return[{auto:1,html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="deck n${n}">${IT.map(card).join("")}${anyNote?`<p class="pk-hint">Touchez une carte pour découvrir son secret ✦</p>`:""}</div>${paras(s.texte)}`,
+  init:el=>{const dk=el.querySelector(".deck");if(!dk)return;const P=[...dk.querySelectorAll(".pk")];let left=P.length;
+   P.forEach((f,i)=>{const v=f.querySelector(".pk-v[data-v]"),delay=900+i*420,fin=()=>{f.classList.add("done");if(--left<=0)dk.classList.add("ready")};
+    setTimeout(()=>{f.classList.add("go");if(v){const T=+v.dataset.v,D=+v.dataset.d,F=y=>y.toLocaleString("fr-FR",{minimumFractionDigits:D,maximumFractionDigits:D});v.textContent=F(0);const t0=performance.now(),dur=1300;const st=x=>{const k=Math.min(1,(x-t0)/dur);v.textContent=F(T*(1-(1-k)**3));if(k<1)requestAnimationFrame(st);else fin()};requestAnimationFrame(st)}else setTimeout(fin,600)},delay);
+    f.addEventListener("click",ev=>{ev.stopPropagation();if(document.body.classList.contains("cvmode"))return;if(!f.classList.contains("done")){f.classList.add("go","done");return}
+     if(!f.classList.contains("has")){f.classList.remove("wig");void f.offsetWidth;f.classList.add("wig");return}
+     const on=!f.classList.contains("on");P.forEach(o=>o.classList.remove("on"));if(on)f.classList.add("on");dk.classList.toggle("pick",on)})});
+   dk.addEventListener("click",ev=>{if(!ev.target.closest(".pk")){P.forEach(o=>o.classList.remove("on"));dk.classList.remove("pick")}})}}]},
 
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker"><div class="q">${e(s.question)}</div>${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span>${e(o.texte)}</button>`).join("")}<div class="out"></div></div>`,
   init:el=>$$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const o=s.options[+b.dataset.i];$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`})}],
@@ -1217,7 +1233,7 @@ const THEMES={auto:"Automatique : thème du mois de l'édition",janvier:"Janvier
 const T={
  couverture:{nom:"Couverture",auto:1,f:[L("titre2","Sous-titre sous le titre manuscrit"),L("illu","Dessin du thème","select",THEMES),L("texte","Texte de la couverture","area",HELP),L("signature","Signature"),L("consigne","Petite consigne en bas")]},
  texte:{nom:"Texte (édito, article…)",auto:1,f:[KICK,TIT,L("texte","Texte","area",HELP),L("signature","Signature (facultatif)")]},
- chiffres:{nom:"Chiffres clés",auto:1,f:[KICK,TIT,L("intro","Petit texte au-dessus (facultatif)","area"),L("items","Chiffres (jusqu’à 4)","list",{item:"Chiffre",f:[L("valeur","Le chiffre (ex. : 128 ou 4,8)"),L("avant","Avant le chiffre (ex. : +)"),L("apres","Après le chiffre (ex. : %, ★, avis, €). Avec %, un anneau doré se remplit"),L("legende","Légende (ex. : nouveaux avis ce mois-ci)"),L("note","Petite note en italique (facultatif)"),L("picto","Picto au-dessus (facultatif)","picto")],mk:()=>({valeur:"",avant:"",apres:"",legende:"",note:"",picto:""})}),L("texte","Texte en bas (facultatif)","area")]},
+ chiffres:{nom:"Chiffres clés",auto:1,f:[KICK,TIT,L("intro","Petit texte au-dessus (facultatif)","area"),L("items","Chiffres (jusqu’à 4)","list",{item:"Chiffre",f:[L("valeur","Le chiffre (ex. : 128 ou 4,8)"),L("avant","Avant le chiffre (ex. : +)"),L("apres","Après le chiffre (ex. : %, ★, avis, €)"),L("legende","Légende (ex. : nouveaux avis ce mois-ci)"),L("note","Le secret de la carte : s’affiche au dos quand on la touche (facultatif)"),L("picto","Picto au-dessus (facultatif)","picto")],mk:()=>({valeur:"",avant:"",apres:"",legende:"",note:"",picto:""})}),L("texte","Texte en bas (facultatif)","area")]},
  sondage:{nom:"Sondage",f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("intro","Introduction","area"),L("question","Question du sondage"),L("options","Réponses","list",{item:"Réponse",f:[L("emoji","Emoji"),L("texte","Réponse"),L("reaction","Réaction de Lady Marketing si on choisit cette réponse","area")],mk:()=>({emoji:"✨",texte:"",reaction:""})})]},
  citation:{nom:"Citation",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,L("texte","La citation (sans guillemets)","area",HELP),L("auteur","Initiales de l’auteur (ex. : L.M.)"),L("objet","Objet décoratif au-dessus","select",{"":"Aucun",plume:"Plume",lettre:"Lettre cachetée",journal:"Journal",cle:"Clé",the:"Tasse de thé",montre:"Montre",masque:"Masque de bal",rose:"Rose",lustre:"Lustre",couronne:"Couronne"}),L("style","Style de la citation","select",{calli:"Calligraphie",parchemin:"Classique (grande italique)",rose:"Carte rose",encre:"Sobre entre deux filets"})]},
  picto:{nom:"Picto",nomep:1,f:[L("picto","Choisis ton picto","picto"),L("taille","Taille","select",{moyen:"Moyen",petit:"Petit",grand:"Grand",tresgrand:"Très grand"}),L("pos","Position","select",{centre:"Centré",gauche:"À gauche",droite:"À droite"}),L("anim","Animation","select",{flotte:"Flotte doucement",non:"Fixe"}),L("legende","Petit texte sous le picto (facultatif)")]},
@@ -1617,7 +1633,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796381665";
+const STUDIO_V="1796382903";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
