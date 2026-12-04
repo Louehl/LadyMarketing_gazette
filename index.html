@@ -559,6 +559,18 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .pc.reveal .cam{animation:camIn .8s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*160ms + .25s)}
 @keyframes camIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
 .pc.reveal .court-h{animation:rise .8s cubic-bezier(.2,.8,.2,1) .1s both}
+
+.court2{gap:0!important}
+.pp2{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:14px 0;border-bottom:1px dashed #dccbaf}
+.pp2:last-child{border-bottom:0}
+.pp2 .cam-f{width:clamp(70px,19cqi,96px)}
+.pp2 .cam-i .ini{font:700 clamp(28px,7cqi,38px)/1 Dubai,Rubik,system-ui,sans-serif;transform:none}
+.pp2-t{display:grid;gap:7px;font-size:.93em;line-height:1.55}
+.pp2-t p{margin:0}
+.pp2-n{font:700 1.08em/1.2 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58}
+.pp2-n strong{color:#E71C7C}
+.pp2-a{font-weight:700;color:#2D3F58}
+.pc.reveal .pp2{animation:camIn .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*180ms + .2s)}
 </style>
 </head>
 <body class="loading">
@@ -587,7 +599,7 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 <script>
 {
 const INLINE=null;
-const GZ_V="1796380705";
+const GZ_V="1796381131";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -657,10 +669,11 @@ const R={
  espace:s=>{const h=Math.max(0,Math.min(400,+s.px||({petit:8,moyen:24,grand:48,tresgrand:84}[s.hauteur]||24)));return[{html:`<div class="sp" data-h="${h}" style="height:${h}px" aria-hidden="true"></div>`}]},
  picto:s=>{const k=s.picto,sz={petit:70,moyen:110,grand:170,tresgrand:240}[s.taille]||110;return[{html:`<div class="pblk pb-${["gauche","droite"].includes(s.pos)?s.pos:"centre"}${s.anim==="non"?"":" pb-anim"}">${k&&isPic(k)?p3(k,"pbimg").replace("<img ",`<img style="height:${sz}px" `):'<p class="hint">Choisis un picto dans le studio.</p>'}${s.legende?`<p class="pb-cap">${e(s.legende)}</p>`:""}</div>`}]},
  photo:s=>[{html:`${kick(s)}${h2(s)}${s.image?`<figure class="vis rv ph sz-${s.taille||"grande"} im-${s.forme||"arrondie"}"><img src="${e(srcOf(s.image))}" alt="${e(s.legende||"")}" loading="eager" decoding="async">${s.legende?`<figcaption>${e(s.legende)}</figcaption>`:""}</figure>`:`<p class="hint">Ajoutez une photo dans le studio.</p>`}${paras(s.texte)}`}],
- portraits:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.photo),rich=L.some(p=>p.description||p.anecdote),per=rich?4:6,n=Math.max(1,Math.ceil(L.length/per));
-  const cam=(p,i)=>`<figure class="cam" style="--i:${i}"><div class="cam-f"><div class="cam-i">${p.photo?`<img src="${e(srcOf(p.photo))}" alt="" loading="eager" decoding="async">`:`<span class="ini" aria-hidden="true">${e((p.prenom||"?").trim().charAt(0).toUpperCase())}</span>`}</div>${p.civilite?`<span class="cam-t">${e(p.civilite)}</span>`:""}</div><figcaption><span class="cam-n">${e(p.prenom)}</span>${p.description?`<span class="cam-d">${e(p.description)}</span>`:""}${p.anecdote?`<span class="cam-a">✦ ${e(p.anecdote)}</span>`:""}</figcaption></figure>`;
-  const head=k=>s.titre||s.kicker?`${kick(s,n>1?` · ${k+1}/${n}`:"")}${k===0?h2(s):""}`:`<div class="court-h"><span class="court-k">${k===0?"Présentés à la cour":"Présentés à la cour (suite)"}</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
-  return Array.from({length:n},(_,k)=>({auto:1,html:`${head(k)}<div class="court${rich?" rich":""}">${L.slice(k*per,k*per+per).map((p,j)=>cam(p,j)).join("")}</div>`}))},
+ portraits:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.photo||p.description);
+  const med=p=>`<div class="cam-f"><div class="cam-i">${p.photo?`<img src="${e(srcOf(p.photo))}" alt="" loading="eager" decoding="async">`:`<span class="ini" aria-hidden="true">${e((p.prenom||"?").trim().charAt(0).toUpperCase())}</span>`}</div></div>`;
+  const row=(p,i)=>`<article class="pp2" style="--i:${i}">${med(p)}<div class="pp2-t"><p class="pp2-n">${p.civilite?`<span class="pp2-c">${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p>${paras(p.description)}${p.anecdote?`<p class="pp2-a">${fmt(p.anecdote)}</p>`:""}</div></article>`;
+  const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
+  return[{auto:1,flow:1,html:`${head}<div class="flow court2">${L.map(row).join("")}</div><div class="grow"></div>`}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro)}<div class="grow"></div><div class="sticker quiz"></div>`,
   init:el=>{const box=$(".quiz",el),Q=(s.questions||[]).filter(q=>q.question);let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
