@@ -613,13 +613,15 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 
 /* ===== Boîte à ragots ===== */
 .rg-intro{text-align:center;margin:0 auto;max-width:34ch}
-.rg-intro p{margin:0;font:italic 400 16.5px/1.6 "Playfair Display",Georgia,serif;color:#4a4f5e}
+.rg-intro p{margin:0 0 4px;font:italic 400 14.5px/1.45 "Playfair Display",Georgia,serif;color:#4a4f5e}
+.rg-intro p:first-child{font-size:16px;font-weight:600;color:#2D3F58}
 .rg-intro em{font-style:italic;font-weight:700;color:#E71C7C}
-.rg-intro p::before,.rg-intro p::after{content:"❦";display:block;color:#c9972f;font-style:normal;font-size:15px;line-height:1;margin:4px 0}
-.rg-intro p::after{transform:rotate(180deg);margin-top:8px}
-.rg{display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto 0;padding:10px 0 4px}
+.rg-intro::before,.rg-intro::after{content:"❦";display:block;color:#c9972f;font-style:normal;font-size:13px;line-height:1;margin:0 0 4px}
+.rg-intro::after{transform:rotate(180deg);margin:4px 0 0}
+.rg-ps{margin:2px auto 0;max-width:46ch;text-align:center;font:400 10.5px/1.4 Dubai,Rubik,system-ui,sans-serif;color:#9a8b76}
+.rg{display:flex;flex-direction:column;align-items:center;gap:9px;margin:auto 0;padding:14px 0 0}
 .rg-stage{position:relative;width:100%;perspective:900px}
-.rg-letter{position:relative;box-sizing:border-box;width:100%;padding:22px 24px 16px;background:
+.rg-letter{position:relative;box-sizing:border-box;width:100%;padding:16px 22px 10px;background:
  radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.9),transparent 60%),
  linear-gradient(175deg,#fffdf6 0%,#fbf3e4 100%);border-radius:4px;transform:rotate(-.8deg);
  box-shadow:0 1px 0 #efe2c8,0 2px 0 #fff,0 3px 0 #eadcc0,0 22px 30px -18px rgba(110,60,30,.55),inset 0 0 40px rgba(201,151,47,.12);
@@ -628,13 +630,13 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 .rg-letter::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,#f6c9dc 0 10px,#fbe3ee 10px 20px);opacity:.55;border-radius:4px 4px 0 0}
 img.rg-plume{position:absolute;top:-30px;right:-8px;width:74px;height:auto;max-width:none;margin:0;transform:rotate(14deg);filter:drop-shadow(0 8px 8px rgba(120,80,40,.25));z-index:3;animation:rgPl 5s ease-in-out infinite}
 @keyframes rgPl{50%{transform:rotate(8deg) translateY(-5px)}}
-.rg-to{margin:4px 0 2px;font:400 30px/1.1 "Pinyon Script","Great Vibes",cursive;color:#1c2340}
-.rg textarea{position:relative;z-index:1;box-sizing:border-box;width:100%;min-height:126px;resize:none;border:0;background:transparent;outline:none;padding:2px 2px 0;
+.rg-to{margin:2px 0 0;font:400 26px/1.1 "Pinyon Script","Great Vibes",cursive;color:#1c2340}
+.rg textarea{position:relative;z-index:1;box-sizing:border-box;width:100%;min-height:108px;height:108px;resize:none;border:0;background:transparent;outline:none;padding:2px 2px 0;
  font:italic 400 16.5px/27px "Playfair Display",Georgia,serif;color:#2D3F58;
  background-image:repeating-linear-gradient(transparent 0 26px,rgba(201,151,47,.35) 26px 27px);background-attachment:local}
 .rg textarea::placeholder{color:#b9a17f}
-.rg-from{margin:6px 0 0;text-align:right;font:italic 400 14px "Playfair Display",Georgia,serif;color:#9a7a48}
-.rg-from span{font:400 22px "Pinyon Script","Great Vibes",cursive;color:#E71C7C}
+.rg-from{margin:2px 0 0;text-align:right;font:italic 400 14px "Playfair Display",Georgia,serif;color:#9a7a48}
+.rg-from span{font:400 20px "Pinyon Script","Great Vibes",cursive;color:#E71C7C}
 .rg-env{position:absolute;left:50%;bottom:0;width:62%;aspect-ratio:1.5;transform:translate(-50%,30px) scale(.6);opacity:0;pointer-events:none;z-index:4}
 .rg-env-b{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#fbd9e7,#f4b5cf);box-shadow:0 18px 26px -14px rgba(150,30,80,.55)}
 .rg-env-f{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#f7c3d8,#f0a8c6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);transition:transform .45s .9s}
@@ -648,17 +650,20 @@ img.rg-envseal{position:absolute;left:50%;top:44%;width:58px;height:auto;max-wid
 .rg.back .rg-letter{animation:rgBack .6s cubic-bezier(.2,1.2,.4,1)}
 @keyframes rgBack{from{opacity:0;transform:translateY(20px) rotate(-.8deg)}}
 .rg-mode{display:inline-flex;padding:4px;border-radius:99px;background:#f3ebdd;box-shadow:inset 0 0 0 1px #e6d8bf}
-.rg-mode button{border:0;background:transparent;border-radius:99px;padding:8px 14px;font:600 13px/1 Dubai,Rubik,system-ui,sans-serif;color:#8a7a62;cursor:pointer;transition:.2s}
+.rg-mode button{border:0;background:transparent;border-radius:99px;padding:7px 13px;font:600 13px/1 Dubai,Rubik,system-ui,sans-serif;color:#8a7a62;cursor:pointer;transition:.2s}
 .rg-mode button.on{background:#fff;color:#2D3F58;box-shadow:0 4px 10px -6px rgba(90,60,30,.5)}
-.rg-nom{width:min(260px,90%);box-sizing:border-box;text-align:center;font:500 14px Dubai,Rubik,sans-serif;padding:9px 12px;border-radius:10px;border:1.5px solid #e3d3b5;background:#fff;color:#2D3F58;outline:none}
+.rg-nom{width:min(210px,70%);box-sizing:border-box;text-align:right;font:400 20px "Pinyon Script","Great Vibes",cursive;padding:0 2px;border:0;border-bottom:1.5px dashed #e3a9c3;background:transparent;color:#E71C7C;outline:none}
+.rg-nom::placeholder{color:#e3a9c3}
+.rg-from span[hidden]{display:none}
+.rg.done .rg-ps{display:none}
 .rg-nom:focus{border-color:#E71C7C}
 .rg-nom[hidden]{display:none}
-.rg-go{display:inline-flex;align-items:center;gap:10px;font:700 15px Dubai,Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);border:0;border-radius:99px;padding:8px 24px 8px 10px;cursor:pointer;box-shadow:0 10px 18px -8px rgba(231,28,124,.8);transition:transform .2s}
+.rg-go{display:inline-flex;align-items:center;gap:10px;font:700 14.5px Dubai,Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);border:0;border-radius:99px;padding:6px 22px 6px 8px;cursor:pointer;box-shadow:0 10px 18px -8px rgba(231,28,124,.8);transition:transform .2s}
 .rg-go:hover{transform:translateY(-2px)}
 .rg-go:not(:has(img)){padding:12px 26px}
-img.rg-goseal{width:32px;height:32px;max-width:none;margin:0;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));animation:none}
+img.rg-goseal{width:28px;height:28px;max-width:none;margin:0;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));animation:none}
 .rg-go:disabled{opacity:.6;cursor:wait}
-.rg-out{margin:0;min-height:1.3em;text-align:center;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58}
+.rg-out{margin:0;min-height:0;text-align:center;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58}
 .rg-out b{color:#E71C7C}
 /* ===== Évolutions de service : cartons ===== */
 .evs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:28px 12px;padding-top:18px;margin:0 0 auto}
@@ -771,7 +776,7 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 <script>
 {
 const INLINE=null;
-const GZ_V="1796401735";
+const GZ_V="1796402240";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -871,9 +876,9 @@ const R={
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  ragots:s=>{const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">La boîte à ragots</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
-  return[{auto:1,html:`${head}<div class="rg-intro">${paras(s.intro||"Un secret à souffler à votre Lady ? Une rumeur de couloir, une anecdote, une idée pour la prochaine gazette ? Glissez-la ici… *elle restera entre nous.*","intro")}</div><form class="rg" autocomplete="off"><div class="rg-stage"><div class="rg-letter">${isPic("plume")?p3("plume","rg-plume"):""}<p class="rg-to">Très chère Lady,</p><textarea maxlength="2000" rows="5" placeholder="${e(s.placeholder||"figurez-vous que…")}" aria-label="Votre message"></textarea><p class="rg-from">— <span>Un admirateur secret</span></p></div><div class="rg-env" aria-hidden="true"><div class="rg-env-b"></div><div class="rg-env-f"></div>${isPic("cachet")?p3("cachet","rg-envseal"):""}</div></div><div class="rg-mode" role="group" aria-label="Signature"><button type="button" data-m="anon" class="on">🎭 Rester anonyme</button><button type="button" data-m="sig">✍️ Signer</button></div><input class="rg-nom" type="text" maxlength="80" placeholder="Votre prénom et nom" autocomplete="name" hidden><button class="rg-go" type="submit">${isPic("cachet")?p3("cachet","rg-goseal"):""}<span>${e(s.bouton||"Sceller et envoyer")}</span></button><p class="rg-out" aria-live="polite"></p></form>`,
+  return[{auto:1,html:`${head}<div class="rg-intro">${paras(s.intro||"Un secret à souffler à votre Lady ? 👀\n\nUne rumeur de couloir, une anecdote croustillante, une indiscrétion ou une idée pour la prochaine Gazette ?\n\nGlissez-la ici, votre Lady saura en faire bon usage…\n\n*Elle restera entre nous, bien évidemment. Enfin, jusqu’à la prochaine édition.* 🪶","intro")}</div><form class="rg" autocomplete="off"><div class="rg-stage"><div class="rg-letter">${isPic("plume")?p3("plume","rg-plume"):""}<p class="rg-to">Très chère Lady,</p><textarea maxlength="2000" rows="4" placeholder="${e(s.placeholder||"figurez-vous que…")}" aria-label="Votre message"></textarea><p class="rg-from">— <span>Un admirateur secret</span><input class="rg-nom" type="text" maxlength="80" placeholder="Votre prénom et nom" autocomplete="name" hidden></p></div><div class="rg-env" aria-hidden="true"><div class="rg-env-b"></div><div class="rg-env-f"></div>${isPic("cachet")?p3("cachet","rg-envseal"):""}</div></div><div class="rg-mode" role="group" aria-label="Signature"><button type="button" data-m="anon" class="on">🎭 Rester anonyme</button><button type="button" data-m="sig">✍️ Signer</button></div><button class="rg-go" type="submit">${isPic("cachet")?p3("cachet","rg-goseal"):""}<span>${e(s.bouton||"Sceller et envoyer")}</span></button><p class="rg-out" aria-live="polite"></p>${s.ps===undefined||String(s.ps).trim()?`<p class="rg-ps">${fmt(String(s.ps||"").trim()||"PS : nous vous rappelons que la bienveillance est toujours au rendez-vous et que seuls les potins bienveillants seront acceptés.")}</p>`:""}</form>`,
   init:el=>{const f=$(".rg",el);if(!f)return;const ta=$("textarea",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f),fr=$(".rg-from span",f);let busyR=false,SIG=false;
-   const upd=()=>{fr.textContent=SIG?(nm.value.trim()||"Votre nom"):"Un admirateur secret"};
+   const upd=()=>{fr.hidden=SIG};
    $$(".rg-mode button",f).forEach(b=>b.onclick=()=>{SIG=b.dataset.m==="sig";$$(".rg-mode button",f).forEach(x=>x.classList.toggle("on",x===b));nm.hidden=!SIG;if(SIG){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}upd()});
    nm.addEventListener("input",upd);
    ["keydown","keyup","pointerdown","touchstart"].forEach(t=>f.addEventListener(t,ev=>ev.stopPropagation()));
@@ -883,7 +888,7 @@ const R={
     busyR=true;go.disabled=true;out.textContent="Envoi de votre missive…";
     let vid=null;try{vid=localStorage.getItem("gz-vid")}catch(x){}
     try{const r=await fetch(SB_URL+"/rest/v1/gazette_ragots",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({edition:typeof GZ_ED==="string"?GZ_ED:null,visitor:vid,nom:nom||null,message:msg})});
-     if(!r.ok)throw new Error(r.status);if(nom&&typeof gzSetNom==="function")gzSetNom(nom);f.classList.add("sent");out.innerHTML=`<b>Missive scellée et bien reçue.</b> Votre Lady en fera… bon usage. 🤫`;setTimeout(()=>{ta.value="";f.classList.remove("sent");f.classList.add("back");setTimeout(()=>f.classList.remove("back"),700)},2600)}
+     if(!r.ok)throw new Error(r.status);if(nom&&typeof gzSetNom==="function")gzSetNom(nom);f.classList.add("sent");f.classList.add("done");out.innerHTML=`<b>Missive scellée et bien reçue.</b> Votre Lady en fera… bon usage. 🤫`;setTimeout(()=>{ta.value="";f.classList.remove("sent");f.classList.add("back");setTimeout(()=>f.classList.remove("back"),700)},2600)}
     catch(err){out.textContent="Oups, la missive s’est égarée. Réessayez dans un instant."}
     busyR=false;go.disabled=false}}}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
