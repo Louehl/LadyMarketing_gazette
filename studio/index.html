@@ -872,23 +872,20 @@ img.pbimg{width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px
 @keyframes tlPop{40%{transform:scale(1.08)}}
 .cvmode .tl .tl-n::after{width:34cqi}
 /* ===== Évolutions de service ===== */
-.ev{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:14px 0;border-bottom:1px dashed #dccbaf}
-.ev:last-child{border-bottom:0}
-.ev .cam-f{width:clamp(70px,19cqi,92px)}
-.ev .cam-i .ini{font:700 clamp(28px,7cqi,38px)/1 Dubai,Rubik,system-ui,sans-serif;transform:none}
-.ev-rib{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:#E71C7C;color:#fff;font:700 9.5px/1 Dubai,Rubik,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px 4px;border-radius:3px;white-space:nowrap;box-shadow:0 4px 8px -4px rgba(195,16,95,.7)}
-.ev-t{display:grid;gap:7px;min-width:0}
-.ev-t p{margin:0}
-.ev-n{font:700 1.08em/1.2 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58}
+.evs{gap:12px!important}
+.ev{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:16px 14px 15px;border-radius:14px;background:linear-gradient(170deg,#fffdf8,#fbf1e6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.4),0 10px 18px -14px rgba(110,60,30,.5)}
+.ev p{margin:0}
+.ev-n{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;font:700 1.15em/1.2 Dubai,Rubik,system-ui,sans-serif;color:#2D3F58}
 .ev-n strong{color:#E71C7C}
-.ev-path{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.ev-from,.ev-to{font:600 12.5px/1.25 Dubai,Rubik,system-ui,sans-serif;padding:6px 11px;border-radius:99px}
+.ev-rib{background:#E71C7C;color:#fff;font:700 9.5px/1 Dubai,Rubik,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px 4px;border-radius:3px;box-shadow:0 4px 8px -4px rgba(195,16,95,.7)}
+.ev-path{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px}
+.ev-from,.ev-to{font:600 12.5px/1.25 Dubai,Rubik,system-ui,sans-serif;padding:6px 12px;border-radius:99px}
 .ev-from{color:#8a7a62;background:#f3ebdd;box-shadow:inset 0 0 0 1px #e2d4bb}
 .ev-to{color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);box-shadow:0 6px 12px -6px rgba(231,28,124,.7)}
 .ev-ar{width:34px;height:14px;flex:none}
 .ev-po{font:italic 600 13.5px/1.35 "Playfair Display",Georgia,serif;color:#2D3F58}
 .ev-po span{font-weight:400;color:#a8844f}
-.ev-m{font-size:.92em;line-height:1.5;color:#3c4656}
+.ev-m{font-size:.92em;line-height:1.5;color:#3c4656;max-width:34ch}
 .pc.reveal .ev .ev-ar path{stroke-dasharray:60;stroke-dashoffset:60;animation:evAr .7s ease-out forwards;animation-delay:calc(var(--i,0)*.25s + .7s)}
 @keyframes evAr{to{stroke-dashoffset:0}}
 .pc.reveal .ev .ev-to{animation:evTo .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0)*.25s + 1.15s)}
@@ -1063,9 +1060,8 @@ const R={
   const row=(p,i)=>`<article class="pp2" style="--i:${i}">${med(p)}<div class="pp2-t"><p class="pp2-n">${p.civilite?`<span class="pp2-c">${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p>${paras(p.description)}${p.anecdote?`<p class="pp2-a">${fmt(p.anecdote)}</p>`:""}</div></article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,flow:1,html:`${head}<div class="flow court2">${L.map(row).join("")}</div><div class="grow"></div>`}]},
- evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres||p.photo);
-  const med=p=>`<div class="cam-f"><div class="cam-i">${p.photo?`<img src="${e(srcOf(p.photo))}" alt="" loading="eager" decoding="async">`:`<span class="ini" aria-hidden="true">${e((p.prenom||"?").trim().charAt(0).toUpperCase())}</span>`}</div><span class="ev-rib">Promu${/^(lady|madame|mme|mlle|miss)/i.test(p.civilite||"")?"e":""}</span></div>`;
-  const row=(p,i)=>`<article class="ev" style="--i:${i}">${med(p)}<div class="ev-t"><p class="ev-n">${p.civilite?`<span>${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p><div class="ev-path">${p.avant?`<span class="ev-from">${e(p.avant)}</span><svg class="ev-ar" viewBox="0 0 44 16" aria-hidden="true"><path d="M2 8h36M31 2.5l7.5 5.5-7.5 5.5" fill="none" stroke="#c9972f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</div>${p.poste?`<p class="ev-po">${e(p.poste)}${p.date?` <span>· ${e(p.date)}</span>`:""}</p>`:p.date?`<p class="ev-po"><span>${e(p.date)}</span></p>`:""}${p.mot?`<p class="ev-m">${fmt(p.mot)}</p>`:""}</div></article>`;
+ evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres);
+  const row=(p,i)=>`<article class="ev" style="--i:${i}"><p class="ev-n">${p.civilite?`<span>${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong><span class="ev-rib">Promu${/^(lady|madame|mme|mlle|miss)/i.test(p.civilite||"")?"e":""}</span></p><div class="ev-path">${p.avant?`<span class="ev-from">${e(p.avant)}</span><svg class="ev-ar" viewBox="0 0 44 16" aria-hidden="true"><path d="M2 8h36M31 2.5l7.5 5.5-7.5 5.5" fill="none" stroke="#c9972f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</div>${p.poste?`<p class="ev-po">${e(p.poste)}${p.date?` <span>· ${e(p.date)}</span>`:""}</p>`:p.date?`<p class="ev-po"><span>${e(p.date)}</span></p>`:""}${p.mot?`<p class="ev-m">${fmt(p.mot)}</p>`:""}</article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,flow:1,html:`${head}${paras(s.intro,"intro")}<div class="flow court2 evs">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -1342,7 +1338,7 @@ const T={
  espace:{nom:"Espace",nomep:1,f:[L("px","Hauteur de l’espace","range",{min:0,max:240,step:2})]},
  photo:{nom:"Photo",nomep:1,f:[L("colle","Afficher sur la même page que la rubrique précédente (si la place le permet)","bool"),KICK,TIT,L("image","Photo","image"),L("legende","Légende sous la photo (facultatif)"),L("taille","Taille","select",{grande:"Grande",moyenne:"Moyenne",pleine:"Toute la page",petite:"Petite"}),L("forme","Forme","select",{arrondie:"Coins arrondis",normale:"Normale",ronde:"Ronde",cadre:"Photo encadrée"}),L("texte","Texte sous la photo (facultatif)","area",HELP)]},
  portraits:{nom:"Portraits (nouveaux talents)",auto:1,f:[KICK,TIT,L("personnes","Personnes (les pages se créent toutes seules selon la longueur des textes)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("description","Présentation (une ligne vide = nouveau paragraphe, **mots** = gras rose)","area"),L("anecdote","Phrase de fin en gras (le mot de Lady Marketing)"),L("photo","Photo (facultatif)","image")],mk:()=>({civilite:"Lady",prenom:"",description:"",anecdote:"",photo:""})})]},
- evolutions:{nom:"Évolutions (changements de service)",auto:1,f:[KICK,TIT,L("intro","Petit texte d’introduction (facultatif)","area"),L("personnes","Personnes (les pages se créent toutes seules)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("avant","Ancien service (ex. : Front Office)"),L("apres","Nouveau service (ex. : Back Office)"),L("poste","Nouveau poste (facultatif, ex. : Responsable qualité)"),L("date","Depuis quand (facultatif, ex. : depuis janvier)"),L("mot","Le mot de Lady Marketing (facultatif, **mots** = gras rose)"),L("photo","Photo (facultatif)","image")],mk:()=>({civilite:"Lady",prenom:"",avant:"",apres:"",poste:"",date:"",mot:"",photo:""})})]},
+ evolutions:{nom:"Évolutions (changements de service)",auto:1,f:[KICK,TIT,L("intro","Petit texte d’introduction (facultatif)","area"),L("personnes","Personnes (les pages se créent toutes seules)","list",{item:"Personne",f:[L("civilite","Civilité (Lady, Sir…)"),L("prenom","Prénom"),L("avant","Ancien service (ex. : Front Office)"),L("apres","Nouveau service (ex. : Back Office)"),L("poste","Nouveau poste (facultatif, ex. : Responsable qualité)"),L("date","Depuis quand (facultatif, ex. : depuis janvier)"),L("mot","Le mot de Lady Marketing (facultatif, **mots** = gras rose)")],mk:()=>({civilite:"Lady",prenom:"",avant:"",apres:"",poste:"",date:"",mot:""})})]},
  quiz:{nom:"Quiz",f:[KICK,TIT,L("intro","Introduction","area"),L("melanger","Mélanger l'ordre des questions","bool"),L("questions","Questions","list",{item:"Question",f:[L("question","Question"),L("r1","Réponse 1"),L("r2","Réponse 2"),L("r3","Réponse 3 (facultatif)"),L("bonne","Bonne réponse","select",{1:"Réponse 1",2:"Réponse 2",3:"Réponse 3"})],mk:()=>({question:"",r1:"",r2:"",r3:"",bonne:"1"})}),L("bravo","Message si 80 % ou plus de bonnes réponses"),L("moyen","Message entre 50 et 80 %"),L("rate","Message sous 50 %")]},
  enquete:{nom:"Enquête",f:[KICK,TIT,L("consigne","Consigne"),L("suspects","Suspects","list",{item:"Suspect",f:[L("emoji","Emoji"),L("service","Service"),L("surnom","Surnom"),L("temoignage","Témoignage","area")],mk:()=>({emoji:"🕵️",service:"",surnom:"",temoignage:""})}),L("coupable","Numéro du coupable (1 = premier suspect de la liste)","num"),L("bouton","Texte du bouton"),L("victoire","Message si on trouve le coupable","area"),L("echec","Message si on se trompe","area")]},
  test:{nom:"Test de personnalité",f:[KICK,TIT,L("profils","Les 4 profils (A, B, C, D)","list",{item:"Profil",fixed:4,f:[L("nom","Nom du profil"),L("description","Description","area")]}),L("questions","Questions (chaque réponse A, B, C, D donne un point au profil du même rang)","list",{item:"Question",f:[L("question","Question"),L("a","Réponse A"),L("b","Réponse B"),L("c","Réponse C"),L("d","Réponse D")],mk:()=>({question:"",a:"",b:"",c:"",d:""})})]},
@@ -1737,7 +1733,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796396534";
+const STUDIO_V="1796396681";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
