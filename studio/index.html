@@ -923,6 +923,10 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 .cv-etb .c-r{color:#ff6fb0;font-weight:800}.cv-etb .c-o{color:#f0c768;font-weight:800}
 .cv-etb .ok{background:#E71C7C;padding:0 10px;margin-left:4px}
 .cv-etb.mini button:not(.ok){display:none}
+.cv-newpg{display:flex;justify-content:center;margin:-12px 0 30px}
+.cv-newpg button{all:unset;cursor:pointer;font:600 12px/1 Dubai,Rubik,system-ui,sans-serif;color:#8a7a62;background:#fff;border:1.5px dashed #cdbb9c;border-radius:99px;padding:8px 16px;transition:.15s}
+.cv-newpg button:hover{color:#fff;background:#E71C7C;border-color:#E71C7C;border-style:solid}
+
 .bh{display:flex;flex-direction:column;justify-content:center;flex:none;height:var(--bh,auto);min-height:0}
 .bh0{display:contents}
 .bh.sq *:not(.qt-mk){margin-top:0!important;margin-bottom:0!important}
@@ -989,7 +993,8 @@ const yearMorph=y=>{if(!/^\d{2,6}$/.test(y))return `<span class="vx-dg">${e(y)}<
 const ini=a=>{a=String(a||"").trim();if(!a)return "";if(a.length<=6||/\./.test(a))return a;return a.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+".").join("")};
 const qtHTML=(st,txt,au,src,ob,kh="",inl=false)=>{au=ini(au);src="";const w=h=>h.split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/(\S+)/g,'<span class="qw">$1</span>')).join("");let n=0;const q=w(fmt(txt||"").replace(/\n/g,"<br>")).replace(/class="qw"/g,()=>`class="qw" style="--w:${n++}"`);st=["parchemin","rose","calli","encre"].includes(st)?st:"parchemin";const o=ob&&isPic(ob)?`<div class="qt-ob">${p3(ob,"p3big")}</div>`:"";return `<div class="qt qt-${st}${inl?" qt-inline":""}">${kh}${o}<span class="qt-mk" aria-hidden="true">“</span><blockquote class="qt-t">${q}</blockquote><svg class="qt-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg>${au?`<p class="qt-a">${e(au)}</p>`:""}${src?`<p class="qt-s">${e(src)}</p>`:""}</div>`};
 const qtBlock=x=>{const L=x.split("\n"),hd=L.shift(),st=((hd.match(/^\[citation\s*([a-zé]*)/i)||[])[1]||"").toLowerCase().replace("classique","parchemin").replace("carte","rose").replace("sobre","encre").replace("calligraphie","calli");let au="",src="",ob="";const b=[];L.forEach(l=>{l=l.trim();let m;if(!l||/^\[\/citation\]$/i.test(l))return;if((m=l.match(/^[—–-]\s*(.+)$/)))au=m[1];else if((m=l.match(/^[·•]\s*(.+)$/)))src=m[1];else if((m=l.match(/^:([a-z0-9]+):$/))&&isPic(m[1]))ob=m[1];else b.push(l)});const rest=hd.replace(/^\[citation[^\]]*\]\s*/i,"").trim();if(rest)b.unshift(rest);return qtHTML(st,b.join("\n").replace(/\s*\[\/citation\]$/i,""),au,src,ob,"",true)};
-const paras=(t,fk)=>CVM&&fk&&(String(t||"").trim()||fk==="texte")?`<div class="cvf${String(t||"").trim()?"":" vide"}" data-f="${fk}">${String(t||"").trim()?parasR(t):'<p class="cv-ph">Clique ici pour écrire ton texte…</p>'}</div>`:parasR(t);
+let CURT="";
+const paras=(t,fk)=>CVM&&fk&&(String(t||"").trim()||(fk==="texte"&&CURT==="texte"))?`<div class="cvf${String(t||"").trim()?"":" vide"}" data-f="${fk}">${String(t||"").trim()?parasR(t):'<p class="cv-ph">Clique ici pour écrire ton texte…</p>'}</div>`:parasR(t);
 const parasR=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{x=x.trim();if(/^-{3,}$/.test(x))return `<hr class="pb">`;
  const sp=x.match(/^\[(?:(petit|moyen|grand|tres grand)\s+)?espace(?:\s+(petit|moyen|grand|tres grand))?\]$/i);if(sp)return `<div class="sp sp-${String(sp[1]||sp[2]||"moyen").toLowerCase().replace(" ","")}" aria-hidden="true"></div>`;
  const cl=[];let m;while((m=x.match(/^\[(centre|droite|gauche|justifie|cadre)\]\s*/i))){cl.push("al-"+m[1].toLowerCase());x=x.slice(m[0].length)}x=x.replace(/\s*\[\/(centre|droite|gauche|justifie|cadre)\]/gi,"").trim();if(!x)return "";
@@ -1116,17 +1121,18 @@ if(D.__canvas){
  const QK=[["texte","📝","Texte"],["photo","📷","Photo"],["picto","🎀","Picto"],["citation","❝","Citation"],["sondage","📊","Sondage"],["espace","↕️","Espace"]];
  const addBar=at=>`<div class="cv-add" data-at="${at}"><span class="cv-line"></span><button type="button" class="cv-plus" aria-label="Ajouter un bloc ici" title="Ajouter un bloc ici">+</button><span class="cv-line"></span><div class="cv-pick" hidden>${QK.map(([k,i,n])=>`<button type="button" data-k="${k}">${i} ${n}</button>`).join("")}<button type="button" data-k="__more">Autres blocs…</button></div></div>`;
  const draw=()=>{const sy=scrollY,S=DD.stories||[];let h="",open=false,sheetLast=0,pgc=0;
-  const shOpen=(lab,brk,p0)=>{if(open)h+=`</div>`;h+=`<div class="cv-sheet" data-p0="${p0||0}"><div class="cv-shl"><span>${lab}</span>${brk||""}</div>`;open=true};
+  const npb=at=>`<div class="cv-newpg"><button type="button" data-at="${at}" title="Insérer une page vide ici">＋ Ajouter une page ici</button></div>`;
+  const shOpen=(lab,brk,p0,at)=>{if(open)h+=`</div>`+npb(at);h+=`<div class="cv-sheet" data-p0="${p0||0}"><div class="cv-shl"><span>${lab}</span>${brk||""}</div>`;open=true};
   if(!S.length)h=`<div class="cv-sheet"><div class="cv-empty">Ta gazette est vide.<br>Glisse un bloc ici depuis la palette, ou clique sur un bloc pour l’ajouter.</div>`+addBar(0)+`</div>`;
   S.forEach((st,i)=>{const r=R[st.type],start=i===0||(!st.colle&&st.type!=="espace"),pm=PM&&PM[i];
    const brk=i>0&&start?`<button type="button" class="cv-unbrk" data-i="${i}" title="Mettre ce bloc à la suite de la page précédente">⤓ nouvelle page forcée · ✕ retirer</button>`:"";
-   if(pm){if(i===0||pm[0]>sheetLast){shOpen("Page "+pm[0],brk,pm[0]);sheetLast=pm[1]}else sheetLast=Math.max(sheetLast,pm[1]);h+=`<i class="cv-pmx" hidden data-last="${sheetLast}"></i>`}
-   else if(start){pgc++;shOpen("Page "+pgc,brk)}
+   if(pm){if(i===0||pm[0]>sheetLast){shOpen("Page "+pm[0],brk,pm[0],i);sheetLast=pm[1]}else sheetLast=Math.max(sheetLast,pm[1]);h+=`<i class="cv-pmx" hidden data-last="${sheetLast}"></i>`}
+   else if(start){pgc++;shOpen("Page "+pgc,brk,0,i)}
    if(i===0)h+=addBar(0);
    const cls=[st.align?"al-"+st.align:"",st.taille?"tx-"+st.taille:""].filter(Boolean).join(" ");
-   let inner="";try{inner=r?r(st).map(x=>x.html).join('<div class="cv-cont">· · · suite sur la page suivante · · ·</div>'):'<p class="hint">Bloc inconnu</p>'}catch(err){inner='<p class="hint">Ce bloc n’a pas pu être affiché.</p>'}
+   let inner="";CURT=st.type;try{inner=r?r(st).map(x=>x.html).join('<div class="cv-cont">· · · suite sur la page suivante · · ·</div>'):'<p class="hint">Bloc inconnu</p>'}catch(err){inner='<p class="hint">Ce bloc n’a pas pu être affiché.</p>'}
    h+=`<section class="cv-b${i===SEL?" sel":""}" data-i="${i}" draggable="true" tabindex="0" aria-label="${e(NM[st.type]||st.type)}"><div class="cv-tb"><span class="cv-grip" title="Glisser pour déplacer">⋮⋮ ${e(NM[st.type]||st.type)}</span><button type="button" data-a="edit" title="Tous les réglages du bloc">⚙︎</button><button type="button" data-a="up" title="Monter">↑</button><button type="button" data-a="down" title="Descendre">↓</button>${i>0&&st.type!=="espace"?`<button type="button" data-a="brk" title="${start?"Mettre à la suite de la page précédente":"Commencer une nouvelle page ici"}">${start?"⤒":"⤓"}</button>`:""}<button type="button" data-a="dup" title="Dupliquer">⧉</button><button type="button" data-a="del" title="Supprimer">🗑</button></div><div class="pc dark bg-blanc reveal cv-in ${cls}">${inner}</div>${["voeux","espace"].includes(st.type)?"":`<div class="cv-rs" title="Glisse vers le haut ou le bas pour réduire ou agrandir le bloc · double-clic : taille automatique"><span>⇕</span></div>`}</section>`+addBar(i+1)});
-  if(open)h+=`</div>`;
+  if(open)h+=`</div>`+npb(S.length);
   root.innerHTML=h;
   root.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
   root.querySelectorAll(".cv-b").forEach(b=>{const st=S[+b.dataset.i];if(!st||st.colle)return;const f=b.querySelector(".flow,.cov-txt");if(!f)return;const p0=[...f.querySelectorAll(":scope>p,:scope>.cvf>p")].find(x=>!x.classList.contains("salut")&&!x.classList.contains("cv-ph")&&x.textContent.trim().length>60&&!/al-(centre|droite)/.test(x.className)&&/^[A-Za-zÀ-ÿ«“"]/.test(x.textContent.trim()));if(p0)p0.classList.add("lettrine")});
@@ -1185,6 +1191,7 @@ if(D.__canvas){
   if(t.closest(".chip"))return;
   const plus=t.closest(".cv-plus");if(plus){const a=plus.closest(".cv-add"),o=!a.classList.contains("open");closePicks();if(o){a.classList.add("open");a.querySelector(".cv-pick").hidden=false}return}
   const k=t.closest(".cv-pick button");if(k){const at=+k.closest(".cv-add").dataset.at;closePicks();post(k.dataset.k==="__more"?{t:"more",at}:{t:"add",type:k.dataset.k,at});return}
+  const np=t.closest(".cv-newpg button");if(np){if(EDIT)stopEdit(true);post({t:"addpage",at:+np.dataset.at});return}
   const ub=t.closest(".cv-unbrk");if(ub){post({t:"brk",i:+ub.dataset.i});return}
   const tb=t.closest(".cv-tb button");if(tb){const ii=+tb.closest(".cv-b").dataset.i;if(tb.dataset.a==="edit"){SEL=ii;markSel();post({t:"sel",i:ii,open:1});return}post({t:tb.dataset.a,i:ii});return}
   const b=t.closest(".cv-b");closePicks();if(b){ev.preventDefault();SEL=+b.dataset.i;markSel();post({t:"sel",i:SEL})}});
@@ -1690,6 +1697,7 @@ addEventListener("message",ev=>{const m=ev.data;if(m&&m.gz&&m.t==="map"&&$("#map
  else if(m.t==="add")addAt(m.type,m.at);
  else if(m.t==="more"){moreAt=m.at;sel=-2;showPal();$("#pal2").scrollIntoView({block:"center",behavior:"smooth"});$("#pal2").classList.add("hl");setTimeout(()=>$("#pal2").classList.remove("hl"),1600);toast("Choisis un bloc dans la palette")}
  else if(m.t==="move")moveFlat(m.from,m.to);
+ else if(m.t==="addpage"){snap();const S=data.stories,at=Math.max(0,Math.min(m.at,S.length)),nb=newBlock("texte");nb.colle=false;if(S[at])S[at].colle=false;S.splice(at,0,nb);sel=at;changed(true);renderForm();showSet();cvSend(true);toast("Nouvelle page ajoutée · clique dedans pour écrire")}
  else if(m.t==="set"){const st=data.stories[m.i];if(!st)return;snap();st[m.f]=m.v;if(m.x)Object.assign(st,m.x);changed();if(sel===m.i)renderForm();cvSend()}
  else cvAct(m.t,m.i)});
 function renderPalette(){const mk=(k,box,small)=>{const t=T[k];if(!t)return;const b=document.createElement("button");b.type="button";b.className="tile";b.draggable=true;b.dataset.k=k;b.innerHTML=`<span class="ti" aria-hidden="true">${ICO[k]||"▫️"}</span><span>${escH(NAMES()[k])}</span>`;b.title=small?"Clique ou glisse dans la page":"Glisse ce bloc dans la page, ou clique pour l’ajouter";
@@ -1730,7 +1738,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796397020";
+const STUDIO_V="1796397270";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
