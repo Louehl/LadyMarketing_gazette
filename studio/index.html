@@ -1937,7 +1937,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796726378";
+const STUDIO_V="1796726538";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
@@ -1984,13 +1984,16 @@ $("#pvModal").onclick=ev=>{if(ev.target===$("#pvModal"))$("#pvClose").click()};
    if(!eds.includes(ED))ED=eds[0];S.innerHTML=eds.map(x=>`<option value="${escA(x)}"${x===ED?" selected":""}>${escH(x.replace(/-/," "))}</option>`).join("");
    let rows=[];for(let a=0;a<200000;a+=1000){const {data:r,error}=await sb.from("gazette_evt").select("visitor,nom,type,page,ms,si,data,created_at").eq("edition",ED).order("id").range(a,a+999);if(error)throw error;rows=rows.concat(r||[]);if(!r||r.length<1000)break}
    const V=new Map(),gv=k=>{if(!V.has(k))V.set(k,{nom:"",end:false,max:0,seen:new Set(),jeu:false});return V.get(k)};
+   const nz=n=>String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+   const vn={};rows.forEach(r=>{if(r.nom&&nz(r.nom))vn[r.visitor]=r.nom});
+   rows.forEach(r=>{r.k=vn[r.visitor]?"n:"+nz(vn[r.visitor]):"v:"+r.visitor;if(!r.nom&&vn[r.visitor])r.nom=vn[r.visitor]});
    let tot=0;const pg={},games={},polls={};
-   rows.forEach(r=>{const v=gv(r.visitor);if(r.nom)v.nom=r.nom;
+   rows.forEach(r=>{const v=gv(r.k);if(r.nom)v.nom=r.nom;
     if(r.type==="open"&&r.data&&r.data.pages)tot=Math.max(tot,+r.data.pages||0);
     if(r.type==="end"){v.end=true;tot=Math.max(tot,r.page||0)}
-    if(r.type==="page"&&r.page){v.max=Math.max(v.max,r.page);v.seen.add(r.page);const P=pg[r.page]||(pg[r.page]={ms:0,vis:new Set()});P.ms+=r.ms||0;P.vis.add(r.visitor)}
-    if(r.type==="jeu"||r.type==="vote"){v.jeu=true;const k=r.si??-1,G=games[k]||(games[k]={type:(r.data&&r.data.type)||(r.type==="vote"?"sondage":""),vis:new Set()});G.vis.add(r.visitor)}
-    if(r.type==="vote"&&r.data){const q=r.data.q||"Sondage",Pq=polls[q]||(polls[q]={last:new Map()});Pq.last.set(r.visitor,{opt:r.data.opt||"?",i:r.data.i})}});
+    if(r.type==="page"&&r.page){v.max=Math.max(v.max,r.page);v.seen.add(r.page);const P=pg[r.page]||(pg[r.page]={ms:0,vis:new Set()});P.ms+=r.ms||0;P.vis.add(r.k)}
+    if(r.type==="jeu"||r.type==="vote"){v.jeu=true;const k=r.si??-1,G=games[k]||(games[k]={type:(r.data&&r.data.type)||(r.type==="vote"?"sondage":""),vis:new Set()});G.vis.add(r.k)}
+    if(r.type==="vote"&&r.data){const q=r.data.q||"Sondage",Pq=polls[q]||(polls[q]={last:new Map()});Pq.last.set(r.k,{opt:r.data.opt||"?",i:r.data.i})}});
    const U=V.size,ended=[...V.values()].filter(v=>v.end).length,players=[...V.values()].filter(v=>v.jeu).length;
    const named=[...V.values()].filter(v=>v.nom).map(v=>v.nom).sort((a,b)=>a.localeCompare(b,"fr"));
    const totMs=Object.values(pg).reduce((a,p)=>a+p.ms,0);
