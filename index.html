@@ -673,31 +673,42 @@ img.rg-goseal{width:28px;height:28px;max-width:none;margin:0;object-fit:contain;
 .rg-out b{color:#E71C7C}
 /* ===== Évolutions de service : cartons ===== */
 .evs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:28px 12px;padding-top:18px;margin:0 0 auto}
-.ev:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.evc:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 .evs.c3{grid-template-columns:repeat(3,1fr);gap:26px 9px}
-.evs.c3 .ev:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
-.evs.c3 .ev:nth-child(4):nth-last-child(2){grid-column:1/2;margin-left:50%;margin-right:-50%}
-.evs.c3 .ev:nth-child(5):last-child{margin-left:50%;margin-right:-50%}
-.evs.c3 .ev{padding:22px 6px 8px}
+.evs.c3 .evc:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+.evs.c3 .evc:nth-child(4):nth-last-child(2){grid-column:1/2;margin-left:50%;margin-right:-50%}
+.evs.c3 .evc:nth-child(5):last-child{margin-left:50%;margin-right:-50%}
+.evs.c3 .evc{padding:22px 6px 8px}
 .evs.c3 .ev-nm{font-size:calc(clamp(28px,7cqi,32px)*var(--nz,1));margin:0 0 3px}
 .evs.c3 .ev-old{font-size:12px;min-height:3.75em}
 .evs.c3 .ev-to{font-size:13px;padding:5px 6px}
 .evs.c3 img.ev-seal{width:38px;top:-15px}
+.evs.c9{gap:13px 8px;padding-top:6px;grid-auto-rows:auto}
+.evs.c9 .evc:nth-child(7):last-child{grid-column:2/3}
+.evs.c9 .evc:nth-child(7):nth-last-child(2){grid-column:1/2;margin-left:50%;margin-right:-50%}
+.evs.c9 .evc:nth-child(8):last-child{margin-left:50%;margin-right:-50%}
+.evs.c9 .evc{padding:19px 5px 6px}
+.evs.c9 img.ev-seal{width:30px;top:-12px}
+.evs.c9 .ev-c{font-size:9.5px}
+.evs.c9 .ev-nm{font-size:calc(22px*var(--nz,1));margin:0 0 2px}
+.evs.c9 .ev-old{font-size:10.5px;min-height:3.75em}
+.evs.c9 .ev-dn{width:12px;height:13px;margin:1px 0}
+.evs.c9 .ev-to{font-size:11px;height:calc(3.6em + 8px);padding:4px 5px;border-radius:10px}
 .evs.c3{gap:20px 9px;padding-top:10px}
 .evs.c3 .ev-dn{margin:3px 0}
-.ev{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 10px 14px;border-radius:8px;background:linear-gradient(170deg,#fffefa,#fbefe6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.5),0 12px 18px -14px rgba(110,60,30,.6)}
-.ev::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(231,28,124,.3);border-radius:5px;pointer-events:none}
+.evc{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 10px 14px;border-radius:8px;background:linear-gradient(170deg,#fffefa,#fbefe6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.5),0 12px 18px -14px rgba(110,60,30,.6)}
+.evc::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(231,28,124,.3);border-radius:5px;pointer-events:none}
 img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-width:none;margin:0;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 4px 4px rgba(120,0,40,.3));z-index:2;animation:none}
 .ev-c{font:600 11.5px/1 Dubai,Rubik,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a7a48}
 .ev-nm{font:400 calc(clamp(30px,7.5cqi,36px)*var(--nz,1))/1.3 "Pinyon Script","Great Vibes",cursive;color:#1c2340;margin:0 0 4px;padding:0 6px;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:visible}
 .ev-old{box-sizing:border-box;width:100%;min-height:2.5em;display:flex;align-items:center;justify-content:center;padding:0 4px;font:600 12.5px/1.25 Dubai,Rubik,system-ui,sans-serif;color:#6b5d4c;overflow-wrap:anywhere}
 .ev-dn{width:16px;height:18px;margin:5px 0;flex:none}
 .ev-to{flex:none;box-sizing:border-box;width:100%;height:calc(3.6em + 12px);display:flex;align-items:center;justify-content:center;text-align:center;font:700 14px/1.2 Dubai,Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ef3f92,#E71C7C);padding:6px 8px;border-radius:12px;overflow-wrap:anywhere;box-shadow:0 6px 12px -6px rgba(231,28,124,.7)}
-.pc.reveal .ev{animation:evIn .6s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--i,0)*.18s + .3s)}
+.pc.reveal .evc{animation:evIn .6s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--i,0)*.18s + .3s)}
 @keyframes evIn{from{opacity:0;transform:translateY(14px)}}
-.pc.reveal .ev img.ev-seal{animation:evSeal .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i,0)*.18s + .75s)}
+.pc.reveal .evc img.ev-seal{animation:evSeal .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i,0)*.18s + .75s)}
 @keyframes evSeal{from{opacity:0;transform:translateX(-50%) rotate(-30deg) scale(1.8)}}
-.pc.reveal .ev .ev-to{animation:evTo .5s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0)*.18s + 1s)}
+.pc.reveal .evc .ev-to{animation:evTo .5s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0)*.18s + 1s)}
 @keyframes evTo{from{opacity:0;transform:scale(.8)}}
 
 /* ===== Canvas : pages et édition directe ===== */
@@ -782,7 +793,7 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 <script>
 {
 const INLINE=null;
-const GZ_V="1796726538";
+const GZ_V="1796830067";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -877,10 +888,10 @@ const R={
   const row=(p,i)=>`<article class="pp2" style="--i:${i}">${med(p)}<div class="pp2-t"><p class="pp2-n">${p.civilite?`<span class="pp2-c">${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p>${paras(p.description)}${p.anecdote?`<p class="pp2-a">${fmt(p.anecdote)}</p>`:""}</div></article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,flow:1,html:`${head}<div class="flow court2">${L.map(row).join("")}</div><div class="grow"></div>`}]},
- evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres).slice(0,6);
-  const row=(p,i)=>`<article class="ev" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm" style="--nz:${Math.min(1,9/Math.max(9,String(p.prenom||"").length)).toFixed(2)}">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
+ evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres).slice(0,9);
+  const row=(p,i)=>`<article class="evc" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm" style="--nz:${Math.min(1,9/Math.max(9,String(p.prenom||"").length)).toFixed(2)}">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
-  return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
+  return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}${L.length>6?" c9":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  ragots:s=>{const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">La boîte à ragots</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}<div class="rg-intro">${paras(s.intro||"Un secret à souffler à votre Lady ? 👀\n\nUne rumeur de couloir, une anecdote croustillante, une indiscrétion ou une idée pour la prochaine Gazette ?\n\nGlissez-la ici, votre Lady saura en faire bon usage…\n\n*Elle restera entre nous, bien évidemment. Enfin, jusqu’à la prochaine édition.* 🪶","intro")}</div><form class="rg" autocomplete="off"><div class="rg-stage"><div class="rg-letter">${isPic("plume")?p3("plume","rg-plume"):""}<p class="rg-to">Très chère Lady,</p><textarea maxlength="2000" rows="4" placeholder="${e(s.placeholder||"figurez-vous que…")}" aria-label="Votre message"></textarea><p class="rg-from">— <span>Un admirateur secret</span><input class="rg-nom" type="text" maxlength="80" placeholder="Votre prénom et nom" autocomplete="name" hidden></p></div><div class="rg-env" aria-hidden="true"><div class="rg-env-b"></div><div class="rg-env-f"></div>${isPic("cachet")?p3("cachet","rg-envseal"):""}</div></div><div class="rg-mode" role="group" aria-label="Signature"><button type="button" data-m="anon" class="on">🎭 Rester anonyme</button><button type="button" data-m="sig">✍️ Signer</button></div><button class="rg-go" type="submit">${isPic("cachet")?p3("cachet","rg-goseal"):""}<span>${e(s.bouton||"Sceller et envoyer")}</span></button><p class="rg-out" aria-live="polite"></p>${s.ps===undefined||String(s.ps).trim()?`<p class="rg-ps">${fmt(String(s.ps||"").trim()||"PS : nous vous rappelons que la bienveillance est toujours au rendez-vous et que seuls les potins bienveillants seront acceptés.")}</p>`:""}</form>`,
   init:el=>{const f=$(".rg",el);if(!f)return;const ta=$("textarea",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f),fr=$(".rg-from span",f);let busyR=false,SIG=false;
