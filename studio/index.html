@@ -1389,7 +1389,8 @@ if(D.__canvas){
  document.addEventListener("dragover",ev=>{if(!okDrag(ev))return;ev.preventDefault();ev.dataTransfer.dropEffect=dragFrom>=0?"move":"copy";dropAt=gapAt(ev.clientY);showGap(dropAt)});
  document.addEventListener("dragleave",ev=>{if(!ev.relatedTarget)showGap(-1)});
  document.addEventListener("drop",ev=>{if(!okDrag(ev))return;ev.preventDefault();const at=gapAt(ev.clientY);showGap(-1);const nt=ev.dataTransfer.getData("text/gz-new");if(nt)post({t:"add",type:nt,at});else if(dragFrom>=0&&at!==dragFrom&&at!==dragFrom+1)post({t:"move",from:dragFrom,to:at});dragFrom=-1});
- const onData=m=>{DD=m.data;if(DD.pictos)Object.assign(LIB,DD.pictos);PM=m.pmap||null;SEL=m.sel;draw();if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}};
+ let firstDraw=true;addEventListener("scroll",()=>{if(!firstDraw)try{sessionStorage.setItem("gz-cv-y",String(Math.round(scrollY)))}catch(x){}},{passive:true});
+ const onData=m=>{DD=m.data;if(DD.pictos)Object.assign(LIB,DD.pictos);PM=m.pmap||null;SEL=m.sel;draw();if(firstDraw&&(DD.stories||[]).length){firstDraw=false;let y=0;try{y=+(sessionStorage.getItem("gz-cv-y")||0)}catch(x){}if(y>0){scrollTo(0,y);setTimeout(()=>scrollTo(0,y),400);setTimeout(()=>scrollTo(0,y),1200)}}if(m.focus){const b=root.querySelector(`.cv-b[data-i="${SEL}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}};
  addEventListener("message",ev=>{const m=ev.data;if(!m||!m.gz)return;if(m.t==="data"){if(EDIT){PEND=m;return}onData(m)}if(m.t==="sel"){SEL=m.sel;markSel()}});
  draw();post({t:"ready"});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
@@ -1454,6 +1455,7 @@ function put(slot,pg,num){slot.textContent="";if(!pg)return;slot.appendChild(pg.
  if(pg.init&&!pg.done){pg.done=true;try{pg.init(pg.el)}catch(err){console.error(err)}}}
 function status(){$("#prev").disabled=pos===0;$("#next").disabled=pos>=lastPos();const n=pages.length;
  const tot=Math.max(1,...pages.map((_,i)=>NUM(i)));$("#folio").textContent=single?(pages[pos]===GARDE?"":`${NUM(pos)} / ${tot}`):(pos===0?`1 / ${tot}`:(2*pos+1>tot?`${2*pos} / ${tot}`:`${2*pos}–${2*pos+1} / ${tot}`))
+{if(!PV&&!D.__canvas&&!D.__map&&$("#stage").classList.contains("on")){try{sessionStorage.setItem("gz-page",String(single?(NUM(pos)||0):(pos===0?1:2*pos)))}catch(x){}}}
  if(window.__gzT){const vis=single?(NUM(pos)?[NUM(pos)]:[]):(pos===0?[1]:[2*pos,2*pos+1].filter(x=>x<=tot));window.__gzT.view(vis,tot)}}
 const NUM=i=>pages[i]===GARDE?0:(single?i:i+1);
 function render(){if(single)put(pr,pages[pos],pages[pos]===GARDE?0:pos);else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
@@ -1512,9 +1514,11 @@ function gzTracker(){if(window.__gzT)return window.__gzT;if(D.__preview||D.__can
  $("#book").addEventListener("click",ev=>{const T=window.__gzT;if(!T)return;const b=ev.target.closest("button,.opt,[role=button]");if(!b)return;const w=b.closest("[data-si]");if(!w)return;const si=+w.dataset.si,st=(D.stories||[])[si];if(st&&GAMES.has(st.type))T.jeu(si,st.type)},true)}
 {const ni=$("#gzNom");if(ni){ni.value=gzNom();ni.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();openG()}})}}
 function openG(){if(opening)return;opening=true;{const ni=$("#gzNom");if(ni)gzSetNom(ni.value)}{const T=gzTracker();if(T){T.add("open",{data:{pages:Math.max(1,...pages.map((_,i)=>NUM(i)))}});T.flush()}}$("#mail").classList.add("open");$("#openBtn").classList.remove("pulse");setTimeout(()=>{$("#mail").classList.add("gone");$("#stage").classList.add("on");go(0)},RED?50:1500)}
-function closeG(){$("#stage").classList.remove("on");$("#mail").classList.remove("gone","open");$("#openBtn").classList.add("pulse");opening=false}
+function closeG(){try{sessionStorage.removeItem("gz-page")}catch(x){}$("#stage").classList.remove("on");$("#mail").classList.remove("gone","open");$("#openBtn").classList.add("pulse");opening=false}
 $("#env").onclick=openG;$("#openBtn").onclick=openG;$("#close").onclick=closeG;
 if(PV&&PV.start>=0){$("#mail").classList.add("gone");$("#stage").classList.add("on");let sp=starts[PV.start];for(let k=PV.start;sp===undefined&&k>=0;k--)sp=starts[k];go(Math.max(0,Math.min(sp??0,pages.length-1)))}
+else if(!PV&&!D.__canvas&&!D.__map){let sp=0;try{sp=+(sessionStorage.getItem("gz-page")||0)}catch(x){}
+ if(sp>0){opening=true;const T=gzTracker();if(T)T.add("open",{data:{pages:Math.max(1,...pages.map((_,i)=>NUM(i)))}});$("#openBtn").classList.remove("pulse");$("#mail").classList.add("open","gone");$("#stage").classList.add("on");let i=pages.findIndex((_,k)=>NUM(k)===sp);if(i<0)i=pages.length-1;go(single?i:spOf(i))}}
 document.body.classList.remove("loading");requestAnimationFrame(()=>$("#mTitle").classList.add("write"));
 }
 if(INLINE)boot(INLINE);
@@ -1948,7 +1952,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1796830067";
+const STUDIO_V="1796830263";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
