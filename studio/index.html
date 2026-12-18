@@ -1021,21 +1021,20 @@ img.rg-goseal{width:28px;height:28px;max-width:none;margin:0;object-fit:contain;
 .evs.h2 img.ev-seal{position:static;grid-column:1;grid-row:1/3;width:30px;transform:rotate(-8deg);align-self:center}
 .evs.h2 .ev-c{grid-column:2;grid-row:1;align-self:end;font-size:9px;letter-spacing:.2em}
 .evs.h2 .ev-nm{grid-column:2;grid-row:2;align-self:start;font-size:calc(23px*var(--nz,1));line-height:1.15;margin:0;padding:0 2px;text-align:left}
-.evs.h2 .ev-old{grid-column:3;grid-row:1;align-self:end;display:block;min-height:0;padding:0;margin:0 0 3px;text-align:left;font-size:10.5px;line-height:1.25;color:#8a7a62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.evs.h2 .ev-old{text-decoration:line-through;text-decoration-color:rgba(231,28,124,.35)}
+.evs.h2 .ev-old{grid-column:3;grid-row:1;align-self:end;display:block;min-height:0;padding:0;margin:0 0 3px;text-align:left;font-size:10.5px;line-height:1.3;color:#8a7a62;white-space:normal}
+
 .evs.h2 .ev-dn{display:none}
 .evs.h2 .ev-to{grid-column:3;grid-row:2;align-self:start;justify-self:start;height:auto;min-height:0;display:inline-flex;width:auto;max-width:100%;text-align:left;font-size:11.5px;line-height:1.2;padding:5px 11px 5px 9px;border-radius:99px;white-space:nowrap}
 .evs.h2 .ev-to::before{content:"→";margin-right:6px;font-weight:700;opacity:.9}
 .evs.h2 .evc:not(:has(.ev-old)) .ev-to{grid-row:1/3;align-self:center}
 .evs.h9 .evc{padding:6px 2px}.evs.h9 .ev-nm{font-size:calc(21px*var(--nz,1))}.evs.h9 img.ev-seal{width:28px}
 .evs.h2 .ev-old{position:relative;text-decoration:none!important;display:inline-block!important;justify-self:start;width:auto!important;max-width:100%}
-.evs.h2 .ev-old::after{content:"";position:absolute;left:0;top:55%;height:1.3px;width:100%;background:rgba(231,28,124,.55);transform-origin:0 50%}
+.evs.h2 .ev-old::before{content:"anciennement ";font:italic 400 10.5px "Playfair Display",Georgia,serif;color:#b09673}
 .pc.reveal .evs.h2 .evc{--t:calc(var(--i,0)*.28s + .35s);animation:evRow .55s cubic-bezier(.2,1,.3,1) backwards;animation-delay:var(--t)}
 @keyframes evRow{from{opacity:0;transform:translateX(-14px)}}
 .pc.reveal .evs.h2 img.ev-seal{animation:evStamp .45s cubic-bezier(.2,1.7,.4,1) backwards;animation-delay:calc(var(--t) + .15s)}
 @keyframes evStamp{from{opacity:0;transform:scale(1.9) rotate(-35deg)}}
-.pc.reveal .evs.h2 .ev-old::after{animation:evStrike .45s ease-out backwards;animation-delay:calc(var(--t) + .45s)}
-@keyframes evStrike{from{transform:scaleX(0)}}
+.pc.reveal .evs.h2 .ev-old{animation:evRow .45s ease-out backwards;animation-delay:calc(var(--t) + .35s)}
 .pc.reveal .evs.h2 .ev-to{animation:evPill .55s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--t) + .8s)}
 @keyframes evPill{from{opacity:0;transform:translateX(-10px) scale(.7)}}
 .evs.h2 .ev-to{position:relative;overflow:visible}
@@ -2047,7 +2046,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797606427";
+const STUDIO_V="1797608668";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
