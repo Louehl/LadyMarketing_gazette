@@ -672,6 +672,26 @@ img.rg-goseal{width:28px;height:28px;max-width:none;margin:0;object-fit:contain;
 .rg-out{margin:0;min-height:0;text-align:center;font:italic 400 14px/1.35 "Playfair Display",Georgia,serif;color:#7a6a58}
 .rg-out b{color:#E71C7C}
 
+
+/* évolutions : tableau d'honneur (5 personnes et plus) */
+.evs.h2{display:block;position:relative;padding:8px 14px;margin:6px 0 auto;border-radius:14px;background:linear-gradient(170deg,#fffefa,#fbf1e6);box-shadow:inset 0 0 0 1px rgba(201,151,47,.5),0 14px 22px -16px rgba(110,60,30,.55)}
+.evs.h2::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(231,28,124,.25);border-radius:10px;pointer-events:none}
+.evs.h2 .evc{display:grid;grid-template-columns:30px 98px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;padding:8px 2px;width:auto!important;margin:0!important;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid rgba(201,151,47,.28)}
+.evs.h2 .evc:last-child{border-bottom:0}
+.evs.h2 .evc:last-child:nth-child(odd),.evs.h2 .evc:nth-child(n){width:auto!important;margin:0!important;justify-self:stretch!important;grid-column:auto}
+.evs.h2 .evc::after{display:none}
+.evs.h2 img.ev-seal{position:static;grid-column:1;grid-row:1/3;width:30px;transform:rotate(-8deg);align-self:center}
+.evs.h2 .ev-c{grid-column:2;grid-row:1;align-self:end;font-size:9px;letter-spacing:.2em}
+.evs.h2 .ev-nm{grid-column:2;grid-row:2;align-self:start;font-size:calc(23px*var(--nz,1));line-height:1.15;margin:0;padding:0 2px;text-align:left}
+.evs.h2 .ev-old{grid-column:3;grid-row:1;align-self:end;display:block;min-height:0;padding:0;margin:0 0 3px;text-align:left;font-size:10.5px;line-height:1.25;color:#8a7a62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evs.h2 .ev-old{text-decoration:line-through;text-decoration-color:rgba(231,28,124,.35)}
+.evs.h2 .ev-dn{display:none}
+.evs.h2 .ev-to{grid-column:3;grid-row:2;align-self:start;justify-self:start;height:auto;min-height:0;display:inline-flex;width:auto;max-width:100%;text-align:left;font-size:11.5px;line-height:1.2;padding:5px 11px 5px 9px;border-radius:99px;white-space:nowrap}
+.evs.h2 .ev-to::before{content:"→";margin-right:6px;font-weight:700;opacity:.9}
+.evs.h2 .evc:not(:has(.ev-old)) .ev-to{grid-row:1/3;align-self:center}
+.evs.h9 .evc{padding:6px 2px}.evs.h9 .ev-nm{font-size:calc(21px*var(--nz,1))}.evs.h9 img.ev-seal{width:28px}
+.pc.reveal .evs.h2 .evc{animation:evRow .5s cubic-bezier(.2,1,.3,1) backwards;animation-delay:calc(var(--i,0)*.09s + .3s)}
+@keyframes evRow{from{opacity:0;transform:translateX(-12px)}}
 /* ===== Portraits : galerie cliquable ===== */
 .pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding-top:6px;margin:auto 0}
 .pg3.n1{grid-template-columns:minmax(0,46%);justify-content:center}.pg3.n2,.pg3.n4{grid-template-columns:repeat(2,minmax(0,40%));justify-content:center}
@@ -837,7 +857,7 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 <script>
 {
 const INLINE=null;
-const GZ_V="1797605755";
+const GZ_V="1797606219";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -951,7 +971,7 @@ const R={
  evolutions:s=>{const L=(s.personnes||[]).filter(p=>p.prenom||p.apres).slice(0,9);
   const row=(p,i)=>`<article class="evc" style="--i:${i}">${isPic("cachet")?p3("cachet","ev-seal"):""}${p.civilite?`<span class="ev-c">${e(p.civilite)}</span>`:""}<span class="ev-nm" style="--nz:${Math.min(1,9/Math.max(9,String(p.prenom||"").length)).toFixed(2)}">${e(p.prenom)}</span>${p.avant?`<span class="ev-old">${e(p.avant)}</span><svg class="ev-dn" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2v15M4 11.5l6 6.5 6-6.5" fill="none" stroke="#c9972f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}${p.apres?`<span class="ev-to">${e(p.apres)}</span>`:""}</article>`;
   const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Les promotions de la Saison</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
-  return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" c3":""}${L.length>6?" c9":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
+  return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="evs${L.length>4?" h2":""}${L.length>8?" h9":""}">${L.length?L.map(row).join(""):'<p class="hint">Ajoute une personne dans le studio.</p>'}</div><div class="grow"></div>`}]},
  ragots:s=>{const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">La boîte à ragots</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
   return[{auto:1,html:`${head}<div class="rg-intro">${paras(s.intro||"Un secret à souffler à votre Lady ? 👀\n\nUne rumeur de couloir, une anecdote croustillante, une indiscrétion ou une idée pour la prochaine Gazette ?\n\nGlissez-la ici, votre Lady saura en faire bon usage…\n\n*Elle restera entre nous, bien évidemment. Enfin, jusqu’à la prochaine édition.* 🪶","intro")}</div><form class="rg" autocomplete="off"><div class="rg-stage"><div class="rg-letter">${isPic("plume")?p3("plume","rg-plume"):""}<p class="rg-to">Très chère Lady,</p><textarea maxlength="2000" rows="4" placeholder="${e(s.placeholder||"figurez-vous que…")}" aria-label="Votre message"></textarea><p class="rg-from">— <span>Un admirateur secret</span><input class="rg-nom" type="text" maxlength="80" placeholder="Votre prénom et nom" autocomplete="name" hidden></p></div><div class="rg-env" aria-hidden="true"><div class="rg-env-b"></div><div class="rg-env-f"></div>${isPic("cachet")?p3("cachet","rg-envseal"):""}</div></div><div class="rg-mode" role="group" aria-label="Signature"><button type="button" data-m="anon" class="on">🎭 Rester anonyme</button><button type="button" data-m="sig">✍️ Signer</button></div><button class="rg-go" type="submit">${isPic("cachet")?p3("cachet","rg-goseal"):""}<span>${e(s.bouton||"Sceller et envoyer")}</span></button><p class="rg-out" aria-live="polite"></p>${s.ps===undefined||String(s.ps).trim()?`<p class="rg-ps">${fmt(String(s.ps||"").trim()||"PS : nous vous rappelons que la bienveillance est toujours au rendez-vous et que seuls les potins bienveillants seront acceptés.")}</p>`:""}</form>`,
   init:el=>{const f=$(".rg",el);if(!f)return;const ta=$("textarea",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f),fr=$(".rg-from span",f);let busyR=false,SIG=false;
