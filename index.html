@@ -690,8 +690,23 @@ img.rg-goseal{width:28px;height:28px;max-width:none;margin:0;object-fit:contain;
 .evs.h2 .ev-to::before{content:"→";margin-right:6px;font-weight:700;opacity:.9}
 .evs.h2 .evc:not(:has(.ev-old)) .ev-to{grid-row:1/3;align-self:center}
 .evs.h9 .evc{padding:6px 2px}.evs.h9 .ev-nm{font-size:calc(21px*var(--nz,1))}.evs.h9 img.ev-seal{width:28px}
-.pc.reveal .evs.h2 .evc{animation:evRow .5s cubic-bezier(.2,1,.3,1) backwards;animation-delay:calc(var(--i,0)*.09s + .3s)}
-@keyframes evRow{from{opacity:0;transform:translateX(-12px)}}
+.evs.h2 .ev-old{position:relative;text-decoration:none!important;display:inline-block!important;justify-self:start;width:auto!important;max-width:100%}
+.evs.h2 .ev-old::after{content:"";position:absolute;left:0;top:55%;height:1.3px;width:100%;background:rgba(231,28,124,.55);transform-origin:0 50%}
+.pc.reveal .evs.h2 .evc{--t:calc(var(--i,0)*.28s + .35s);animation:evRow .55s cubic-bezier(.2,1,.3,1) backwards;animation-delay:var(--t)}
+@keyframes evRow{from{opacity:0;transform:translateX(-14px)}}
+.pc.reveal .evs.h2 img.ev-seal{animation:evStamp .45s cubic-bezier(.2,1.7,.4,1) backwards;animation-delay:calc(var(--t) + .15s)}
+@keyframes evStamp{from{opacity:0;transform:scale(1.9) rotate(-35deg)}}
+.pc.reveal .evs.h2 .ev-old::after{animation:evStrike .45s ease-out backwards;animation-delay:calc(var(--t) + .45s)}
+@keyframes evStrike{from{transform:scaleX(0)}}
+.pc.reveal .evs.h2 .ev-to{animation:evPill .55s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--t) + .8s)}
+@keyframes evPill{from{opacity:0;transform:translateX(-10px) scale(.7)}}
+.evs.h2 .ev-to{position:relative;overflow:visible}
+.evs.h2 .ev-to::after{content:"✦";position:absolute;right:-12px;top:-9px;font-size:12px;color:#d9a441;opacity:0;pointer-events:none}
+.pc.reveal .evs.h2 .ev-to::after{animation:evSpark 1.1s ease-out forwards;animation-delay:calc(var(--t) + 1.15s)}
+@keyframes evSpark{0%{opacity:0;transform:scale(.3) rotate(0)}35%{opacity:1;transform:scale(1.25) rotate(90deg)}100%{opacity:0;transform:scale(.6) rotate(180deg) translateY(-6px)}}
+.pc.reveal .evs.h2 ~ .x,.pc.reveal .court-h .court-k{animation:evTitle .8s cubic-bezier(.2,1,.3,1) backwards}
+@keyframes evTitle{from{opacity:0;letter-spacing:.06em;filter:blur(3px)}}
+@media (prefers-reduced-motion:reduce){.pc.reveal .evs.h2 *,.pc.reveal .evs.h2 .evc,.pc.reveal .evs.h2 .ev-old::after,.pc.reveal .evs.h2 .ev-to::after{animation:none!important}}
 /* ===== Portraits : galerie cliquable ===== */
 .pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding-top:6px;margin:auto 0}
 .pg3.n1{grid-template-columns:minmax(0,46%);justify-content:center}.pg3.n2,.pg3.n4{grid-template-columns:repeat(2,minmax(0,40%));justify-content:center}
@@ -857,7 +872,7 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 <script>
 {
 const INLINE=null;
-const GZ_V="1797606219";
+const GZ_V="1797606427";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
