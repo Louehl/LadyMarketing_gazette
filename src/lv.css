@@ -204,3 +204,53 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvStPrev{border:1px dashed #e3c3d3;border-radius:10px;padding:16px 10px;text-align:center;margin:0 0 12px;background:#fffafc;overflow:hidden}
 .lvSw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #E71C7C}
 .lvSel2.sty{min-width:130px;font-weight:600;color:#b01562;border-color:#f3b6d1;background:#fff8fb}
+/* ===== Animations des éléments ===== */
+.lv-play .lv-an{animation-duration:var(--av,.8s);animation-delay:var(--ad,0s);animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+.lv-play .lv-an-fondu{animation-name:lvaFade}
+.lv-play .lv-an-monte{animation-name:lvaUp}
+.lv-play .lv-an-descend{animation-name:lvaDown}
+.lv-play .lv-an-gauche{animation-name:lvaLeft}
+.lv-play .lv-an-droite{animation-name:lvaRight}
+.lv-play .lv-an-zoom{animation-name:lvaZoom}
+.lv-play .lv-an-rebond{animation-name:lvaPop;animation-timing-function:ease-out}
+.lv-play .lv-an-tampon{animation-name:lvaStamp;animation-timing-function:ease-in}
+.lv-play .lv-an-tourne{animation-name:lvaSpin}
+.lv-play .lv-an-flou{animation-name:lvaBlur}
+.lv-play .lv-an-ecrit{animation-name:lvaWrite;animation-timing-function:cubic-bezier(.45,.05,.55,.95);animation-duration:calc(var(--av,.8s)*2)}
+@keyframes lvaFade{from{opacity:0}}
+@keyframes lvaUp{from{opacity:0;transform:translateY(40px)}}
+@keyframes lvaDown{from{opacity:0;transform:translateY(-40px)}}
+@keyframes lvaLeft{from{opacity:0;transform:translateX(-60px)}}
+@keyframes lvaRight{from{opacity:0;transform:translateX(60px)}}
+@keyframes lvaZoom{from{opacity:0;transform:scale(.6)}}
+@keyframes lvaPop{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.1)}75%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes lvaStamp{0%{opacity:0;transform:scale(2.4) rotate(-8deg)}70%{opacity:1;transform:scale(.94) rotate(0)}85%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes lvaSpin{from{opacity:0;transform:rotate(-180deg) scale(.3)}}
+@keyframes lvaBlur{from{opacity:0;filter:blur(14px)}}
+@keyframes lvaWrite{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+.lv-play .lv-lp>.lv-r>*{animation-duration:3s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-delay:calc(var(--ad,0s) + var(--av,.8s))}
+.lv-play .lv-lp-flotte>.lv-r>*{animation-name:lvlFloat;animation-duration:3.4s}
+.lv-play .lv-lp-bat>.lv-r>*{animation-name:lvlBeat;animation-duration:1.6s}
+.lv-play .lv-lp-balance>.lv-r>*{animation-name:lvlSwing;animation-duration:2.6s;transform-origin:50% 0}
+.lv-play .lv-lp-brille>.lv-r>*{animation-name:lvlShine;animation-duration:2.2s}
+.lv-play .lv-lp-tremble>.lv-r>*{animation-name:lvlShake;animation-duration:4s}
+@keyframes lvlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes lvlBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+@keyframes lvlSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes lvlShine{0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,215,120,0))}50%{filter:brightness(1.15) drop-shadow(0 0 10px rgba(255,215,120,.9))}}
+@keyframes lvlShake{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}94%{transform:rotate(-3deg)}96%{transform:rotate(2deg)}}
+.lv-play .lv-sig-n>span{animation:lvSigW 1.9s cubic-bezier(.4,0,.2,1) .5s both}
+.lv-play .lv-sig-u path{stroke-dasharray:1;animation:lvSigU 1s ease 2.1s both}
+.lv-play .lv-sig-i{animation:lvSigI .6s ease 2.2s both}
+@media (prefers-reduced-motion:reduce){.lv-play .lv-an,.lv-play .lv-lp>.lv-r>*{animation:none!important}}
+/* éditeur : panneau animation */
+.lvAnPop{width:330px!important}
+.lvAnG{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+.lvAnG button{border:1px solid #e3e6ec;background:#fafbfc;border-radius:9px;padding:8px 4px;font-size:11.5px;line-height:1.2;color:#2D3F58}
+.lvAnG button.on{border-color:#E71C7C;background:#FCE7F0;color:#b01562;font-weight:600}
+.lvAnG button:hover{border-color:#E71C7C}
+.lvAnRow{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.lvAnRow input[type=range]{flex:1;accent-color:#E71C7C}
+.lvAnPop h5{margin:8px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a93a3}
+.lvb.anim.on{background:#FCE7F0;border-color:#E71C7C;color:#b01562}
+.lvFr[data-fr^="rect"] .lvFrS{width:68px;height:45px;margin:4px 0 5px}

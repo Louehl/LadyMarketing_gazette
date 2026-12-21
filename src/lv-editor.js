@@ -215,7 +215,7 @@ function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.c
   <h4>Styles de texte</h4>`+Object.entries(L.styles).map(([k,st])=>`<div class="lvStyR"><button type="button" class="lvAdd tx" data-sty="${k}" title="Ajouter un texte « ${e(st.n)} »">${stPrev(st,st.n)}<small>${(LVFONTS[st.f]||LVFONTS.rubik)[0]} · ${st.s} px${usesOf(k)?` · ${usesOf(k)} sur vos pages`:""}</small></button><button type="button" class="lvb ic" data-sed="${k}" title="Modifier le style « ${e(st.n)} »">✎</button></div>`).join("")}
  else if(panTab==="pictos"){const ks=[...new Set([...Object.keys(LIB),...BRI])];h=`<h3>${pickFor?"Remplacer le picto":"Pictos"}</h3><input class="lvIn" id="lvPs" placeholder="Rechercher un picto…"><div class="lvGrid" id="lvPg2">${ks.map(k=>`<button type="button" class="lvPic" data-p="${e(k)}" title="${e(NAMES[k]||k)}"><img src="${e(lvUrl(LIB[k]||("picto/"+k+".webp")))}" alt="" loading="lazy"></button>`).join("")}</div>`}
  else if(panTab==="images"){const ims=knownImgs();h=`<h3>Images</h3><button type="button" class="lvb main wide" id="lvUp">⬆ Importer une image</button><h4>Cadres photo</h4><p class="lvHint">Posez un cadre, puis glissez une photo dessus (ou double-cliquez).</p><div class="lvGrid fr">${Object.entries(LVMASKN).filter(([k])=>k).map(([k,n])=>`<button type="button" class="lvFr" data-fr="${k}" title="${n}"><span class="lvFrS">${lvInner({t:"image",m:k,w:60})}</span><small>${n}</small></button>`).join("")}</div><p class="lvHint">Vous pouvez aussi glisser une photo directement sur la page, ou la coller (Ctrl+V).</p>${ims.length?`<h4>Déjà utilisées</h4><div class="lvGrid im">${ims.map(u=>`<button type="button" class="lvPic im" data-u="${e(u)}"><img src="${e(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}`}
- else if(panTab==="formes"){h=`<h3>Formes</h3><div class="lvGrid fm">`+Object.entries(FORMES).map(([k,v])=>`<button type="button" class="lvShp" data-f="${k}" title="${v.n}"><span class="sh ${k}"></span><small>${v.n}</small></button>`).join("")+`</div>`}
+ else if(panTab==="formes"){h=`<h3>Formes</h3><h4>Cadres photo</h4><p class="lvHint">Posez un cadre puis glissez une photo dessus (ou double-cliquez).</p><div class="lvGrid fr">${Object.entries(LVMASKN).filter(([k])=>k).map(([k,n])=>`<button type="button" class="lvFr" data-fr="${k}" title="${n}"><span class="lvFrS">${lvInner({t:"image",m:k,w:60})}</span><small>${n}</small></button>`).join("")}</div><h4>Formes décoratives</h4><div class="lvGrid fm">`+Object.entries(FORMES).map(([k,v])=>`<button type="button" class="lvShp" data-f="${k}" title="${v.n}"><span class="sh ${k}"></span><small>${v.n}</small></button>`).join("")+`</div>`}
  else if(panTab==="blocs"){const mine=(D.stories||[]).map((st,i)=>[st,i]).filter(([st])=>BLOCS[st.type]);
   const lab=st=>{const t=String(st.titre||st.kicker||st.question||st.texte||st.intro||"").replace(/<[^>]+>|[*_#>]/g," ").replace(/\s+/g," ").trim();return t.length>54?t.slice(0,52)+"…":t};
   const tile=(k,attr,sub)=>`<button type="button" class="lvBk" ${attr} data-q="${e((BNOM[k]||"")+" "+(sub||"")+" "+(BDESC[k]||"")).toLowerCase()}"><i>${BICO[k]||"▫"}</i><span><b>${e(BNOM[k]||(BLOCS[k]||{}).n||k)}</b><small>${e(sub||BDESC[k]||"")}</small></span></button>`;
@@ -242,7 +242,7 @@ function bindPan(){const pan=q("#lvPan");
   const rs=pan.querySelector("#lvStR");if(rs)rs.onclick=()=>{act(()=>{L.styles[styEdit]=clone(LVSDEF[styEdit])});renderThumbs();renderPan()}}
  pan.querySelectorAll(".lvPic[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(pickFor&&byId(pickFor)){const x=byId(pickFor);act(()=>{x.p=k});pickFor=null;renderPan();return}add({t:"picto",p:k,w:120,h:120})});
  const ps=pan.querySelector("#lvPs");if(ps)ps.oninput=()=>{const v=ps.value.toLowerCase();pan.querySelectorAll(".lvPic[data-p]").forEach(b=>b.hidden=v&&!(b.title.toLowerCase().includes(v)||b.dataset.p.includes(v)))};
- pan.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const k=b.dataset.fr;const sz={arche:[220,300],bulle:[260,220],polaroid:[220,260],timbre:[230,230]}[k]||[240,240];add({t:"image",src:"",m:k,w:sz[0],h:sz[1],fit:"cover"})});
+ pan.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const k=b.dataset.fr;const sz={arche:[220,300],bulle:[260,220],polaroid:[220,260],timbre:[230,230],rect:[320,210],rectarr:[320,210]}[k]||[240,240];add({t:"image",src:"",m:k,w:sz[0],h:sz[1],fit:"cover"})});
  const up=pan.querySelector("#lvUp");if(up)up.onclick=()=>pickImage(null);
  pan.querySelectorAll(".lvPic[data-u]").forEach(b=>b.onclick=()=>{const im=new Image();im.onload=()=>{const k=im.naturalHeight/im.naturalWidth||1;let w=300,h=w*k;if(h>420){h=420;w=h/k}add({t:"image",src:b.dataset.u,w:Math.round(w),h:Math.round(h),fit:"cover"})};im.onerror=()=>add({t:"image",src:b.dataset.u,w:300,h:220,fit:"cover"});im.src=b.dataset.u});
  pan.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>add(clone(FORMES[b.dataset.f].o)));
@@ -290,10 +290,11 @@ function bindBlocForm(){const pan=q("#lvPan"),x=SEL();if(!x)return;const st=x.st
  pan.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const p=b.dataset.del.split("."),i=+p.pop();act(()=>{const arr=getP(st,p.join("."));if(arr)arr.splice(i,1)});renderPan()})}
 /* ---------- barre contextuelle ---------- */
 function renderCtx(){const c=q("#lvCtx"),x=SEL();let h="";
- const lay=`<span class="lvSep"></span><button type="button" class="lvb ic" data-a="up" title="Avancer d’un plan">⬆</button><button type="button" class="lvb ic" data-a="down" title="Reculer d’un plan">⬇</button><button type="button" class="lvb ic" data-a="dup" title="Dupliquer (Ctrl+D)">⧉</button><button type="button" class="lvb ic danger" data-a="del" title="Supprimer (Suppr)">🗑</button>`;
+ const anb=x?`<button type="button" class="lvb anim ${x.an||x.lp?"on":""}" data-anim="1" title="Animation d’apparition">✨ ${x.an?e(LVAN[x.an]||"Animer"):(x.lp?e(LVLOOP[x.lp]||"Animer"):"Animer")}</button>`:"";
+ const lay=anb+`<span class="lvSep"></span><button type="button" class="lvb ic" data-a="up" title="Avancer d’un plan">⬆</button><button type="button" class="lvb ic" data-a="down" title="Reculer d’un plan">⬇</button><button type="button" class="lvb ic" data-a="dup" title="Dupliquer (Ctrl+D)">⧉</button><button type="button" class="lvb ic danger" data-a="del" title="Supprimer (Suppr)">🗑</button>`;
  const opa=x?`<label class="lvMini" title="Transparence">◐<input type="range" min="10" max="100" step="5" value="${x.o??100}" data-k="o"></label>`:"";
  const shd=x?`<button type="button" class="lvb ${x.sh?"on":""}" data-tg="sh" title="Ombre portée">Ombre</button>`:"";
- if(!x){h=`<span class="lvCtxT">Page ${cur+1}</span><button type="button" class="lvb" data-a="fond">▤ Fond de la page</button><button type="button" class="lvb" data-a="pdup">⧉ Dupliquer la page</button><button type="button" class="lvb" data-a="padd">＋ Nouvelle page</button><button type="button" class="lvb danger" data-a="pdel">🗑 Supprimer la page</button><span class="lvHint2">Astuce : glissez une photo sur la page pour l’ajouter.</span>`}
+ if(!x){h=`<span class="lvCtxT">Page ${cur+1}</span><button type="button" class="lvb" data-a="fond">▤ Fond de la page</button><button type="button" class="lvb" data-a="pdup">⧉ Dupliquer la page</button><button type="button" class="lvb" data-a="padd">＋ Nouvelle page</button><button type="button" class="lvb danger" data-a="pdel">🗑 Supprimer la page</button><span class="lvSep"></span><button type="button" class="lvb" data-a="play">▶ Jouer les animations</button><button type="button" class="lvb" data-a="animall">✨ Animer toute la page</button>${P().els.some(o=>o.an||o.lp)?`<button type="button" class="lvb" data-a="animoff">Retirer les animations</button>`:""}<span class="lvHint2">Astuce : glissez une photo sur la page pour l’ajouter.</span>`}
  else if(x.t==="texte"){const R=lvRes(x);const fo=Object.entries(LVFONTS).map(([k,v])=>`<option value="${k}"${R.f===k?" selected":""} style="font-family:${v[1]}">${v[0]}</option>`).join("");
   h=`<select class="lvSel2 sty" data-sty2="1" title="Style du texte"><option value="">Personnalisé</option>${Object.entries(L.styles).map(([k,v])=>`<option value="${k}"${x.sty===k?" selected":""}>${e(v.n)}</option>`).join("")}</select>${x.sty?`<button type="button" class="lvb" data-sedit="${x.sty}" title="Modifier ce style pour tous les textes">✎ Style</button>`:""}<span class="lvSep"></span><select class="lvSel2" data-k="f" title="Police">${fo}</select><span class="lvNumI"><button type="button" class="lvb ic" data-s="-1">−</button><input type="number" min="4" max="400" step="1" value="${Math.round(R.s||16)}" data-k="s" title="Taille"><button type="button" class="lvb ic" data-s="1">+</button></span>
   <button type="button" class="lvb ic col" data-pop="c" title="Couleur du texte"><b style="color:${R.c||"#2D3F58"}">A</b><i style="background:${R.c||"#2D3F58"}"></i></button>
@@ -325,15 +326,29 @@ function bindCtx(){const c=q("#lvCtx"),x=SEL();
  c.querySelectorAll("[data-sedit]").forEach(b=>b.onclick=()=>{styEdit=b.dataset.sedit;panTab="textes";blocForm=false;renderPan()});
  c.querySelectorAll("[data-al]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();act(()=>{x.al=b.dataset.al})});
  c.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>act(()=>{x.fit=b.dataset.fit}));
- c.querySelectorAll("[data-pop]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();colorPop(b,b.dataset.pop)})}
-function colorPop(btn,k){const x=SEL();if(!x)return;const pop=q("#lvPop");const r=btn.getBoundingClientRect();const none=k==="bg"||k==="bc";
+ c.querySelectorAll("[data-pop]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();colorPop(b,b.dataset.pop)});
+ c.querySelectorAll("[data-anim]").forEach(b=>b.onclick=()=>animPop(b))}
+let playT;function playPage(){const pc=q("#lvPc");if(!pc)return;if(editing)endEdit();pc.classList.remove("lv-play");void pc.offsetWidth;pc.classList.add("lv-play");const mx=Math.max(1,...P().els.map(o=>(+o.ad||0)+(LVSPD[o.av]||.8)*2+(o.lp?3:0)));clearTimeout(playT);playT=setTimeout(()=>pc.classList.remove("lv-play"),mx*1000+400)}
+function animPop(btn){const x=SEL();if(!x)return;const pop=q("#lvPop");const r=btn.getBoundingClientRect();
+ const draw=()=>{const sp=x.av||"normal";pop.innerHTML=`<h5>Apparition</h5><div class="lvAnG"><button type="button" data-an=""${!x.an?' class="on"':""}>Aucune</button>${Object.entries(LVAN).map(([k,n])=>`<button type="button" data-an="${k}"${x.an===k?' class="on"':""}>${n}</button>`).join("")}</div>
+  <div class="lvAnRow"><span>Attendre</span><input type="range" min="0" max="6" step=".1" value="${+x.ad||0}" data-ad="1"><b id="lvAdV">${(+x.ad||0).toFixed(1)} s</b></div>
+  <div class="lvAnRow"><span>Vitesse</span>${Object.entries({lent:"Lente",normal:"Normale",rapide:"Rapide"}).map(([k,n])=>`<button type="button" class="lvb sm ${sp===k?"on":""}" data-av="${k}">${n}</button>`).join("")}</div>
+  <h5>Ensuite, en continu</h5><div class="lvAnG"><button type="button" data-lp=""${!x.lp?' class="on"':""}>Rien</button>${Object.entries(LVLOOP).map(([k,n])=>`<button type="button" data-lp="${k}"${x.lp===k?' class="on"':""}>${n}</button>`).join("")}</div>
+  <button type="button" class="lvb main wide" data-play="1">▶ Voir sur la page</button>`;
+  pop.querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{act(()=>{x.an=b.dataset.an;if(!x.an)delete x.an});draw();playPage()});
+  pop.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{act(()=>{x.lp=b.dataset.lp;if(!x.lp)delete x.lp});draw();playPage()});
+  pop.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{act(()=>{x.av=b.dataset.av});draw();playPage()});
+  const ad=pop.querySelector("[data-ad]");ad.addEventListener("pointerdown",()=>snap(),{once:true});ad.oninput=()=>{x.ad=+ad.value;pop.querySelector("#lvAdV").textContent=(+ad.value).toFixed(1)+" s"};ad.onchange=()=>{changed();playPage()};
+  pop.querySelector("[data-play]").onclick=()=>playPage()};
+ draw();pop.classList.add("lvAnPop");pop.hidden=false;pop.style.left=Math.max(8,Math.min(innerWidth-345,r.left))+"px";pop.style.top=r.bottom+6+"px"}
+function colorPop(btn,k){const x=SEL();if(!x)return;const pop=q("#lvPop");pop.classList.remove("lvAnPop");const r=btn.getBoundingClientRect();const none=k==="bg"||k==="bc";
  pop.innerHTML=`<div class="lvRow">${none?sw("none","none"):""}${PAL.map(c=>sw(c)).join("")}</div><label class="lvChk">Autre couleur <input type="color" value="${/^#[0-9a-f]{6}$/i.test(x[k]||"")?x[k]:"#E71C7C"}"></label>`;
  pop.hidden=false;pop.style.left=Math.min(innerWidth-260,r.left)+"px";pop.style.top=r.bottom+6+"px";
  const apply=c=>{if(k==="c"&&hasSel()){cmd("foreColor",c);return}act(()=>{if(x.t==="texte"&&LVTP.includes(k))detach(x);x[k]=c==="none"?"":c;if(k==="c")x.html=lvSan(x.html).replace(/color:[^;"]+;?/gi,"")});if(k==="bc"&&c!=="none"&&!x.bw&&x.t!=="texte"){x.bw=x.t==="forme"?2:4;changed()}};
  pop.querySelectorAll(".lvSw").forEach(s=>s.onmousedown=ev=>{ev.preventDefault();apply(s.dataset.c);closePop()});
  pop.querySelector("input[type=color]").onchange=ev=>{apply(ev.target.value);closePop()}}
-const closePop=()=>{const p=q("#lvPop");if(p)p.hidden=true};
-document.addEventListener("pointerdown",ev=>{if(!ev.target.closest("#lvPop,[data-pop]"))closePop()},true);
+const closePop=()=>{const p=q("#lvPop");if(p){p.hidden=true;p.classList.remove("lvAnPop")}};
+document.addEventListener("pointerdown",ev=>{if(!ev.target.closest("#lvPop,[data-pop],[data-anim]"))closePop()},true);
 function doAct(a){const x=SEL();
  if(a==="del"&&x){act(()=>{P().els=P().els.filter(o=>o.id!==x.id);selId=null;editing=null})}
  else if(a==="dup"&&x){const o=clone(x);o.x+=16;o.y+=16;add(o,true)}
@@ -344,6 +359,9 @@ function doAct(a){const x=SEL();
  else if(a==="bform")openBlocForm();
  else if(a==="fond")setTab("fond");
  else if(a==="padd")addPage(cur+1);
+ else if(a==="play")playPage();
+ else if(a==="animall"){act(()=>{const els=[...P().els].sort((p,q)=>(p.y-q.y)||(p.x-q.x));els.forEach((o,i)=>{o.an=o.t==="picto"?"rebond":(o.t==="forme"?"fondu":(o.t==="image"?"zoom":"monte"));o.ad=Math.round(i*.25*100)/100;o.av=o.av||"normal"})});playPage();toast("Les éléments apparaissent l’un après l’autre, de haut en bas")}
+ else if(a==="animoff"){act(()=>{P().els.forEach(o=>{delete o.an;delete o.ad;delete o.av;delete o.lp})});toast("Animations retirées de cette page")}
  else if(a==="pdup")dupPage(cur);
  else if(a==="pdel")delPage(cur)}
 /* ---------- pages ---------- */
