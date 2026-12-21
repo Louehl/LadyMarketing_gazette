@@ -1261,6 +1261,9 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvWs{overflow:hidden}
 .lvWs.zoomed{overflow:auto}
 .lvFace{transition:none}
+.lv-anc .book .pg,.lv-anc .book:not(.single) .pg,.lv-anc .book.single .pg-r{background:#f6eedb!important}
+body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .bk-top small,body.lv-anc #stage .bk-top #folio{color:#f3e2c8!important}
+body.lv-anc #stage .bk-top #close{color:#f3e2c8!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1318,7 +1321,7 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 <script>
 {
 const INLINE=null;
-const GZ_V="1797863110";
+const GZ_V="1797864501";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1706,7 +1709,9 @@ function lvCount(root){if(!root)return;root.querySelectorAll(".lv-ch-v").forEach
  const t0=performance.now()+delay*1000;const step=t=>{if(!n.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0)/dur));n.textContent=fmt(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else n.textContent=raw};requestAnimationFrame(step)})}
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien"){document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)}if(LV.numeros===false)document.body.classList.add("lv-nonum");
+const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
+if(!LV&&!D.__canvas&&!D.__map&&!document.body.classList.contains("hb-gz")&&(((D.livre||{}).support)||"ancien")==="ancien"){document.body.classList.add("lv-on","lv-blk");lvAnc()}
+if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien")lvAnc();if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
 function lvBuild(){pages=[];starts.length=0;
  LV.pages.forEach((p,i)=>{const el=mk(lvPageHTML(p),"lv-pc");const inits=lvFillBlocs(el,p,true);pages.push({el,lv:1,init:inits.length?(()=>inits.forEach(f=>f())):null})})}

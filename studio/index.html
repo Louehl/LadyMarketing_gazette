@@ -1602,6 +1602,9 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvWs{overflow:hidden}
 .lvWs.zoomed{overflow:auto}
 .lvFace{transition:none}
+.lv-anc .book .pg,.lv-anc .book:not(.single) .pg,.lv-anc .book.single .pg-r{background:#f6eedb!important}
+body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .bk-top small,body.lv-anc #stage .bk-top #folio{color:#f3e2c8!important}
+body.lv-anc #stage .bk-top #close{color:#f3e2c8!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2047,7 +2050,9 @@ function lvCount(root){if(!root)return;root.querySelectorAll(".lv-ch-v").forEach
  const t0=performance.now()+delay*1000;const step=t=>{if(!n.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0)/dur));n.textContent=fmt(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else n.textContent=raw};requestAnimationFrame(step)})}
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien"){document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)}if(LV.numeros===false)document.body.classList.add("lv-nonum");
+const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
+if(!LV&&!D.__canvas&&!D.__map&&!document.body.classList.contains("hb-gz")&&(((D.livre||{}).support)||"ancien")==="ancien"){document.body.classList.add("lv-on","lv-blk");lvAnc()}
+if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien")lvAnc();if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
 function lvBuild(){pages=[];starts.length=0;
  LV.pages.forEach((p,i)=>{const el=mk(lvPageHTML(p),"lv-pc");const inits=lvFillBlocs(el,p,true);pages.push({el,lv:1,init:inits.length?(()=>inits.forEach(f=>f())):null})})}
@@ -3012,7 +3017,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797863110";
+const STUDIO_V="1797864501";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};

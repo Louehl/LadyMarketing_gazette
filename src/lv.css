@@ -303,3 +303,6 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvWs{overflow:hidden}
 .lvWs.zoomed{overflow:auto}
 .lvFace{transition:none}
+.lv-anc .book .pg,.lv-anc .book:not(.single) .pg,.lv-anc .book.single .pg-r{background:#f6eedb!important}
+body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .bk-top small,body.lv-anc #stage .bk-top #folio{color:#f3e2c8!important}
+body.lv-anc #stage .bk-top #close{color:#f3e2c8!important}
