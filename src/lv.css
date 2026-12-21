@@ -313,3 +313,35 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc #prev,.lv-anc #next{background:#fff!important;color:#5a1820!important;box-shadow:0 4px 12px -6px rgba(90,24,32,.35)}
 .lv-anc .book{filter:drop-shadow(0 28px 26px rgba(70,30,30,.38)) drop-shadow(0 4px 6px rgba(70,30,30,.25))!important}
 .lv-anc #prev,.lv-anc #next{position:relative;z-index:5}
+/* médaillon fleuri */
+.lv-med{position:relative;width:100%;height:100%}
+.lv-med-ph{position:absolute!important;left:18.26%;top:14.83%;width:65.8%!important;height:62.71%!important;border-radius:50%}
+.lv-med-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+/* pages blanches et légèrement bombées pour le livre ancien */
+.lv-anc .book .pg,.lv-anc .book:not(.single) .pg,.lv-anc .book.single .pg-r{background:#fff!important}
+.lv-anc .book .pg::after,.lv-anc .book.single .pg-r::after{background:linear-gradient(to right,rgba(40,30,40,.16),rgba(40,30,40,0) 5%)!important;mix-blend-mode:normal!important}
+.lv-anc .book:not(.single) .pg-l::after{background:linear-gradient(to left,rgba(40,30,40,.26),rgba(40,30,40,.06) 3%,rgba(255,255,255,.2) 7%,rgba(255,255,255,0) 14%)!important}
+.lv-anc .book:not(.single) .pg-r::after{background:linear-gradient(to right,rgba(40,30,40,.26),rgba(40,30,40,.06) 3%,rgba(255,255,255,.2) 7%,rgba(255,255,255,0) 14%)!important}
+.lv-anc .book.single::after{background:#fafafa!important;box-shadow:1px 1px 0 #dedcdf,2px 2px 0 #fbfbfb,3px 3px 0 #dcdadd,4px 4px 0 #f9f9f9,5px 5px 0 #d8d6d9,6px 6px 0 #f7f7f7,7px 7px 0 #d3d1d4,8px 8px 0 #c8c6c9!important}
+.lv-anc .book:not(.single)::after{background:#fafafa!important;box-shadow:0 1px 0 #dedcdf,0 2px 0 #fbfbfb,0 3px 0 #dcdadd,0 4px 0 #f9f9f9,0 5px 0 #d8d6d9,0 6px 0 #f7f7f7,0 7px 0 #d3d1d4,0 8px 0 #c8c6c9,-9px 0 0 -2px #ebe9ec,9px 0 0 -2px #ebe9ec!important}
+.lv-anc .book .folio{color:#a08f84!important}
+
+.lv-anc .book:not(.single) .pg-l{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%205%20Q300%20-3%20500%2013%20L500%20687%20Q300%20703%200%20695%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%205%20Q300%20-3%20500%2013%20L500%20687%20Q300%20703%200%20695%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.lv-anc .book:not(.single) .pg-r{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2013%20Q200%20-3%20500%205%20L500%20695%20Q200%20703%200%20687%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2013%20Q200%20-3%20500%205%20L500%20695%20Q200%20703%200%20687%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.lv-anc .book.single .pg-r{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2012%20Q200%20-2%20500%204%20L500%20696%20Q200%20702%200%20688%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2012%20Q200%20-2%20500%204%20L500%20696%20Q200%20702%200%20688%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* ===== Portraits : médaillons fleuris façon Bridgerton ===== */
+.pg3{gap:6px 10px}
+.pg3-fr,.pg3-shp{background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;aspect-ratio:560/720!important}
+.pg3-fr::after,.pg3-shp::after{content:"";position:absolute;inset:0;background:var(--fr-ovale) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(120,60,70,.18))}
+.pg3-im,.pg3-big{left:18.26%!important;top:14.83%!important;width:65.8%!important;height:62.71%!important;border-radius:50%!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(160,110,60,.25)}
+.pg3-ini{font:400 clamp(30px,10cqi,48px)/1 "Great Vibes",cursive!important;color:#c41568!important;background:radial-gradient(circle at 50% 38%,#fff6fa,#f6d6e4)!important}
+.pg3-big.pg3-ini{font-size:72px!important}
+.pg3-c:hover .pg3-fr{transform:translateY(-3px) scale(1.02)}
+.pg3-cv{margin-top:0;font:500 9px/1 Rubik,sans-serif!important;letter-spacing:.24em;color:#b08a4a!important}
+.pg3-n{font:400 clamp(20px,6cqi,26px)/1.1 "Great Vibes",cursive!important;color:#c41568!important;margin-top:1px}
+.pg3-more{margin-top:3px;font:400 10.5px/1.2 Rubik,sans-serif!important;color:#b07a8f!important;opacity:1!important;letter-spacing:.02em}
+.pg3.c9 .pg3-more{display:block}
+.pg3-shp{width:min(46%,180px)!important;position:relative}
+.pg3-sn{font:400 34px/1.1 "Great Vibes",cursive!important;color:#2D3F58}
+.pg3-sn strong{font-weight:400!important}
+.pg3-sn span{font:500 10px/1 Rubik,sans-serif!important;letter-spacing:.24em;color:#b08a4a}

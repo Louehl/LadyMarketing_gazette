@@ -1,3 +1,4 @@
+document.body.style.setProperty("--fr-ovale",`url("${srcOf("visuels/cadres/cadre-ovale.webp")}")`);
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
 const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
