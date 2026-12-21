@@ -1304,6 +1304,18 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .pg3-sn strong{font-weight:400!important;color:#2D3F58!important}
 .pg3-sn span{font:500 10px/1 Rubik,sans-serif!important;letter-spacing:.24em;color:#8a93a3!important}
 .pg3-shp{width:min(46%,180px)!important;position:relative}
+/* ===== Agenda dans la DA ===== */
+.agw{display:flex;flex-direction:column;gap:6px}
+.agw h2{font:400 40px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;letter-spacing:0!important;margin:0 0 6px!important;-webkit-text-fill-color:#2D3F58!important;background:none!important}
+.ag{display:flex;flex-direction:column;border-top:1px solid #f1d9e5}
+.ag .agi,.dark .ag .agi,.bg-blanc .ag .agi,.bg-blanc.pc .ag .agi{display:flex;align-items:center;gap:16px;background:none!important;border-radius:0!important;padding:12px 4px!important;margin:0!important;border-bottom:1px solid #f1d9e5;box-shadow:none!important}
+.ag .d{flex:none;width:54px!important;height:auto!important;background:none!important;border-radius:0!important;color:#E71C7C!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;font:300 32px/1 Rubik,sans-serif!important;padding-right:14px;border-right:1px solid #f3c6da}
+.ag .d small{display:block;margin-top:5px;font:400 9.5px/1 Rubik,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#8a93a3}
+.ag .agt{min-width:0}
+.ag h3{margin:0!important;font:400 16px/1.3 Rubik,sans-serif!important;color:#2D3F58!important}
+.ag p{margin:3px 0 0!important;font:400 12.5px/1.45 Rubik,sans-serif!important;color:#6b7484!important}
+.ag .d{width:auto!important;min-width:56px}
+.ag .d small{letter-spacing:.1em}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1361,7 +1373,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797867098";
+const GZ_V="1797867661";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1519,7 +1531,7 @@ const R={
  meme:s=>[{html:`${kick(s)}<div class="meme">${s.image?`<img src="${e(s.image)}" alt="">`:e(s.emoji||"😂")}</div><p class="cap">${e(s.legende)}</p>${s.curseur!==false?`<div class="slider"><div class="row"><span>${e(s.gauche||"Ce n'est pas moi")}</span><span>${e(s.droite||"C'est tellement moi")}</span></div><input type="range" min="0" max="100" value="0" aria-label="Votre réaction"><div class="small rx" style="text-align:center;min-height:18px">Glissez pour réagir 😂</div></div>`:""}`,
   init:el=>{const r=$("input",el),o=$(".rx",el);if(r)r.oninput=()=>{const v=+r.value;o.textContent=v<25?"Hmm, personne ne vous croit. 👀":v<60?"Ça vous est déjà arrivé, avouez. 😏":v<90?"Vous vous reconnaissez bien là. 😂":"C'est littéralement vous. 😭"}}}],
  cartes:s=>[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="cards" style="display:grid;gap:10px">${(s.cartes||[]).map(c=>`<div class="sticker"><h3>${e(c.titre)}</h3><p>${e(c.texte)}</p></div>`).join("")}</div><div class="grow"></div>${paras(s.texte,"texte")}`}],
- agenda:s=>[{auto:1,html:`${kick(s)}${h2(s)}${(s.evenements||[]).map(v=>`<div class="ev"><span class="d">${e(v.jour)}<small>${e(v.jourSem)}</small></span><div><h3>${e(v.titre)}</h3><p>${e(v.texte)}</p></div></div>`).join("")}`}],
+ agenda:s=>[{auto:1,html:`<div class="agw">${kick(s)}${h2(s)}<div class="ag">${(s.evenements||[]).map(v=>`<div class="ev agi"><span class="d">${e(v.jour)}<small>${e(v.jourSem)}</small></span><div class="agt"><h3>${e(v.titre)}</h3>${v.texte?`<p>${e(v.texte)}</p>`:""}</div></div>`).join("")}</div></div>`}],
  potin:s=>[{html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="sticker"><div class="blur">${paras(s.texte,"texte")}</div></div><div class="grow"></div><button class="btn w rev" type="button" style="align-self:center">${e(s.bouton||"Lire le potin")}</button>`,
   init:el=>{$(".rev",el).onclick=ev=>{el.classList.add("unblur");ev.target.style.visibility="hidden"}}}],
  anniversaires:s=>[{auto:1,html:`${kick(s)}${h2(s)}${(s.personnes||[]).map(b=>`<div class="bd"><span>${e(b.nom)}</span><b>${e(b.date)}</b></div>`).join("")}${paras(s.texte,"texte")}`}],
