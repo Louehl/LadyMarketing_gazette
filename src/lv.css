@@ -300,3 +300,6 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 /* ancien bloc chiffres : sans cadre */
 .lv-bloc .tl{background:none!important;box-shadow:none!important;border:0!important}
 .lv-bloc .tl-pi{display:none!important}
+.lvWs{overflow:hidden}
+.lvWs.zoomed{overflow:auto}
+.lvFace{transition:none}
