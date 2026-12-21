@@ -1216,11 +1216,11 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 
 /* ===== Sondage plus élégant ===== */
 .sticker.sdg,.pc .sticker.sdg{position:relative;background:linear-gradient(180deg,#fff 0%,#fffafc 100%);border:1.5px solid #f6cfe0;border-radius:22px;padding:26px 18px 16px;box-shadow:0 18px 36px -22px rgba(176,21,98,.45),0 2px 6px rgba(45,63,88,.06);margin-top:12px;color:#2D3F58}
-.sdg-tag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:linear-gradient(90deg,#E71C7C,#c41568);color:#fff;font:600 12px Rubik,sans-serif;letter-spacing:.04em;padding:6px 14px;border-radius:99px;box-shadow:0 6px 14px -6px rgba(231,28,124,.7);white-space:nowrap}
-.sticker.sdg .q{font:800 19px/1.3 Rubik,sans-serif;color:#2D3F58;margin:0 0 4px;text-align:center}
+.sdg-tag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:linear-gradient(90deg,#E71C7C,#c41568);color:#fff;font:400 12.5px Rubik,sans-serif;letter-spacing:.03em;padding:6px 14px;border-radius:99px;box-shadow:0 6px 14px -6px rgba(231,28,124,.7);white-space:nowrap}
+.sticker.sdg .q{font:400 34px/1.15 "Great Vibes",cursive;color:#2D3F58;margin:0 0 4px;text-align:center}
 .sdg-orn{display:block;width:120px;height:12px;margin:2px auto 12px;color:#d9b25c}
 .sdg-opts{display:grid;gap:9px}
-.sticker.sdg .opt,.pc .sticker.sdg .opt{position:relative;display:flex;align-items:center;gap:12px;margin:0;min-height:50px;padding:9px 14px 9px 9px;background:#fff;border:1.5px solid #f1d9e5;border-radius:16px;color:#2D3F58;font:500 15px/1.3 Rubik,sans-serif;text-align:left;box-shadow:0 2px 0 rgba(231,28,124,.06);transition:transform .18s,border-color .18s,box-shadow .18s,background .25s;cursor:pointer}
+.sticker.sdg .opt,.pc .sticker.sdg .opt{position:relative;display:flex;align-items:center;gap:12px;margin:0;min-height:50px;padding:9px 14px 9px 9px;background:#fff;border:1.5px solid #f1d9e5;border-radius:16px;color:#2D3F58;font:400 15px/1.35 Rubik,sans-serif;text-align:left;box-shadow:0 2px 0 rgba(231,28,124,.06);transition:transform .18s,border-color .18s,box-shadow .18s,background .25s;cursor:pointer}
 .sticker.sdg .opt:hover{transform:translateY(-2px);border-color:#E71C7C;box-shadow:0 10px 18px -12px rgba(231,28,124,.6)}
 .sticker.sdg .opt .em{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#FCE7F0;font-size:19px;line-height:1}
 .sticker.sdg .opt .em img.p3{height:24px}
@@ -1234,6 +1234,7 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .sticker.sdg .lady{position:relative;background:#2D3F58;border-radius:16px 16px 16px 4px;padding:12px 14px 12px 50px;margin-top:12px;font-size:14.5px;line-height:1.45}
 .sticker.sdg .lady::before{content:"";position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#E71C7C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3c-6 1-11 6-13 13l-2 5 2-1c1-3 3-5 5-6-2 0-3 0-4 1 2-5 6-9 12-12z' fill='%23fff'/%3E%3C/svg%3E") center/62% no-repeat}
 .sticker.sdg .sgn{margin-top:12px}
+.sticker.sdg .lady b{font-weight:500}
 .joined .sticker.sdg{padding:22px 14px 12px}
 .joined .sticker.sdg .opt{min-height:40px;font-size:14px}
 .joined .sticker.sdg .opt .em{width:30px;height:30px;font-size:16px}
@@ -1266,7 +1267,7 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 <script>
 {
 const INLINE=null;
-const GZ_V="1797859663";
+const GZ_V="1797859745";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
