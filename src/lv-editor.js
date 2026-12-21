@@ -84,7 +84,7 @@ const dom=id=>q(`#lvPc .lv-e[data-id="${id}"]`);
 /* ---------- sélection ---------- */
 const HS=["nw","n","ne","e","se","s","sw","w"];const AUTO=t=>t==="texte"||t==="bloc"||t==="signature"||t==="chiffre",TXL=t=>t==="texte"||t==="signature"||t==="chiffre";
 function drawSel(guides){const ov=q("#lvOv");if(!ov)return;const x=SEL();let h="";
- if(x){const auto=AUTO(x.t);const hs=TXL(x.t)?(x.sty?["e","w"]:["nw","ne","se","sw","e","w"]):(x.t==="bloc"?["e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
+ if(x){const auto=AUTO(x.t);const hs=TXL(x.t)?(x.sty?["e","w"]:["nw","ne","se","sw","e","w"]):(x.t==="bloc"?["nw","ne","se","sw","e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
   h+=`<div class="lvSel${editing?" ed":""}" style="left:${x.x}px;top:${x.y}px;width:${x.w}px;height:${x.h||10}px;transform:rotate(${x.r||0}deg)">${editing?"":hs.map(k=>`<i class="lvH ${k}" data-h="${k}"></i>`).join("")+(x.t==="bloc"?"":`<i class="lvH rot" data-h="rot" title="Faire pivoter"></i>`)}</div>`}
  (guides||[]).forEach(g=>{h+=g.v!==undefined?`<i class="lvG v" style="left:${g.v}px"></i>`:`<i class="lvG h" style="top:${g.h}px"></i>`});
  ov.innerHTML=h}
@@ -121,19 +121,20 @@ function move(ev){if(!op)return;const x=SEL();if(!x)return;const p=pt(ev),dx=p.x
  else if(op.k==="rot"){let a=Math.atan2(p.y-op.c.y,p.x-op.c.x)*180/Math.PI+90;if(ev.shiftKey)a=Math.round(a/15)*15;else{const s=Math.round(a/45)*45;if(Math.abs(a-s)<4)a=s}a=((a+540)%360)-180;x.r=Math.round(a*10)/10;q("#lvSave").textContent=Math.round(x.r)+"°"}
  else{const k=op.k,sx=k.includes("e")?1:k.includes("w")?-1:0,sy=k.includes("s")?1:k.includes("n")?-1:0,a=(o.r||0)*Math.PI/180;
   const d=rot({x:dx,y:dy},-a);let w=o.w+sx*d.x,hh=(o.h||1)+sy*d.y;
-  const corner=sx&&sy,ratio=(o.t==="image"||o.t==="picto"||TXL(o.t))?!ev.shiftKey:ev.shiftKey;
+  const corner=sx&&sy,ratio=(o.t==="image"||o.t==="picto"||o.t==="bloc"||TXL(o.t))?!ev.shiftKey:ev.shiftKey;
   if(corner&&ratio){const k2=Math.max(.05,((o.w+sx*d.x)/o.w+((o.h||1)+sy*d.y)/(o.h||1))/2);w=o.w*k2;hh=(o.h||1)*k2}
   if(!o.r&&!ev.altKey&&!(corner&&ratio)){const C=cands(x.id);
    if(sx){const ed=sx>0?o.x+w:o.x+o.w-w,s1=snap1([ed],C.V,thr);if(s1){w+=sx>0?s1.d:-s1.d;G.push({v:s1.c})}}
    if(sy){const ed=sy>0?o.y+hh:o.y+(o.h||1)-hh,s1=snap1([ed],C.H,thr);if(s1){hh+=sy>0?s1.d:-s1.d;G.push({h:s1.c})}}}
   w=Math.max(12,w);hh=Math.max(o.t==="forme"&&o.k==="ligne"?6:12,hh);
-  if(TXL(o.t)){if(corner){const k2=w/o.w;x.s=Math.max(4,Math.round(o.s*k2*10)/10)}x.w=Math.round(w)}
+  if(o.t==="bloc"){if(corner){x.z=Math.max(.25,Math.min(2,Math.round((o.z||1)*(w/o.w)*100)/100))}x.w=Math.round(w)}
+  else if(TXL(o.t)){if(corner){const k2=w/o.w;x.s=Math.max(4,Math.round(o.s*k2*10)/10)}x.w=Math.round(w)}
   else{x.w=Math.round(w);if(!(o.t==="bloc"||(o.t==="forme"&&o.k==="ligne")))x.h=Math.round(hh)}
   const sh={x:sx*(x.w-o.w)/2,y:sy*(AUTO(x.t)?0:(x.h-(o.h||1)))/2},sr=rot(sh,a);
   const cx=o.x+o.w/2+sr.x,cy=o.y+(o.h||0)/2+sr.y;x.x=Math.round(cx-x.w/2);if(!AUTO(x.t))x.y=Math.round(cy-x.h/2);else x.y=Math.round(cy-(o.h||0)/2)}
  live(x);drawSel(G)}
 function live(x){const d=dom(x.id);if(!d)return;d.style.left=x.x+"px";d.style.top=x.y+"px";d.style.width=x.w+"px";if(!AUTO(x.t))d.style.height=x.h+"px";
- d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";if(AUTO(x.t))x.h=d.offsetHeight}
+ d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";const bi=d.querySelector(".lv-bloc-in");if(bi)bi.style.zoom=x.z||1;if(AUTO(x.t))x.h=d.offsetHeight}
 function end(){if(!op)return;const moved=op.moved;op=null;if(moved){q("#lvSave").textContent="";changed()}else{U.pop();btns();drawSel()}}
 /* ---------- édition du texte ---------- */
 function startEdit(id,ev){const x=byId(id);if(!x||x.t!=="texte")return;select(id);snap();editing=id;const d=dom(id);const tx=d.querySelector(".lv-tx");
@@ -322,7 +323,7 @@ function renderCtx(){const c=q("#lvCtx"),x=SEL();let h="";
   <label class="lvMini" title="Arrondi des coins">◜<input type="range" min="0" max="250" value="${x.rad||0}" data-k="rad"></label><button type="button" class="lvb ic col" data-pop="bc" title="Bordure"><b>▢</b><i style="background:${x.bc||"#fff"}"></i></button><label class="lvMini" title="Épaisseur de la bordure">▭<input type="range" min="0" max="20" value="${x.bw||0}" data-k="bw"></label>${shd}${opa}${lay}`}
  else if(x.t==="picto"){h=`<button type="button" class="lvb" data-a="rpic">✿ Changer de picto</button>${shd}${opa}${lay}`}
  else if(x.t==="forme"){h=(x.k!=="ligne"?`<button type="button" class="lvb ic col" data-pop="bg" title="Couleur de remplissage"><b>■</b><i style="background:${x.bg||"transparent"}"></i></button>`:"")+`<button type="button" class="lvb ic col" data-pop="bc" title="Couleur du trait"><b>▢</b><i style="background:${x.bc||"#2D3F58"}"></i></button><label class="lvMini" title="Épaisseur du trait">▭<input type="range" min="0" max="30" value="${x.bw||0}" data-k="bw"></label>`+(x.k==="rect"?`<label class="lvMini" title="Arrondi">◜<input type="range" min="0" max="200" value="${x.rad||0}" data-k="rad"></label><button type="button" class="lvb ${x.pt?"on":""}" data-tg="pt">Pointillés</button>`:"")+`${shd}${opa}${lay}`}
- else if(x.t==="bloc"){h=`<button type="button" class="lvb main" data-a="bform">✎ Modifier le contenu du bloc</button><span class="lvHint2">${BICO[(x.story||{}).type]||""} ${e(BNOM[(x.story||{}).type]||"")} · élargissez-le avec les poignées</span>${opa}${lay}`}
+ else if(x.t==="bloc"){h=`<button type="button" class="lvb main" data-a="bform">✎ Modifier le contenu du bloc</button><label class="lvMini" title="Taille du contenu (les coins font la même chose)">Taille<input type="range" min="25" max="150" step="5" value="${Math.round((x.z||1)*100)}" data-bz="1"><b id="lvBzV">${Math.round((x.z||1)*100)} %</b></label><span class="lvHint2">${BICO[(x.story||{}).type]||""} ${e(BNOM[(x.story||{}).type]||"")} · tirez un coin pour le réduire</span>${opa}${lay}`}
  c.innerHTML=h;bindCtx()}
 function bindCtx(){const c=q("#lvCtx"),x=SEL();
  c.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>doAct(b.dataset.a));
@@ -337,7 +338,8 @@ function bindCtx(){const c=q("#lvCtx"),x=SEL();
  c.querySelectorAll("[data-al]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();act(()=>{x.al=b.dataset.al})});
  c.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>act(()=>{x.fit=b.dataset.fit}));
  c.querySelectorAll("[data-pop]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();colorPop(b,b.dataset.pop)});
- c.querySelectorAll("[data-anim]").forEach(b=>b.onclick=()=>animPop(b))}
+ c.querySelectorAll("[data-anim]").forEach(b=>b.onclick=()=>animPop(b));
+ c.querySelectorAll("[data-bz]").forEach(r=>{r.addEventListener("pointerdown",()=>snap(),{once:true});r.oninput=()=>{x.z=+r.value/100;const v=q("#lvBzV");if(v)v.textContent=r.value+" %";live(x);drawSel()};r.onchange=()=>changed()})}
 let playT;function playPage(){const pc=q("#lvPc");if(!pc)return;if(editing)endEdit();pc.classList.remove("lv-play");void pc.offsetWidth;pc.classList.add("lv-play");lvCount(pc);const mx=Math.max(1,...P().els.map(o=>(+o.ad||0)+(LVSPD[o.av]||.8)*2+(o.lp?3:0)));clearTimeout(playT);playT=setTimeout(()=>pc.classList.remove("lv-play"),mx*1000+400)}
 function animPop(btn){const x=SEL();if(!x)return;const pop=q("#lvPop");const r=btn.getBoundingClientRect();
  const draw=()=>{const sp=x.av||"normal";pop.innerHTML=`<h5>Apparition</h5><div class="lvAnG"><button type="button" data-an=""${!x.an?' class="on"':""}>Aucune</button>${Object.entries(LVAN).map(([k,n])=>`<button type="button" data-an="${k}"${x.an===k?' class="on"':""}>${n}</button>`).join("")}</div>
