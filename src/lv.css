@@ -306,3 +306,10 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lv-anc .book .pg,.lv-anc .book:not(.single) .pg,.lv-anc .book.single .pg-r{background:#f6eedb!important}
 body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .bk-top small,body.lv-anc #stage .bk-top #folio{color:#f3e2c8!important}
 body.lv-anc #stage .bk-top #close{color:#f3e2c8!important}
+/* fond clair pour faire ressortir le livre */
+.lv-anc #stage{background:radial-gradient(ellipse 70% 65% at 50% 45%,#fdf8f3 0,#f5e9e1 55%,#e9d6cc 100%),#f3e6dd!important}
+.lv-anc #stage::before{content:"";display:block!important;position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,90,70,.035) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,70,.035) 0 1px,rgba(0,0,0,0) 1px 3px)}
+body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .bk-top small,body.lv-anc #stage .bk-top #folio,body.lv-anc #stage .bk-top #close{color:#4a2a2e!important}
+.lv-anc #prev,.lv-anc #next{background:#fff!important;color:#5a1820!important;box-shadow:0 4px 12px -6px rgba(90,24,32,.35)}
+.lv-anc .book{filter:drop-shadow(0 28px 26px rgba(70,30,30,.38)) drop-shadow(0 4px 6px rgba(70,30,30,.25))!important}
+.lv-anc #prev,.lv-anc #next{position:relative;z-index:5}
