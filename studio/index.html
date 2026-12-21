@@ -1496,6 +1496,13 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvBk b{display:block;font-size:13px}.lvBk small{display:block;font-size:11.5px;color:#7b8494;line-height:1.3;margin-top:1px}
 .lvBk[hidden],.lvCat[hidden],.lvSub[hidden],.lvPic[hidden]{display:none!important}
 .lvCat .lvb.wide{white-space:normal;text-align:center}
+.lvStyR{display:flex;gap:6px;align-items:stretch;margin:0 0 6px}
+.lvStyR .lvAdd{margin:0;flex:1;padding:9px 11px}
+.lvStyR .lvAdd small{display:block;font-size:11px;color:#8a93a3;margin-top:3px}
+.lvStyR .lvb.ic{align-self:stretch}
+.lvStPrev{border:1px dashed #e3c3d3;border-radius:10px;padding:16px 10px;text-align:center;margin:0 0 12px;background:#fffafc;overflow:hidden}
+.lvSw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #E71C7C}
+.lvSel2.sty{min-width:130px;font-weight:600;color:#b01562;border-color:#f3b6d1;background:#fff8fb}
 /*/LV-CSS*/
 </style>
 </head>
@@ -1849,6 +1856,11 @@ const LVMASK={coeur:lvSvgM('<path d="M50 94C20 72 2 54 2 31C2 14 14 4 28 4C38 4 
  timbre:lvSvgM('<rect x="5" y="5" width="90" height="90"/>'+Array.from({length:10},(_,i)=>{const p=5+i*10;return `<circle cx="${p}" cy="5" r="4.2"/><circle cx="${p}" cy="95" r="4.2"/><circle cx="5" cy="${p}" r="4.2"/><circle cx="95" cy="${p}" r="4.2"/>`}).join("")),
  bulle:lvSvgM('<path d="M12 4H88Q96 4 96 12V66Q96 74 88 74H40L22 94L26 74H12Q4 74 4 66V12Q4 4 12 4Z"/>')};
 const LVMASKN={"":"Rectangle",rond:"Rond / ovale",arche:"Arche",coeur:"Cœur",etoile:"Étoile",hexagone:"Hexagone",losange:"Losange",feuille:"Feuille",blob:"Galet",fleur:"Fleur",timbre:"Timbre",bulle:"Bulle",polaroid:"Polaroïd"};
+const LVSDEF={titre:{n:"Titre",f:"playfair",s:36,b:1,c:"#2D3F58",lh:1.1},soustitre:{n:"Sous-titre",f:"playfair",s:21,i:1,c:"#E71C7C",lh:1.2},paragraphe:{n:"Paragraphe",f:"rubik",s:15,c:"#2D3F58",lh:1.55},citation:{n:"Citation",f:"cormorant",s:26,i:1,c:"#2D3F58",lh:1.25},calligraphie:{n:"Calligraphie",f:"great",s:46,c:"#2D3F58",lh:1.1},etiquette:{n:"Étiquette",f:"rubik",s:11,b:1,up:1,ls:22,c:"#ffffff",bg:"#E71C7C",rad:99,lh:1.2},journal:{n:"Titre de journal",f:"fraktur",s:50,c:"#2a2017",lh:1.1},capitales:{n:"Capitales chic",f:"cinzel",s:19,ls:25,c:"#2D3F58",lh:1.2},legende:{n:"Légende",f:"rubik",s:12,i:1,c:"#7b8494",lh:1.4}};
+const LVTP=["f","s","c","b","i","u","up","lh","ls","bg","rad"];
+let LVS=null;
+const lvStyle=k=>(LVS&&LVS[k])||LVSDEF[k]||null;
+const lvRes=x=>{if(!x||x.t!=="texte"||!x.sty)return x;const st=lvStyle(x.sty);if(!st)return x;const y={...x};LVTP.forEach(p=>{y[p]=st[p]});return y};
 const lvNum=(v,d,a,b)=>{v=+v;if(!isFinite(v))v=d;return Math.max(a,Math.min(b,v))};
 const lvCss=v=>String(v??"").replace(/[^#a-zA-Z0-9(),.%\s-]/g,"");
 const lvUrl=u=>{u=String(u||"").trim();if(!u)return "";if(/^(https?:|data:image\/)/.test(u))return u.replace(/["'\\]/g,"");return (typeof srcOf==="function"?srcOf(u):u).replace(/["'\\]/g,"")};
@@ -1866,7 +1878,7 @@ const lvBg=f=>{f=f||{};const t=LVTEX[f.tex]||(f.tex?null:LVTEX.blanc);let c=f.c|
  if(im.length)bg+="background:"+im.join(",")+","+lvCss(c)+";";return bg};
 const lvShadow=x=>x.sh?`filter:drop-shadow(0 ${x.t==="texte"?2:8}px ${x.t==="texte"?3:14}px rgba(40,20,30,${x.t==="texte"?.35:.35}));`:"";
 function lvInner(x,o){const t=x.t;
- if(t==="texte"){const F=LVFONTS[x.f]||LVFONTS.rubik;
+ if(t==="texte"){x=lvRes(x);const F=LVFONTS[x.f]||LVFONTS.rubik;
   const st=`font-family:${F[1]};font-size:${lvNum(x.s,16,4,400)}px;color:${lvCss(x.c||"#2D3F58")};text-align:${["left","center","right","justify"].includes(x.al)?x.al:"left"};line-height:${lvNum(x.lh,1.3,.6,4)};letter-spacing:${lvNum(x.ls,0,-5,40)/100}em;font-weight:${x.b?700:400};font-style:${x.i?"italic":"normal"};text-decoration:${x.u?"underline":"none"};text-transform:${x.up?"uppercase":"none"};${x.bg?`background:${lvCss(x.bg)};padding:.25em .5em;border-radius:${lvNum(x.rad,0,0,200)}px;`:""}`;
   return `<div class="lv-tx"${o&&o.edit?' spellcheck="false"':""} style="${st}">${lvSan(x.html)||"&nbsp;"}</div>`}
  if(t==="image"){const src=lvUrl(x.src),mk=LVMASK[x.m]||null;let br=lvNum(x.rad,0,0,999)+"px";
@@ -1894,7 +1906,7 @@ function lvFillBlocs(root,p,run,exec){const inits=[];((p&&p.els)||[]).forEach(x=
   if(run&&out.init)inits.push(()=>{try{out.init(box)}catch(err){}});else if(exec&&out.init&&st.type!=="voeux"&&st.type!=="chiffres"){try{out.init(box)}catch(err){}}});return inits}
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-if(LV){document.body.classList.add("lv-on");if(LV.numeros===false)document.body.classList.add("lv-nonum");
+if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
 function lvBuild(){pages=[];starts.length=0;
  LV.pages.forEach((p,i)=>{const el=mk(lvPageHTML(p),"lv-pc");const inits=lvFillBlocs(el,p,true);pages.push({el,lv:1,init:inits.length?(()=>inits.forEach(f=>f())):null})})}
@@ -2018,16 +2030,17 @@ const MOIS=String((D.accueil||{}).mois||"").trim();
 const starter=()=>[
  {id:uid(),fond:{tex:"parchemin"},els:[
   {id:uid(),t:"picto",p:"cachet",x:195,y:96,w:110,h:110},
-  {id:uid(),t:"texte",html:"Les chroniques de",f:"cinzel",s:17,c:"#2D3F58",al:"center",ls:30,lh:1.2,x:40,y:248,w:420},
+  {id:uid(),t:"texte",sty:"capitales",html:"Les chroniques de",al:"center",x:40,y:248,w:420},
   {id:uid(),t:"texte",html:"Lady Marketing",f:"great",s:66,c:"#E71C7C",al:"center",lh:1.1,x:20,y:276,w:460},
   {id:uid(),t:"forme",k:"ligne",bc:"#c9a24e",bw:2,x:170,y:372,w:160,h:12},
   {id:uid(),t:"texte",html:"Édition "+(/^[aeiouyàâéèêîôûh]/i.test(MOIS)?"d’":"de ")+(MOIS||"janvier"),f:"playfair",s:21,i:1,c:"#2D3F58",al:"center",lh:1.2,x:40,y:398,w:420}]},
  {id:uid(),fond:{tex:"creme"},els:[
-  {id:uid(),t:"texte",html:"Chers lecteurs,",f:"great",s:44,c:"#2D3F58",al:"left",lh:1.1,x:44,y:56,w:412},
-  {id:uid(),t:"texte",html:"Cliquez deux fois sur ce texte pour l’écrire. Glissez-le où vous voulez, tirez sur les poignées pour l’élargir ou l’agrandir.",f:"rubik",s:15,c:"#2D3F58",al:"left",lh:1.55,x:44,y:130,w:412}]},
+  {id:uid(),t:"texte",sty:"calligraphie",html:"Chers lecteurs,",al:"left",x:44,y:56,w:412},
+  {id:uid(),t:"texte",html:"Cliquez deux fois sur ce texte pour l’écrire. Glissez-le où vous voulez, tirez sur les poignées pour l’élargir ou l’agrandir.",sty:"paragraphe",al:"left",x:44,y:130,w:412}]},
  {id:uid(),fond:{tex:"creme"},els:[]}];
 let L=clone(D.livre&&Array.isArray(D.livre.pages)&&D.livre.pages.length?D.livre:{actif:false,numeros:true,pages:starter()});
 if(L.numeros===undefined)L.numeros=true;
+const fixStyles=()=>{L.styles=L.styles||{};Object.entries(LVSDEF).forEach(([k,v])=>{if(!L.styles[k])L.styles[k]=clone(v)});LVS=L.styles};fixStyles();let styEdit=null;
 L.pages.forEach(p=>{p.id=p.id||uid();p.els=p.els||[];p.fond=p.fond||{tex:"creme"}});
 let cur=Math.max(0,Math.min(+CFG.page||0,L.pages.length-1)),selId=null,editing=null,Z=1,ZF=1,panTab="textes",blocForm=false,pickFor=null;
 const U=[],RU=[];
@@ -2056,7 +2069,7 @@ const flush=()=>{clearTimeout(sendT);send({t:"lv",livre:clone(L)});q("#lvSave").
 const save=()=>{q("#lvSave").textContent="Enregistrement…";clearTimeout(sendT);sendT=setTimeout(flush,350)};
 const snap=()=>{U.push(JSON.stringify({L,cur}));if(U.length>80)U.shift();RU.length=0;btns()};
 const btns=()=>{q("#lvUndo").disabled=!U.length;q("#lvRedo").disabled=!RU.length};
-const restore=s=>{const o=JSON.parse(s);L=o.L;cur=Math.min(o.cur,L.pages.length-1);selId=null;editing=null;full();save()};
+const restore=s=>{const o=JSON.parse(s);L=o.L;fixStyles();cur=Math.min(o.cur,L.pages.length-1);selId=null;editing=null;full();save()};
 const undo=()=>{if(editing)endEdit();const s=U.pop();if(!s)return;RU.push(JSON.stringify({L,cur}));restore(s);btns()};
 const redo=()=>{const s=RU.pop();if(!s)return;U.push(JSON.stringify({L,cur}));restore(s);btns()};
 const act=fn=>{snap();fn();changed()};
@@ -2092,7 +2105,7 @@ const dom=id=>q(`#lvPc .lv-e[data-id="${id}"]`);
 /* ---------- sélection ---------- */
 const HS=["nw","n","ne","e","se","s","sw","w"];const AUTO=t=>t==="texte"||t==="bloc"||t==="signature",TXL=t=>t==="texte"||t==="signature";
 function drawSel(guides){const ov=q("#lvOv");if(!ov)return;const x=SEL();let h="";
- if(x){const auto=AUTO(x.t);const hs=TXL(x.t)?["nw","ne","se","sw","e","w"]:(x.t==="bloc"?["e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
+ if(x){const auto=AUTO(x.t);const hs=TXL(x.t)?(x.sty?["e","w"]:["nw","ne","se","sw","e","w"]):(x.t==="bloc"?["e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
   h+=`<div class="lvSel${editing?" ed":""}" style="left:${x.x}px;top:${x.y}px;width:${x.w}px;height:${x.h||10}px;transform:rotate(${x.r||0}deg)">${editing?"":hs.map(k=>`<i class="lvH ${k}" data-h="${k}"></i>`).join("")+(x.t==="bloc"?"":`<i class="lvH rot" data-h="rot" title="Faire pivoter"></i>`)}</div>`}
  (guides||[]).forEach(g=>{h+=g.v!==undefined?`<i class="lvG v" style="left:${g.v}px"></i>`:`<i class="lvG h" style="top:${g.h}px"></i>`});
  ov.innerHTML=h}
@@ -2159,14 +2172,10 @@ function cmd(c,v){const d=dom(editing);if(!d)return;d.querySelector(".lv-tx").fo
 function add(o,keepPos){act(()=>{o.id=uid();if(!keepPos){o.x=Math.round(250-o.w/2);o.y=Math.round(350-(o.h||40)/2)}
   const n=P().els.filter(e=>Math.abs(e.x-o.x)<3&&Math.abs(e.y-o.y)<3).length;o.x+=n*14;o.y+=n*14;P().els.push(o);selId=o.id});
  renderCtx();return o}
-const TXT={titre:{n:"Ajouter un titre",o:{t:"texte",html:"Votre titre",f:"playfair",s:40,b:1,c:"#2D3F58",al:"center",lh:1.1,w:420}},
- sous:{n:"Ajouter un sous-titre",o:{t:"texte",html:"Un sous-titre élégant",f:"playfair",s:22,i:1,c:"#E71C7C",al:"center",lh:1.2,w:380}},
- corps:{n:"Ajouter du texte",o:{t:"texte",html:"Écrivez ici votre texte. Cliquez deux fois pour le modifier.",f:"rubik",s:15,c:"#2D3F58",al:"left",lh:1.55,w:380}},
- calli:{n:"Calligraphie",o:{t:"texte",html:"Très chère Lady",f:"great",s:48,c:"#2D3F58",al:"center",lh:1.1,w:420}},
- etiq:{n:"Petite étiquette",o:{t:"texte",html:"Exclusif",f:"rubik",s:11,b:1,up:1,ls:22,c:"#ffffff",bg:"#E71C7C",rad:99,al:"center",lh:1.2,w:110}},
- citation:{n:"Citation",o:{t:"texte",html:"« Rien n’échappe à votre Lady. »",f:"cormorant",s:28,i:1,c:"#2D3F58",al:"center",lh:1.25,w:400}},
- gothique:{n:"Titre de journal",o:{t:"texte",html:"Lady Marketing",f:"fraktur",s:52,c:"#2a2017",al:"center",lh:1.1,w:440}},
- capitales:{n:"Capitales chic",o:{t:"texte",html:"LES CHRONIQUES",f:"cinzel",s:20,ls:25,c:"#2D3F58",al:"center",lh:1.2,w:400}}};
+const STX={titre:["Votre titre","center",420],soustitre:["Un sous-titre élégant","center",400],paragraphe:["Écrivez ici votre texte. Cliquez deux fois pour le modifier.","left",380],citation:["« Rien n’échappe à votre Lady. »","center",400],calligraphie:["Très chère Lady","center",420],etiquette:["Exclusif","center",120],journal:["Lady Marketing","center",440],capitales:["Les chroniques","center",400],legende:["Légende de la photo","center",300]};
+const usesOf=k=>L.pages.reduce((n,p)=>n+p.els.filter(x=>x.t==="texte"&&x.sty===k).length,0);
+const stPrev=(st,txt,max)=>`<span style="font-family:${(LVFONTS[st.f]||LVFONTS.rubik)[1]};font-size:${Math.min(max||26,Math.max(11,st.s*.6))}px;font-weight:${st.b?700:400};font-style:${st.i?"italic":"normal"};${st.u?"text-decoration:underline;":""}${st.up?"text-transform:uppercase;":""}letter-spacing:${(st.ls||0)/100}em;color:${st.bg&&st.c==="#ffffff"?"#fff":st.c};${st.bg?`background:${st.bg};padding:3px 10px;border-radius:${Math.min(99,st.rad||0)}px;`:""}">${e(txt)}</span>`;
+const detach=x=>{if(!x||!x.sty)return;const st=lvStyle(x.sty)||{};const nm=st.n||"";LVTP.forEach(p=>{if(st[p]!==undefined)x[p]=st[p];else delete x[p]});delete x.sty;toast(`Ce texte n’utilise plus le style « ${nm} »`)};
 const FORMES={rect:{n:"Rectangle",o:{t:"forme",k:"rect",bg:"#FCE7F0",w:220,h:140}},arr:{n:"Carte arrondie",o:{t:"forme",k:"rect",bg:"#ffffff",rad:18,sh:1,w:220,h:150}},
  rond:{n:"Rond",o:{t:"forme",k:"rond",bg:"#E71C7C",w:140,h:140}},ligne:{n:"Ligne",o:{t:"forme",k:"ligne",bc:"#2D3F58",bw:2,w:220,h:12}},
  cadre:{n:"Cadre",o:{t:"forme",k:"rect",bc:"#c9a24e",bw:2,w:260,h:180}},pill:{n:"Pastille",o:{t:"forme",k:"rect",bg:"#2D3F58",rad:99,w:200,h:44}},
@@ -2207,12 +2216,24 @@ function importAll(){const S=(D.stories||[]).filter(st=>BLOCS[st.type]);if(!S.le
  renderThumbs();goPage(cur);save();toast(`${out.length} page${out.length>1?"s":""} créée${out.length>1?"s":""} à partir de votre gazette`)}
 /* ---------- panneau de gauche ---------- */
 q("#lvRail").onclick=ev=>{const b=ev.target.closest("[data-t]");if(!b)return;pickFor=null;setTab(b.dataset.t)};
-function setTab(t){panTab=t;blocForm=false;renderPan()}
+function setTab(t){panTab=t;blocForm=false;styEdit=null;renderPan()}
 const sw=(c,cls="")=>`<button type="button" class="lvSw ${cls}" data-c="${c}" style="background:${c==="none"?"":c}" title="${c==="none"?"Aucune":c}"></button>`;
 function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===panTab&&!blocForm));
  if(blocForm){pan.innerHTML=blocFormHTML();bindBlocForm();return}
  let h="";
- if(panTab==="textes"){h=`<h3>Textes</h3><p class="lvHint">Cliquez pour ajouter, puis deux clics sur le texte pour l’écrire.</p><button type="button" class="lvAdd sig" data-sig="1"><span class="lvSigP">Votre dévouée,</span><span class="lvSigN">Lady Marketing</span><small>Signature de Lady Marketing</small></button>`+Object.entries(TXT).map(([k,v])=>`<button type="button" class="lvAdd tx" data-tx="${k}"><span style="font-family:${(LVFONTS[v.o.f]||LVFONTS.rubik)[1]};font-size:${Math.min(26,Math.max(12,v.o.s*.55))}px;font-weight:${v.o.b?700:400};font-style:${v.o.i?"italic":"normal"};${v.o.up?"text-transform:uppercase;letter-spacing:.2em;":""}color:${v.o.bg?"#fff":v.o.c};${v.o.bg?`background:${v.o.bg};padding:3px 10px;border-radius:99px;`:""}">${v.n}</span></button>`).join("")}
+ if(panTab==="textes"&&styEdit&&L.styles[styEdit]){const st=L.styles[styEdit],n=usesOf(styEdit);
+  h=`<button type="button" class="lvb sm" id="lvStX">← Retour</button><h3>Style « ${e(st.n)} »</h3><p class="lvHint">${n?`Utilisé par ${n} texte${n>1?"s":""}. Chaque changement s’applique à tous en même temps.`:"Aucun texte n’utilise encore ce style."}</p>
+  <div class="lvStPrev">${stPrev(st,STX[styEdit]?STX[styEdit][0]:"Aperçu",40)}</div>
+  <label class="lvF"><span>Police</span><select class="lvIn" data-sk="f">${Object.entries(LVFONTS).map(([k,v])=>`<option value="${k}"${st.f===k?" selected":""}>${v[0]}</option>`).join("")}</select></label>
+  <label class="lvF"><span>Taille</span><input class="lvIn" type="number" min="6" max="200" data-sk="s" value="${st.s}"></label>
+  <div class="lvF"><span>Mise en forme</span><div class="lvRow"><button type="button" class="lvb ic ${st.b?"on":""}" data-stg="b"><b>B</b></button><button type="button" class="lvb ic ${st.i?"on":""}" data-stg="i"><i>I</i></button><button type="button" class="lvb ic ${st.u?"on":""}" data-stg="u"><u>U</u></button><button type="button" class="lvb ic ${st.up?"on":""}" data-stg="up">AA</button></div></div>
+  <div class="lvF"><span>Couleur du texte</span><div class="lvRow">${PAL.map(c=>sw(c,c===st.c?"on":"")).join("").replace(/class="lvSw/g,'data-sc="c" class="lvSw')}<input type="color" data-sk="c" value="${/^#[0-9a-f]{6}$/i.test(st.c||"")?st.c:"#2D3F58"}"></div></div>
+  <div class="lvF"><span>Fond (pastille)</span><div class="lvRow">${sw("none","none").replace('class="lvSw','data-sc="bg" class="lvSw')}${PAL.map(c=>sw(c,c===st.bg?"on":"")).join("").replace(/class="lvSw/g,'data-sc="bg" class="lvSw')}</div></div>
+  <label class="lvF"><span>Interligne</span><input class="lvIn" type="number" step=".05" min=".6" max="4" data-sk="lh" value="${st.lh??1.3}"></label>
+  <label class="lvF"><span>Espacement des lettres</span><input class="lvIn" type="number" step="1" min="-5" max="60" data-sk="ls" value="${st.ls??0}"></label>
+  <button type="button" class="lvb wide" id="lvStR">Revenir au style d’origine</button>`}
+ else if(panTab==="textes"){h=`<h3>Textes</h3><p class="lvHint">Chaque type de texte suit ses propres règles (police, taille, couleur). Modifiez un style avec ✎ : tous les textes qui l’utilisent changent ensemble.</p><button type="button" class="lvAdd sig" data-sig="1"><span class="lvSigP">Votre dévouée,</span><span class="lvSigN">Lady Marketing</span><small>Signature de Lady Marketing</small></button>
+  <h4>Styles de texte</h4>`+Object.entries(L.styles).map(([k,st])=>`<div class="lvStyR"><button type="button" class="lvAdd tx" data-sty="${k}" title="Ajouter un texte « ${e(st.n)} »">${stPrev(st,st.n)}<small>${(LVFONTS[st.f]||LVFONTS.rubik)[0]} · ${st.s} px${usesOf(k)?` · ${usesOf(k)} sur vos pages`:""}</small></button><button type="button" class="lvb ic" data-sed="${k}" title="Modifier le style « ${e(st.n)} »">✎</button></div>`).join("")}
  else if(panTab==="pictos"){const ks=[...new Set([...Object.keys(LIB),...BRI])];h=`<h3>${pickFor?"Remplacer le picto":"Pictos"}</h3><input class="lvIn" id="lvPs" placeholder="Rechercher un picto…"><div class="lvGrid" id="lvPg2">${ks.map(k=>`<button type="button" class="lvPic" data-p="${e(k)}" title="${e(NAMES[k]||k)}"><img src="${e(lvUrl(LIB[k]||("picto/"+k+".webp")))}" alt="" loading="lazy"></button>`).join("")}</div>`}
  else if(panTab==="images"){const ims=knownImgs();h=`<h3>Images</h3><button type="button" class="lvb main wide" id="lvUp">⬆ Importer une image</button><h4>Cadres photo</h4><p class="lvHint">Posez un cadre, puis glissez une photo dessus (ou double-cliquez).</p><div class="lvGrid fr">${Object.entries(LVMASKN).filter(([k])=>k).map(([k,n])=>`<button type="button" class="lvFr" data-fr="${k}" title="${n}"><span class="lvFrS">${lvInner({t:"image",m:k,w:60})}</span><small>${n}</small></button>`).join("")}</div><p class="lvHint">Vous pouvez aussi glisser une photo directement sur la page, ou la coller (Ctrl+V).</p>${ims.length?`<h4>Déjà utilisées</h4><div class="lvGrid im">${ims.map(u=>`<button type="button" class="lvPic im" data-u="${e(u)}"><img src="${e(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}`}
  else if(panTab==="formes"){h=`<h3>Formes</h3><div class="lvGrid fm">`+Object.entries(FORMES).map(([k,v])=>`<button type="button" class="lvShp" data-f="${k}" title="${v.n}"><span class="sh ${k}"></span><small>${v.n}</small></button>`).join("")+`</div>`}
@@ -2232,7 +2253,14 @@ function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.c
  pan.innerHTML=h;bindPan()}
 function bindPan(){const pan=q("#lvPan");
  pan.querySelectorAll("[data-sig]").forEach(b=>b.onclick=()=>add({t:"signature",fo:"Votre dévouée,",nm:"Lady Marketing",d:"plume",f:"great",c:"#E71C7C",c2:"#2D3F58",al:"center",s:17,w:340,h:100}));
- pan.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{const o=clone(TXT[b.dataset.tx].o);add(o)});
+ pan.querySelectorAll("[data-sty]").forEach(b=>b.onclick=()=>{const k=b.dataset.sty,d=STX[k]||["Votre texte","center",380];add({t:"texte",sty:k,html:d[0],al:d[1],w:d[2]})});
+ pan.querySelectorAll("[data-sed]").forEach(b=>b.onclick=()=>{styEdit=b.dataset.sed;renderPan()});
+ if(styEdit){const st=L.styles[styEdit];const ap=()=>{renderSpread();renderPage();renderThumbs();renderCtx();save();const pv=pan.querySelector(".lvStPrev");if(pv)pv.innerHTML=stPrev(st,STX[styEdit]?STX[styEdit][0]:"Aperçu",40)};
+  const bx=pan.querySelector("#lvStX");if(bx)bx.onclick=()=>{styEdit=null;renderPan()};
+  pan.querySelectorAll("[data-sk]").forEach(i=>{i.addEventListener("focus",()=>snap(),{once:true});i.oninput=i.onchange=()=>{const k=i.dataset.sk;st[k]=i.type==="number"?+i.value:i.value;ap()}});
+  pan.querySelectorAll("[data-stg]").forEach(b=>b.onclick=()=>{snap();const k=b.dataset.stg;st[k]=st[k]?0:1;b.classList.toggle("on",!!st[k]);ap()});
+  pan.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{snap();const k=b.dataset.sc;st[k]=b.dataset.c==="none"?"":b.dataset.c;if(k==="bg"&&st.bg&&!st.rad)st.rad=99;pan.querySelectorAll(`[data-sc="${k}"]`).forEach(z=>z.classList.toggle("on",z===b));ap()});
+  const rs=pan.querySelector("#lvStR");if(rs)rs.onclick=()=>{act(()=>{L.styles[styEdit]=clone(LVSDEF[styEdit])});renderThumbs();renderPan()}}
  pan.querySelectorAll(".lvPic[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(pickFor&&byId(pickFor)){const x=byId(pickFor);act(()=>{x.p=k});pickFor=null;renderPan();return}add({t:"picto",p:k,w:120,h:120})});
  const ps=pan.querySelector("#lvPs");if(ps)ps.oninput=()=>{const v=ps.value.toLowerCase();pan.querySelectorAll(".lvPic[data-p]").forEach(b=>b.hidden=v&&!(b.title.toLowerCase().includes(v)||b.dataset.p.includes(v)))};
  pan.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const k=b.dataset.fr;const sz={arche:[220,300],bulle:[260,220],polaroid:[220,260],timbre:[230,230]}[k]||[240,240];add({t:"image",src:"",m:k,w:sz[0],h:sz[1],fit:"cover"})});
@@ -2245,7 +2273,7 @@ function bindPan(){const pan=q("#lvPan");
  const ia=pan.querySelector("#lvImpAll");if(ia)ia.onclick=importAll;
  const bs=pan.querySelector("#lvBs");if(bs)bs.oninput=()=>{const v=bs.value.trim().toLowerCase();pan.querySelectorAll(".lvBk").forEach(b=>b.hidden=!!v&&!b.dataset.q.includes(v));pan.querySelectorAll(".lvCat").forEach(d=>{const any=[...d.querySelectorAll(".lvBk")].some(b=>!b.hidden);d.hidden=!any;if(v&&any)d.open=true});pan.querySelectorAll(".lvSub").forEach(p=>{let n=p.nextElementSibling,any=false;while(n&&n.classList.contains("lvBk")){if(!n.hidden)any=true;n=n.nextElementSibling}p.hidden=!any})};
  pan.querySelectorAll("[data-tex]").forEach(b=>b.onclick=()=>act(()=>{P().fond={tex:b.dataset.tex}}));
- pan.querySelectorAll(".lvRow .lvSw").forEach(b=>b.onclick=()=>act(()=>{P().fond={c:b.dataset.c,tex:"",img:(P().fond||{}).img}}));
+ pan.querySelectorAll(".lvRow .lvSw:not([data-sc])").forEach(b=>b.onclick=()=>act(()=>{P().fond={c:b.dataset.c,tex:"",img:(P().fond||{}).img}}));
  const fc=pan.querySelector("#lvFc");if(fc)fc.onchange=()=>act(()=>{P().fond={c:fc.value,tex:"",img:(P().fond||{}).img}});
  const fi=pan.querySelector("#lvFi");if(fi)fi.onclick=()=>{const f=q("#lvFile");f.value="";f.onchange=()=>{const file=f.files[0];if(!file)return;const id=++upN;toast("Envoi de l’image…");ups.set(id,m=>{if(m.t==="lvupok"){act(()=>{P().fond={...(P().fond||{}),img:m.url}});renderPan()}else toast(m.err||"Envoi impossible")});send({t:"lvup",id,file})};f.click()};
  const fx=pan.querySelector("#lvFx");if(fx)fx.onclick=()=>{act(()=>{const f=P().fond||{};delete f.img});renderPan()};
@@ -2287,12 +2315,12 @@ function renderCtx(){const c=q("#lvCtx"),x=SEL();let h="";
  const opa=x?`<label class="lvMini" title="Transparence">◐<input type="range" min="10" max="100" step="5" value="${x.o??100}" data-k="o"></label>`:"";
  const shd=x?`<button type="button" class="lvb ${x.sh?"on":""}" data-tg="sh" title="Ombre portée">Ombre</button>`:"";
  if(!x){h=`<span class="lvCtxT">Page ${cur+1}</span><button type="button" class="lvb" data-a="fond">▤ Fond de la page</button><button type="button" class="lvb" data-a="pdup">⧉ Dupliquer la page</button><button type="button" class="lvb" data-a="padd">＋ Nouvelle page</button><button type="button" class="lvb danger" data-a="pdel">🗑 Supprimer la page</button><span class="lvHint2">Astuce : glissez une photo sur la page pour l’ajouter.</span>`}
- else if(x.t==="texte"){const fo=Object.entries(LVFONTS).map(([k,v])=>`<option value="${k}"${x.f===k?" selected":""} style="font-family:${v[1]}">${v[0]}</option>`).join("");
-  h=`<select class="lvSel2" data-k="f" title="Police">${fo}</select><span class="lvNumI"><button type="button" class="lvb ic" data-s="-1">−</button><input type="number" min="4" max="400" step="1" value="${Math.round(x.s||16)}" data-k="s" title="Taille"><button type="button" class="lvb ic" data-s="1">+</button></span>
-  <button type="button" class="lvb ic col" data-pop="c" title="Couleur du texte"><b style="color:${x.c||"#2D3F58"}">A</b><i style="background:${x.c||"#2D3F58"}"></i></button>
-  <button type="button" class="lvb ic ${x.b?"on":""}" data-st="b" title="Gras"><b>B</b></button><button type="button" class="lvb ic ${x.i?"on":""}" data-st="i" title="Italique"><i>I</i></button><button type="button" class="lvb ic ${x.u?"on":""}" data-st="u" title="Souligné"><u>U</u></button><button type="button" class="lvb ic ${x.up?"on":""}" data-tg="up" title="Majuscules">Aa</button>
+ else if(x.t==="texte"){const R=lvRes(x);const fo=Object.entries(LVFONTS).map(([k,v])=>`<option value="${k}"${R.f===k?" selected":""} style="font-family:${v[1]}">${v[0]}</option>`).join("");
+  h=`<select class="lvSel2 sty" data-sty2="1" title="Style du texte"><option value="">Personnalisé</option>${Object.entries(L.styles).map(([k,v])=>`<option value="${k}"${x.sty===k?" selected":""}>${e(v.n)}</option>`).join("")}</select>${x.sty?`<button type="button" class="lvb" data-sedit="${x.sty}" title="Modifier ce style pour tous les textes">✎ Style</button>`:""}<span class="lvSep"></span><select class="lvSel2" data-k="f" title="Police">${fo}</select><span class="lvNumI"><button type="button" class="lvb ic" data-s="-1">−</button><input type="number" min="4" max="400" step="1" value="${Math.round(R.s||16)}" data-k="s" title="Taille"><button type="button" class="lvb ic" data-s="1">+</button></span>
+  <button type="button" class="lvb ic col" data-pop="c" title="Couleur du texte"><b style="color:${R.c||"#2D3F58"}">A</b><i style="background:${R.c||"#2D3F58"}"></i></button>
+  <button type="button" class="lvb ic ${R.b?"on":""}" data-st="b" title="Gras"><b>B</b></button><button type="button" class="lvb ic ${R.i?"on":""}" data-st="i" title="Italique"><i>I</i></button><button type="button" class="lvb ic ${R.u?"on":""}" data-st="u" title="Souligné"><u>U</u></button><button type="button" class="lvb ic ${R.up?"on":""}" data-tg="up" title="Majuscules">Aa</button>
   <span class="lvSep"></span>${["left","center","right","justify"].map(a=>`<button type="button" class="lvb ic ${(x.al||"left")===a?"on":""}" data-al="${a}" title="${{left:"À gauche",center:"Centré",right:"À droite",justify:"Justifié"}[a]}">${{left:"⯇",center:"≡",right:"⯈",justify:"☰"}[a]}</button>`).join("")}
-  <label class="lvMini" title="Interligne">↕<input type="number" step=".05" min=".6" max="4" value="${x.lh??1.3}" data-k="lh"></label><label class="lvMini" title="Espacement des lettres">↔<input type="number" step="1" min="-5" max="40" value="${x.ls??0}" data-k="ls"></label>
+  <label class="lvMini" title="Interligne">↕<input type="number" step=".05" min=".6" max="4" value="${R.lh??1.3}" data-k="lh"></label><label class="lvMini" title="Espacement des lettres">↔<input type="number" step="1" min="-5" max="40" value="${R.ls??0}" data-k="ls"></label>
   <button type="button" class="lvb" data-pop="bg" title="Fond derrière le texte">Surligner</button>${shd}${opa}${lay}`}
  else if(x.t==="signature"){h=`<label class="lvMini" title="Formule au-dessus">✎<input class="lvTxtI" type="text" value="${e(x.fo??"")}" data-k="fo" placeholder="Votre dévouée,"></label><label class="lvMini" title="Nom">✒<input class="lvTxtI" type="text" value="${e(x.nm??"")}" data-k="nm" placeholder="Lady Marketing"></label>
   <select class="lvSel2 sm" data-k="f" title="Écriture du nom">${["great","pinyon","dancing","playfair","cormorant"].map(k=>`<option value="${k}"${(x.f||"great")===k?" selected":""}>${LVFONTS[k][0]}</option>`).join("")}</select>
@@ -2309,18 +2337,20 @@ function renderCtx(){const c=q("#lvCtx"),x=SEL();let h="";
 function bindCtx(){const c=q("#lvCtx"),x=SEL();
  c.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>doAct(b.dataset.a));
  if(!x)return;
- let kT;c.querySelectorAll("[data-k]").forEach(i=>{const k=i.dataset.k;const ap=()=>{const v=i.type==="range"||i.type==="number"?+i.value:i.value;if(x[k]===v)return;x[k]=v;if(editing&&k==="f"){const d=dom(editing);d.querySelector(".lv-tx").style.fontFamily=LVFONTS[v][1];x.h=d.offsetHeight;drawSel();save();return}renderPage();thumb(cur);save()};
+ let kT;c.querySelectorAll("[data-k]").forEach(i=>{const k=i.dataset.k;const ap=()=>{const v=i.type==="range"||i.type==="number"?+i.value:i.value;if(x.t==="texte"&&x.sty&&LVTP.includes(k)){if(lvRes(x)[k]===v)return;detach(x)}if(x[k]===v)return;x[k]=v;if(editing&&k==="f"){const d=dom(editing);d.querySelector(".lv-tx").style.fontFamily=LVFONTS[v][1];x.h=d.offsetHeight;drawSel();save();return}renderPage();thumb(cur);save()};
   i.addEventListener("focus",()=>snap(),{once:true});i.oninput=()=>{clearTimeout(kT);kT=setTimeout(ap,i.type==="range"?0:120)};i.onchange=()=>{ap();changed()}});
- c.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>act(()=>{x.s=Math.max(4,Math.round((x.s||16)+(+b.dataset.s)*((x.s||16)>=40?4:(x.s||16)>=20?2:1)))}));
- c.querySelectorAll("[data-st]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();const k=b.dataset.st;if(hasSel()){cmd({b:"bold",i:"italic",u:"underline"}[k]);return}act(()=>{x[k]=x[k]?0:1;if(k==="b"||k==="i"||k==="u")x.html=lvSan(x.html).replace(new RegExp(`<(/?)${k==="b"?"(?:b|strong)":k==="i"?"(?:i|em)":"u"}>`,"gi"),"")})});
- c.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>act(()=>{const k=b.dataset.tg;x[k]=x[k]?0:1}));
+ c.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>act(()=>{if(x.t==="texte")detach(x);x.s=Math.max(4,Math.round((x.s||16)+(+b.dataset.s)*((x.s||16)>=40?4:(x.s||16)>=20?2:1)))}));
+ c.querySelectorAll("[data-st]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();const k=b.dataset.st;if(hasSel()){cmd({b:"bold",i:"italic",u:"underline"}[k]);return}act(()=>{if(x.t==="texte")detach(x);x[k]=x[k]?0:1;if(k==="b"||k==="i"||k==="u")x.html=lvSan(x.html).replace(new RegExp(`<(/?)${k==="b"?"(?:b|strong)":k==="i"?"(?:i|em)":"u"}>`,"gi"),"")})});
+ c.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>act(()=>{const k=b.dataset.tg;if(x.t==="texte"&&LVTP.includes(k))detach(x);x[k]=x[k]?0:1}));
+ c.querySelectorAll("[data-sty2]").forEach(sl=>sl.onchange=()=>act(()=>{if(sl.value){x.sty=sl.value;LVTP.forEach(p=>delete x[p])}else detach(x)}));
+ c.querySelectorAll("[data-sedit]").forEach(b=>b.onclick=()=>{styEdit=b.dataset.sedit;panTab="textes";blocForm=false;renderPan()});
  c.querySelectorAll("[data-al]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();act(()=>{x.al=b.dataset.al})});
  c.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>act(()=>{x.fit=b.dataset.fit}));
  c.querySelectorAll("[data-pop]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();colorPop(b,b.dataset.pop)})}
 function colorPop(btn,k){const x=SEL();if(!x)return;const pop=q("#lvPop");const r=btn.getBoundingClientRect();const none=k==="bg"||k==="bc";
  pop.innerHTML=`<div class="lvRow">${none?sw("none","none"):""}${PAL.map(c=>sw(c)).join("")}</div><label class="lvChk">Autre couleur <input type="color" value="${/^#[0-9a-f]{6}$/i.test(x[k]||"")?x[k]:"#E71C7C"}"></label>`;
  pop.hidden=false;pop.style.left=Math.min(innerWidth-260,r.left)+"px";pop.style.top=r.bottom+6+"px";
- const apply=c=>{if(k==="c"&&hasSel()){cmd("foreColor",c);return}act(()=>{x[k]=c==="none"?"":c;if(k==="c")x.html=lvSan(x.html).replace(/color:[^;"]+;?/gi,"")});if(k==="bc"&&c!=="none"&&!x.bw&&x.t!=="texte"){x.bw=x.t==="forme"?2:4;changed()}};
+ const apply=c=>{if(k==="c"&&hasSel()){cmd("foreColor",c);return}act(()=>{if(x.t==="texte"&&LVTP.includes(k))detach(x);x[k]=c==="none"?"":c;if(k==="c")x.html=lvSan(x.html).replace(/color:[^;"]+;?/gi,"")});if(k==="bc"&&c!=="none"&&!x.bw&&x.t!=="texte"){x.bw=x.t==="forme"?2:4;changed()}};
  pop.querySelectorAll(".lvSw").forEach(s=>s.onmousedown=ev=>{ev.preventDefault();apply(s.dataset.c);closePop()});
  pop.querySelector("input[type=color]").onchange=ev=>{apply(ev.target.value);closePop()}}
 const closePop=()=>{const p=q("#lvPop");if(p)p.hidden=true};
@@ -2813,7 +2843,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797852399";
+const STUDIO_V="1797852551";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};

@@ -197,3 +197,10 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvBk b{display:block;font-size:13px}.lvBk small{display:block;font-size:11.5px;color:#7b8494;line-height:1.3;margin-top:1px}
 .lvBk[hidden],.lvCat[hidden],.lvSub[hidden],.lvPic[hidden]{display:none!important}
 .lvCat .lvb.wide{white-space:normal;text-align:center}
+.lvStyR{display:flex;gap:6px;align-items:stretch;margin:0 0 6px}
+.lvStyR .lvAdd{margin:0;flex:1;padding:9px 11px}
+.lvStyR .lvAdd small{display:block;font-size:11px;color:#8a93a3;margin-top:3px}
+.lvStyR .lvb.ic{align-self:stretch}
+.lvStPrev{border:1px dashed #e3c3d3;border-radius:10px;padding:16px 10px;text-align:center;margin:0 0 12px;background:#fffafc;overflow:hidden}
+.lvSw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #E71C7C}
+.lvSel2.sty{min-width:130px;font-weight:600;color:#b01562;border-color:#f3b6d1;background:#fff8fb}

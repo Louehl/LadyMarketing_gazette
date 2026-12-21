@@ -25,6 +25,11 @@ const LVMASK={coeur:lvSvgM('<path d="M50 94C20 72 2 54 2 31C2 14 14 4 28 4C38 4 
  timbre:lvSvgM('<rect x="5" y="5" width="90" height="90"/>'+Array.from({length:10},(_,i)=>{const p=5+i*10;return `<circle cx="${p}" cy="5" r="4.2"/><circle cx="${p}" cy="95" r="4.2"/><circle cx="5" cy="${p}" r="4.2"/><circle cx="95" cy="${p}" r="4.2"/>`}).join("")),
  bulle:lvSvgM('<path d="M12 4H88Q96 4 96 12V66Q96 74 88 74H40L22 94L26 74H12Q4 74 4 66V12Q4 4 12 4Z"/>')};
 const LVMASKN={"":"Rectangle",rond:"Rond / ovale",arche:"Arche",coeur:"Cœur",etoile:"Étoile",hexagone:"Hexagone",losange:"Losange",feuille:"Feuille",blob:"Galet",fleur:"Fleur",timbre:"Timbre",bulle:"Bulle",polaroid:"Polaroïd"};
+const LVSDEF={titre:{n:"Titre",f:"playfair",s:36,b:1,c:"#2D3F58",lh:1.1},soustitre:{n:"Sous-titre",f:"playfair",s:21,i:1,c:"#E71C7C",lh:1.2},paragraphe:{n:"Paragraphe",f:"rubik",s:15,c:"#2D3F58",lh:1.55},citation:{n:"Citation",f:"cormorant",s:26,i:1,c:"#2D3F58",lh:1.25},calligraphie:{n:"Calligraphie",f:"great",s:46,c:"#2D3F58",lh:1.1},etiquette:{n:"Étiquette",f:"rubik",s:11,b:1,up:1,ls:22,c:"#ffffff",bg:"#E71C7C",rad:99,lh:1.2},journal:{n:"Titre de journal",f:"fraktur",s:50,c:"#2a2017",lh:1.1},capitales:{n:"Capitales chic",f:"cinzel",s:19,ls:25,c:"#2D3F58",lh:1.2},legende:{n:"Légende",f:"rubik",s:12,i:1,c:"#7b8494",lh:1.4}};
+const LVTP=["f","s","c","b","i","u","up","lh","ls","bg","rad"];
+let LVS=null;
+const lvStyle=k=>(LVS&&LVS[k])||LVSDEF[k]||null;
+const lvRes=x=>{if(!x||x.t!=="texte"||!x.sty)return x;const st=lvStyle(x.sty);if(!st)return x;const y={...x};LVTP.forEach(p=>{y[p]=st[p]});return y};
 const lvNum=(v,d,a,b)=>{v=+v;if(!isFinite(v))v=d;return Math.max(a,Math.min(b,v))};
 const lvCss=v=>String(v??"").replace(/[^#a-zA-Z0-9(),.%\s-]/g,"");
 const lvUrl=u=>{u=String(u||"").trim();if(!u)return "";if(/^(https?:|data:image\/)/.test(u))return u.replace(/["'\\]/g,"");return (typeof srcOf==="function"?srcOf(u):u).replace(/["'\\]/g,"")};
@@ -42,7 +47,7 @@ const lvBg=f=>{f=f||{};const t=LVTEX[f.tex]||(f.tex?null:LVTEX.blanc);let c=f.c|
  if(im.length)bg+="background:"+im.join(",")+","+lvCss(c)+";";return bg};
 const lvShadow=x=>x.sh?`filter:drop-shadow(0 ${x.t==="texte"?2:8}px ${x.t==="texte"?3:14}px rgba(40,20,30,${x.t==="texte"?.35:.35}));`:"";
 function lvInner(x,o){const t=x.t;
- if(t==="texte"){const F=LVFONTS[x.f]||LVFONTS.rubik;
+ if(t==="texte"){x=lvRes(x);const F=LVFONTS[x.f]||LVFONTS.rubik;
   const st=`font-family:${F[1]};font-size:${lvNum(x.s,16,4,400)}px;color:${lvCss(x.c||"#2D3F58")};text-align:${["left","center","right","justify"].includes(x.al)?x.al:"left"};line-height:${lvNum(x.lh,1.3,.6,4)};letter-spacing:${lvNum(x.ls,0,-5,40)/100}em;font-weight:${x.b?700:400};font-style:${x.i?"italic":"normal"};text-decoration:${x.u?"underline":"none"};text-transform:${x.up?"uppercase":"none"};${x.bg?`background:${lvCss(x.bg)};padding:.25em .5em;border-radius:${lvNum(x.rad,0,0,200)}px;`:""}`;
   return `<div class="lv-tx"${o&&o.edit?' spellcheck="false"':""} style="${st}">${lvSan(x.html)||"&nbsp;"}</div>`}
  if(t==="image"){const src=lvUrl(x.src),mk=LVMASK[x.m]||null;let br=lvNum(x.rad,0,0,999)+"px";
