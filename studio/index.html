@@ -344,7 +344,7 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
 <title>__TITLE__</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23E71C7C%27/%3E%3Crect x=%2712%27 y=%2718%27 width=%2740%27 height=%2728%27 rx=%274%27 fill=%27%23fff%27/%3E%3Cpath d=%27M12 20l20 14 20-14%27 fill=%27none%27 stroke=%27%23E71C7C%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600;1,700&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600;1,700&family=Great+Vibes&family=Pinyon+Script&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#E71C7C;--navy:#2D3F58;--mist:#D5DAE3;--blush:#FCE7F0;--deep:#1c283a}
 *{box-sizing:border-box;min-width:0}
@@ -1214,6 +1214,85 @@ img.ev-seal{position:absolute;top:-17px;left:50%;width:44px;height:auto;max-widt
 .book:not(.single) .bk-rib{right:110px}
 #meas .bk-deco,#meas .bk-rib{display:none}
 @media (max-width:700px){.bk-rose.b{right:-34px;bottom:-30px;width:80px}.bk-rose.a{left:-52px;width:80px}}
+
+/* ===== Habillage « journal » façon Lady Whistledown ===== */
+body.hb-gz{--ink:#2a2017;--rule:#3a2d1e;--np:#f2e9d4}
+.hb-gz #stage{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .05  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#w)' opacity='.55'/%3E%3C/svg%3E"),linear-gradient(180deg,#80583e,#5d3d2a 60%,#4b3021)!important}
+.hb-gz #stage::before,.hb-gz #stage::after,.hb-gz .bk-deco,.hb-gz .bk-rib{display:none!important}
+.hb-gz .bk-top{color:#f4e6cc}.hb-gz .bk-top *{color:inherit}
+.hb-gz .book{filter:drop-shadow(0 20px 24px rgba(20,8,0,.5)) drop-shadow(0 2px 3px rgba(20,8,0,.35))!important}
+.hb-gz .book.single::before,.hb-gz .book.single::after,.hb-gz .book:not(.single)::before,.hb-gz .book:not(.single)::after{content:"";display:block;position:absolute;inset:0;border-radius:1px;box-shadow:none;background:var(--np) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)' opacity='.3'/%3E%3C/svg%3E");z-index:-1}
+.hb-gz .book.single::before{transform:rotate(-2.6deg) translate(-8px,6px);filter:brightness(.93)}
+.hb-gz .book.single::after{transform:rotate(1.8deg) translate(7px,5px);filter:brightness(.97)}
+.hb-gz .book:not(.single)::before{transform:rotate(-1deg) translate(-4px,6px);filter:brightness(.92)}
+.hb-gz .book:not(.single)::after{display:none}
+.hb-gz .book .pg,.hb-gz .book:not(.single) .pg{background-color:var(--np)!important;border-radius:1px!important}
+.hb-gz .book.single .pg-r,.hb-gz .book .pg-r,.hb-gz .book .pg-l{background-image:linear-gradient(180deg,transparent 49.3%,rgba(80,55,20,.16) 50%,rgba(255,255,255,.45) 50.6%,transparent 51.6%),radial-gradient(ellipse 110% 90% at 50% 45%,transparent 55%,rgba(150,105,45,.22) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)' opacity='.3'/%3E%3C/svg%3E")!important}
+.hb-gz .book:not(.single) .pg-l{background-image:linear-gradient(to left,rgba(80,55,20,.22),transparent 5%),linear-gradient(180deg,transparent 49.3%,rgba(80,55,20,.14) 50%,rgba(255,255,255,.4) 50.6%,transparent 51.6%),radial-gradient(ellipse 110% 90% at 50% 45%,transparent 55%,rgba(150,105,45,.22) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)' opacity='.3'/%3E%3C/svg%3E")!important}
+.hb-gz .book:not(.single) .pg-r{background-image:linear-gradient(to right,rgba(80,55,20,.22),transparent 5%),linear-gradient(180deg,transparent 49.3%,rgba(80,55,20,.14) 50%,rgba(255,255,255,.4) 50.6%,transparent 51.6%),radial-gradient(ellipse 110% 90% at 50% 45%,transparent 55%,rgba(150,105,45,.22) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)' opacity='.3'/%3E%3C/svg%3E")!important}
+/* en-tête courant */
+.hb-gz .book .pg::after,.hb-gz .book.single .pg-r::after{content:var(--gzh,"");position:absolute;inset:auto;left:34px;right:34px;top:11px;width:auto;height:auto;background:none!important;border:0;outline:0;border-bottom:3px double var(--rule);border-radius:0;padding:0 0 3px;font:700 8.5px/1.5 "Old Standard TT",Georgia,serif;letter-spacing:.24em;text-align:center;color:var(--ink);white-space:nowrap;overflow:hidden;display:block!important;z-index:30;pointer-events:none}
+.hb-gz .book .pg:has(.gz-mast)::after{display:none!important}
+.hb-gz .book .folio{font:italic 400 12px "Old Standard TT",Georgia,serif!important;color:var(--ink)!important;letter-spacing:0!important}
+.hb-gz .book .folio::before{content:"— "!important;font-size:inherit!important;opacity:1!important}.hb-gz .book .folio::after{content:" —"!important;font-size:inherit!important;opacity:1!important}
+/* texte en colonnes */
+.hb-gz .book .pc{color:var(--ink)}
+.hb-gz .book .flow,.hb-gz .book .cov-txt{font-family:"Old Standard TT",Georgia,serif;color:var(--ink)}
+.hb-gz .book .flow{display:block!important;column-count:2;column-gap:22px;column-rule:1px solid rgba(58,45,30,.45);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.hb-gz .book .flow>p{margin:0 0 .6em!important}
+.hb-gz .book .flow>p:last-child{margin-bottom:0!important}
+.hb-gz .book .flow>p.salut,.hb-gz .book .flow>p.al-centre,.hb-gz .book .flow>p.al-droite{column-span:all;text-align:center}
+.hb-gz .book .flow>p.salut{font:italic 700 24px/1.15 "Old Standard TT",Georgia,serif!important;text-align:left;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:10px!important;color:var(--ink)}
+.hb-gz .book .flow:has(>p:only-child){column-count:1;column-rule:none}
+.hb-gz .lettrine::first-letter{font:400 3.3em/.86 "UnifrakturMaguntia","Old Standard TT",serif!important;color:var(--ink)!important;text-shadow:none!important;margin:.04em .1em 0 0}
+.hb-gz .book strong.pk{color:#b01562}
+/* manchettes */
+.hb-gz .court-h{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:7px 0 6px;margin:0 0 12px;position:relative}
+.hb-gz .court-h::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--rule)}
+.hb-gz .court-h svg{display:none}
+.hb-gz .court-k{font:900 25px/1.05 "Playfair Display",Georgia,serif!important;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)!important;text-align:center}
+/* encadrés */
+.hb-gz .book .sticker{background:rgba(255,250,238,.35)!important;color:var(--ink)!important;border-radius:0!important;box-shadow:none!important;border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-6px;padding:18px 18px 16px!important}
+.hb-gz .book .sticker::before{content:"✦ Sondage du mois ✦";display:block;text-align:center;font:700 9.5px Rubik,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b01562;margin-bottom:6px}
+.hb-gz .book .sticker .q{font:900 19px/1.2 "Playfair Display",Georgia,serif!important;color:var(--ink)!important}
+.hb-gz .book .sticker .opt{background:transparent!important;border:1px dashed rgba(58,45,30,.55)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;font-family:"Old Standard TT",Georgia,serif!important}
+.hb-gz .book .rg-intro{max-width:none;border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-6px;padding:16px 18px 12px;font-family:"Old Standard TT",Georgia,serif;color:var(--ink);position:relative;margin-top:6px}
+.hb-gz .book .rg-intro::before{content:"Indiscrétions";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--np);padding:0 10px;font:700 10px Rubik,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b01562}
+.hb-gz .book .qt{border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:10px 6px!important;margin:4px 0}
+.hb-gz .book .qt-mk{color:var(--ink)!important}
+.hb-gz .book .pb-cap{font:italic 400 13px "Old Standard TT",Georgia,serif!important;color:var(--ink)!important;border-top:1px solid rgba(58,45,30,.5);padding-top:4px;display:inline-block}
+/* illustrations façon gravure */
+.hb-gz .book .p3big,.hb-gz .book .pbimg,.hb-gz .book .tl-pi,.hb-gz .book .gz-img,.hb-gz .book .vx-lu,.hb-gz .book .g-d,.hb-gz .book .rg-plume{filter:grayscale(1) sepia(.6) contrast(1.25) brightness(.95)!important;mix-blend-mode:multiply}
+.hb-gz .book .evs,.hb-gz .book .evs.h2{background:transparent!important;box-shadow:none!important;border:0!important}
+.hb-gz .book .evs.h2::after{display:none!important}
+.hb-gz .book .pc p.rv:not(.salut):not(.al-centre),.hb-gz .book .pc .intro p,.hb-gz .book .pc>p{font-family:"Old Standard TT",Georgia,serif;color:var(--ink)}
+.hb-gz .book .pc .kick{display:block;align-self:stretch;width:100%;text-align:center;font:700 10px Rubik,sans-serif!important;letter-spacing:.24em;text-transform:uppercase;color:#b01562!important;background:none!important;margin:0 0 4px!important;padding:0!important}
+.hb-gz .book .pc .kick::before,.hb-gz .book .pc .kick::after{content:" ✦ ";color:var(--ink)}
+.hb-gz .book .pc h2{font:900 24px/1.08 "Playfair Display",Georgia,serif!important;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)!important;text-align:center;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:7px 0 6px!important;margin:0 0 12px!important;-webkit-text-fill-color:var(--ink)!important;background:none!important}
+.hb-gz .book .pc p:not([class]){font-family:"Old Standard TT",Georgia,serif;color:var(--ink)}
+/* chiffres */
+.hb-gz .book .tl{border-radius:0!important;background:transparent!important;box-shadow:none!important;border:1px solid rgba(58,45,30,.6)}
+.hb-gz .book .tl-v,.hb-gz .book .tl-n{font-family:"Playfair Display",Georgia,serif!important;font-weight:900!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:var(--ink)!important}
+.hb-gz .book .tl-l{font-family:"Old Standard TT",Georgia,serif!important;color:var(--ink)!important;text-transform:uppercase;letter-spacing:.08em;font-size:10px!important}
+/* promotions */
+.hb-gz .book .evc{border-bottom:1px dotted rgba(58,45,30,.6)!important}
+.hb-gz .book .ev-old{font-family:"Old Standard TT",Georgia,serif!important;color:#5b4a36!important}
+.hb-gz .book .ev-to{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink);border-radius:0!important;box-shadow:none!important;font-family:"Old Standard TT",Georgia,serif!important;font-weight:700!important}
+.hb-gz .book .ev-nm{color:var(--ink)!important}
+/* une */
+.gz-mast{gap:0!important;color:var(--ink);margin:-8px 0 auto!important;font-family:"Old Standard TT",Georgia,serif}
+.gz-top{display:flex;justify-content:space-between;width:100%;font:italic 400 11px "Old Standard TT",Georgia,serif;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.gz-small{margin:12px 0 0;font:700 12px "Playfair Display",Georgia,serif;letter-spacing:.42em;text-transform:uppercase}
+.gz-title{margin:2px 0 6px;font:400 58px/1.05 "UnifrakturMaguntia","Old English Text MT",Georgia,serif;white-space:nowrap;color:var(--ink)}
+.gz-line{display:flex;justify-content:space-between;width:100%;border-top:3px double var(--rule);border-bottom:3px double var(--rule);padding:5px 2px;font:italic 400 12px "Old Standard TT",Georgia,serif}
+.gz-ill{margin:16px auto 6px;width:62%;height:150px;display:grid;place-items:center;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;background:rgba(255,250,235,.3)}
+.gz-ill img{max-height:128px;max-width:80%}
+.gz-une{width:100%;margin-top:14px}
+.gz-une-h{margin:0 0 6px;text-align:center;font:900 15px "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.gz-une ul{list-style:none;margin:0;padding:0;columns:2;column-gap:22px;column-rule:1px solid rgba(58,45,30,.45)}
+  .gz-une li{text-align:left;font:italic 400 13.5px/1.35 "Old Standard TT",Georgia,serif;padding:3px 0 3px 12px;position:relative;break-inside:avoid}
+.gz-une li::before{content:"❧";position:absolute;left:0;color:#b01562;font-style:normal;font-size:10px;top:5px}
+.gz-seal{width:58px;margin-top:14px;filter:drop-shadow(0 3px 4px rgba(60,20,10,.3))}
 </style>
 </head>
 <body class="loading">
@@ -1409,7 +1488,7 @@ const R={
 };
 /* construction */
 const A=D.accueil||{};
-const AMB=["blanc","rose","nuit","vif"].includes(A.ambiance)?A.ambiance:"blanc";document.body.classList.add("amb-"+AMB);
+const AMB=["blanc","rose","nuit","vif"].includes(A.ambiance)?A.ambiance:"blanc";document.body.classList.add("amb-"+AMB);const HBG=((()=>{try{return new URLSearchParams(location.search).get("habillage")}catch(x){return null}})()||A.habillage)==="gazette";if(HBG){document.body.classList.add("hb-gz");document.body.style.setProperty("--gzh",JSON.stringify(("Les chroniques de "+(A.chroniqueuse||"Lady Marketing")+(String(A.mois||"").trim()?"  ·  "+String(A.mois).trim():"")).toUpperCase()))}
 {const W=String(A.mots||"").split(",").map(x=>x.trim()).filter(Boolean);const MW=W.length?W:[A.nom?"La Gazette":"Gazette",A.mois,"Potins","Secrets",A.chroniqueuse].filter(Boolean);
  const row=(i,cls)=>{const k=i%MW.length,w=[...MW.slice(k),...MW.slice(0,k)],seq=[...w,...w,...w].map(x=>`<span>${e(x)}</span>`).join("");return `<div class="mq ${cls[i%cls.length]}" style="animation:${i%2?"mqR":"mqL"} ${34+(i*9)%26}s linear infinite">${seq}${seq}</div>`};
  if(AMB!=="blanc")$("#amb").innerHTML=Array.from({length:9},(_,i)=>row(i,["o","f","o2"])).join("");
@@ -1532,7 +1611,8 @@ const SEAL=$(".env .seal").getAttribute("src"),TIT=$("#mTitle").textContent;
 const CV=(D.stories||[]).find(x=>x.type==="couverture")||{};
 const GM=String(A.mois||"").trim(),GL1="La Gazette",GL2=GM?((/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de ")+GM):"";
 const GIK=CV.illu&&CV.illu!=="auto"?CV.illu:moisKey(GM),GILL=CV.illu==="aucune"?"":(ILL[GIK]||"");
-const GARDE={el:mk(`<div class="garde"><img class="g-seal" src="${SEAL}" alt=""><span class="g-rule"></span><p class="cal">Les chroniques de</p><p class="cal cal2">${e(A.chroniqueuse||"Lady Marketing")}</p><span class="g-rule"></span><span class="g-pill">Édition ${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</span></div>`)};
+const GZDEF={evolutions:"Les promotions de la Saison",sondage:"Le sondage du mois",ragots:"La boîte à ragots",chiffres:"Les chiffres du mois",portraits:"Portraits",voeux:"Les vœux",agenda:"L’agenda"};const GZUNE=[...new Set((D.stories||[]).filter(x=>GZDEF[x.type]).map(x=>String(x.titre||GZDEF[x.type]).trim()))].slice(0,6);const GZIK=CV.illu&&CV.illu!=="auto"&&CV.illu!=="aucune"?CV.illu:moisKey(GM);const GZMAST=`<div class="garde gz-mast"><div class="gz-top"><span>Mieux Assuré</span><span>Gratuit pour les initiés</span></div><p class="gz-small">Les chroniques de</p><p class="gz-title">${e(A.chroniqueuse||"Lady Marketing")}</p><div class="gz-line"><span>N° ${Math.max(1,["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"].indexOf(GM.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""))+1)}</span><span>Édition ${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</span><span>Rien ne m’échappe</span></div>${isPic(GZIK)?`<div class="gz-ill">${p3(GZIK,"gz-img")}</div>`:""}${GZUNE.length?`<div class="gz-une"><p class="gz-une-h">Au sommaire de cette édition</p><ul>${GZUNE.map(t=>`<li><span>${e(t)}</span></li>`).join("")}</ul></div>`:""}<img class="gz-seal" src="${SEAL}" alt=""></div>`;
+const GARDE={el:mk(HBG?GZMAST:`<div class="garde"><img class="g-seal" src="${SEAL}" alt=""><span class="g-rule"></span><p class="cal">Les chroniques de</p><p class="cal cal2">${e(A.chroniqueuse||"Lady Marketing")}</p><span class="g-rule"></span><span class="g-pill">Édition ${/^[aeiouyàâéèêîôûh]/i.test(GM)?"d’":"de "}${e(GM)}</span></div>`)};
 const FINP={el:mk(`<div class="garde"><img src="${SEAL}" alt="" style="width:80px;opacity:.55"><p class="small">Fin de l'édition</p></div>`)};
 let pages=[];
 const sentSplit=(c,fl,el)=>{if(c.tagName!=="P"||c.querySelector("br"))return false;const H=c.innerHTML,cuts=[];let d=0,inTag=false;for(let x=0;x<H.length;x++){const ch=H[x];if(ch==="<"){inTag=true;if(H[x+1]==="/")d--;else if(!/^<(br|img)/i.test(H.slice(x,x+4)))d++;continue}if(ch===">"){inTag=false;continue}if(inTag||d>0)continue;if(/[.!?…]/.test(ch)){let y=x+1;while(y<H.length&&/[»”"]/.test(H[y]))y++;if(H[y]===" "||y>=H.length)cuts.push(y)}}const ss=[];let a=0;cuts.forEach(cu=>{ss.push(H.slice(a,cu));a=cu});if(a<H.length)ss.push(H.slice(a));if(ss.length<2)return false;const part=document.createElement("p");part.className=c.className;fl.appendChild(part);let k=0;while(k<ss.length-1){part.innerHTML=ss.slice(0,k+1).join("");if(el.scrollHeight>el.clientHeight+2)break;k++}if(k===0){part.remove();return false}part.innerHTML=ss.slice(0,k).join("").trim();c.innerHTML=ss.slice(k).join("").trim();c.classList.remove("lettrine","salut");return true};
@@ -1589,7 +1669,7 @@ const NUM=i=>pages[i]===GARDE?0:(single?i:i+1);
 function render(){if(single)put(pr,pages[pos],pages[pos]===GARDE?0:pos);else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
 const PW=500,PH=700;let VW1=true;try{VW1=localStorage.getItem("gz-vue")!=="2"}catch(x){}
 function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=VW1||W<820||W<H*1.05;{const vb=document.getElementById("vwT");if(vb)vb.textContent=VW1?"📖 Voir en double page":"📄 Voir page par page"}book.classList.toggle("single",single);$("#meas").classList.remove("single");
- const avH=Math.max(300,H-118),pw=PW,ph=PH,z=Math.max(.3,single?Math.min((W-16)/(PW+46),(avH-14)/(PH+44)):Math.min((W-24)/(2*PW+44),(avH-14)/(PH+46)));
+ const avH=Math.max(300,H-118),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),MX=GZB?18:46,MY=GZB?14:58,z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
  book.style.zoom=z;const tp=$(".bk-top");if(tp)tp.style.width=Math.round(PW*(single?1:2)*z)+"px";
  const changed=book.style.getPropertyValue("--pw")!==pw+"px"||book.style.getPropertyValue("--ph")!==ph+"px";[book,$("#meas")].forEach(x=>{x.style.setProperty("--pw",pw+"px");x.style.setProperty("--ph",ph+"px")});if(changed&&!busy){const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render();return}
  if(was!==single&&!busy){const si=pageStory(cp);build();const pi=Math.min(si>=0?starts[si]??0:0,pages.length-1);pos=single?pi:spOf(pi);render()}}
@@ -1693,7 +1773,7 @@ const T={
  voeux:{nom:"Vœux (feu d'artifice)",f:[KICK,L("titre","Titre (ex. : Belle année)"),L("annee","Grand chiffre (ex. : 2027)"),L("texte","Petit texte","area",HELP)]},
  fin:{nom:"Mot de la fin",f:[KICK,TIT,L("texte","Texte","area"),L("signature","Signature")]}
 };
-const ACC=[L("ambiance","Fond de l'accueil","select",{blanc:"Blanc épuré",rose:"Texte défilant · rose clair",nuit:"Texte défilant · bleu nuit",vif:"Texte défilant · rose vif"}),L("mots","Mots qui défilent si vous choisissez un fond « texte défilant », séparés par des virgules"),L("mois","Mois de l'édition (ex. : décembre)"),L("nom","Nom de la gazette"),L("surtitre","Phrase au-dessus de l'enveloppe (facultatif)"),L("titre","Titre sous l'enveloppe (le mois s'ajoute à la fin, « de » devient « d’ » si besoin)"),L("bouton","Texte du bouton d'ouverture"),L("mention","Petite mention en bas (facultatif)"),L("initiales","Initiales sur le sceau et l'avatar"),L("chroniqueuse","Nom affiché en haut de la gazette")];
+const ACC=[L("ambiance","Fond de l'accueil","select",{blanc:"Blanc épuré",rose:"Texte défilant · rose clair",nuit:"Texte défilant · bleu nuit",vif:"Texte défilant · rose vif"}),L("mots","Mots qui défilent si vous choisissez un fond « texte défilant », séparés par des virgules"),L("mois","Mois de l'édition (ex. : décembre)"),L("nom","Nom de la gazette"),L("surtitre","Phrase au-dessus de l'enveloppe (facultatif)"),L("titre","Titre sous l'enveloppe (le mois s'ajoute à la fin, « de » devient « d’ » si besoin)"),L("bouton","Texte du bouton d'ouverture"),L("mention","Petite mention en bas (facultatif)"),L("initiales","Initiales sur le sceau et l'avatar"),L("chroniqueuse","Nom affiché en haut de la gazette"),L("habillage","Habillage de la gazette","select",{livre:"Livre",gazette:"Journal façon Lady Whistledown"})];
 
 /* ---------- Exemple : édition d'octobre ---------- */
 const SAMPLE={accueil:{ambiance:"blanc",mots:"",mois:"octobre",nom:"La Gazette de Mieux Assuré",surtitre:"",titre:"La gazette de",bouton:"Ouvrir la gazette",mention:"",initiales:"LM",chroniqueuse:"Lady Marketing"},stories:[
@@ -2080,7 +2160,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797845846";
+const STUDIO_V="1797848672";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
