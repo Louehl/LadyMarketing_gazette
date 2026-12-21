@@ -1361,7 +1361,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797866602";
+const GZ_V="1797867098";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1458,7 +1458,7 @@ const R={
   const ph=(p,c)=>p.photo?`<img class="${c}" src="${e(srcOf(p.photo))}" alt="" loading="eager" decoding="async">`:`<span class="${c} pg3-ini" aria-hidden="true">${e((p.prenom||"?").trim().charAt(0).toUpperCase())}</span>`;
   const card=(p,i)=>`<button type="button" class="pg3-c" data-k="${i}" style="--i:${i}" aria-label="Découvrir ${e([p.civilite,p.prenom].filter(Boolean).join(" "))}"><span class="pg3-fr">${ph(p,"pg3-im")}</span>${p.civilite?`<span class="pg3-cv">${e(p.civilite)}</span>`:""}<span class="pg3-n">${e(p.prenom)}</span><span class="pg3-more">Clique pour découvrir</span></button>`;
   const sheet=(p,i)=>`<div class="pg3-sh" data-k="${i}" hidden><div class="pg3-shp">${ph(p,"pg3-big")}</div><p class="pg3-sn">${p.civilite?`<span>${e(p.civilite)}</span> `:""}<strong>${e(p.prenom)}</strong></p><div class="pg3-st">${parasR(p.description)}${p.anecdote?`<p class="pg3-sa">${fmt(p.anecdote)}</p>`:""}</div></div>`;
-  const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:`<div class="court-h"><span class="court-k">Présentés à la cour</span><svg class="court-fl ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg></div>`;
+  const head=s.titre||s.kicker?`${kick(s)}${h2(s)}`:"";
   return[{auto:1,html:`${head}${paras(s.intro,"intro")}<div class="pg3 n${n}${n>6?" c9":n>4?" c6":""}">${n?L.map(card).join(""):CVM?'<p class="hint">Ajoute une personne dans le studio.</p>':""}</div>${n?'':""}<div class="pg3-ov" hidden role="dialog" aria-modal="true" aria-label="Portrait"><div class="pg3-card"><button type="button" class="pg3-x" aria-label="Fermer">✕</button>${L.map(sheet).join("")}<div class="pg3-nav"><button type="button" class="pg3-pv" aria-label="Portrait précédent">‹</button><button type="button" class="pg3-nx" aria-label="Portrait suivant">›</button></div></div></div><div class="grow"></div>`,
   init:el=>{const ov=$(".pg3-ov",el);if(!ov)return;const SH=$$(".pg3-sh",ov),N=SH.length;let cur=-1,lastBtn=null;
    const card=$(".pg3-card",ov);let hT=0;
