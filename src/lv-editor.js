@@ -78,12 +78,12 @@ q("#lvZi").onclick=()=>{ZF=Math.min(3,ZF+.25);fit()};q("#lvZo").onclick=()=>{ZF=
 function renderPage(){const pc=q("#lvPc");if(!pc)return;if(editing)return;pc.innerHTML=lvPageHTML(P(),{edit:1});lvFillBlocs(pc,P(),false,true);
  pc.querySelectorAll(".lv-bloc-in").forEach(b=>b.querySelectorAll("input,textarea,button,select").forEach(x=>{x.tabIndex=-1}));
  measure();drawSel();pc.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",()=>{measure();drawSel()},{once:true})})}
-function measure(){const pc=q("#lvPc");if(!pc)return;P().els.forEach(x=>{if(x.t==="texte"||x.t==="bloc"){const d=pc.querySelector(`.lv-e[data-id="${x.id}"]`);if(d)x.h=Math.round(d.offsetHeight)}})}
+function measure(){const pc=q("#lvPc");if(!pc)return;P().els.forEach(x=>{if(AUTO(x.t)){const d=pc.querySelector(`.lv-e[data-id="${x.id}"]`);if(d)x.h=Math.round(d.offsetHeight)}})}
 const dom=id=>q(`#lvPc .lv-e[data-id="${id}"]`);
 /* ---------- sélection ---------- */
-const HS=["nw","n","ne","e","se","s","sw","w"];
+const HS=["nw","n","ne","e","se","s","sw","w"];const AUTO=t=>t==="texte"||t==="bloc"||t==="signature",TXL=t=>t==="texte"||t==="signature";
 function drawSel(guides){const ov=q("#lvOv");if(!ov)return;const x=SEL();let h="";
- if(x){const auto=x.t==="texte"||x.t==="bloc";const hs=x.t==="texte"?["nw","ne","se","sw","e","w"]:(x.t==="bloc"?["e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
+ if(x){const auto=AUTO(x.t);const hs=TXL(x.t)?["nw","ne","se","sw","e","w"]:(x.t==="bloc"?["e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
   h+=`<div class="lvSel${editing?" ed":""}" style="left:${x.x}px;top:${x.y}px;width:${x.w}px;height:${x.h||10}px;transform:rotate(${x.r||0}deg)">${editing?"":hs.map(k=>`<i class="lvH ${k}" data-h="${k}"></i>`).join("")+(x.t==="bloc"?"":`<i class="lvH rot" data-h="rot" title="Faire pivoter"></i>`)}</div>`}
  (guides||[]).forEach(g=>{h+=g.v!==undefined?`<i class="lvG v" style="left:${g.v}px"></i>`:`<i class="lvG h" style="top:${g.h}px"></i>`});
  ov.innerHTML=h}
@@ -120,19 +120,19 @@ function move(ev){if(!op)return;const x=SEL();if(!x)return;const p=pt(ev),dx=p.x
  else if(op.k==="rot"){let a=Math.atan2(p.y-op.c.y,p.x-op.c.x)*180/Math.PI+90;if(ev.shiftKey)a=Math.round(a/15)*15;else{const s=Math.round(a/45)*45;if(Math.abs(a-s)<4)a=s}a=((a+540)%360)-180;x.r=Math.round(a*10)/10;q("#lvSave").textContent=Math.round(x.r)+"°"}
  else{const k=op.k,sx=k.includes("e")?1:k.includes("w")?-1:0,sy=k.includes("s")?1:k.includes("n")?-1:0,a=(o.r||0)*Math.PI/180;
   const d=rot({x:dx,y:dy},-a);let w=o.w+sx*d.x,hh=(o.h||1)+sy*d.y;
-  const corner=sx&&sy,ratio=(o.t==="image"||o.t==="picto"||o.t==="texte")?!ev.shiftKey:ev.shiftKey;
+  const corner=sx&&sy,ratio=(o.t==="image"||o.t==="picto"||TXL(o.t))?!ev.shiftKey:ev.shiftKey;
   if(corner&&ratio){const k2=Math.max(.05,((o.w+sx*d.x)/o.w+((o.h||1)+sy*d.y)/(o.h||1))/2);w=o.w*k2;hh=(o.h||1)*k2}
   if(!o.r&&!ev.altKey&&!(corner&&ratio)){const C=cands(x.id);
    if(sx){const ed=sx>0?o.x+w:o.x+o.w-w,s1=snap1([ed],C.V,thr);if(s1){w+=sx>0?s1.d:-s1.d;G.push({v:s1.c})}}
    if(sy){const ed=sy>0?o.y+hh:o.y+(o.h||1)-hh,s1=snap1([ed],C.H,thr);if(s1){hh+=sy>0?s1.d:-s1.d;G.push({h:s1.c})}}}
   w=Math.max(12,w);hh=Math.max(o.t==="forme"&&o.k==="ligne"?6:12,hh);
-  if(o.t==="texte"){if(corner){const k2=w/o.w;x.s=Math.max(4,Math.round(o.s*k2*10)/10)}x.w=Math.round(w)}
+  if(TXL(o.t)){if(corner){const k2=w/o.w;x.s=Math.max(4,Math.round(o.s*k2*10)/10)}x.w=Math.round(w)}
   else{x.w=Math.round(w);if(!(o.t==="bloc"||(o.t==="forme"&&o.k==="ligne")))x.h=Math.round(hh)}
-  const sh={x:sx*(x.w-o.w)/2,y:sy*((x.t==="texte"||x.t==="bloc")?0:(x.h-(o.h||1)))/2},sr=rot(sh,a);
-  const cx=o.x+o.w/2+sr.x,cy=o.y+(o.h||0)/2+sr.y;x.x=Math.round(cx-x.w/2);if(!(x.t==="texte"||x.t==="bloc"))x.y=Math.round(cy-x.h/2);else x.y=Math.round(cy-(o.h||0)/2)}
+  const sh={x:sx*(x.w-o.w)/2,y:sy*(AUTO(x.t)?0:(x.h-(o.h||1)))/2},sr=rot(sh,a);
+  const cx=o.x+o.w/2+sr.x,cy=o.y+(o.h||0)/2+sr.y;x.x=Math.round(cx-x.w/2);if(!AUTO(x.t))x.y=Math.round(cy-x.h/2);else x.y=Math.round(cy-(o.h||0)/2)}
  live(x);drawSel(G)}
-function live(x){const d=dom(x.id);if(!d)return;d.style.left=x.x+"px";d.style.top=x.y+"px";d.style.width=x.w+"px";if(!(x.t==="texte"||x.t==="bloc"))d.style.height=x.h+"px";
- d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";if(x.t==="texte"||x.t==="bloc")x.h=d.offsetHeight}
+function live(x){const d=dom(x.id);if(!d)return;d.style.left=x.x+"px";d.style.top=x.y+"px";d.style.width=x.w+"px";if(!AUTO(x.t))d.style.height=x.h+"px";
+ d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";if(AUTO(x.t))x.h=d.offsetHeight}
 function end(){if(!op)return;const moved=op.moved;op=null;if(moved){q("#lvSave").textContent="";changed()}else{U.pop();btns();drawSel()}}
 /* ---------- édition du texte ---------- */
 function startEdit(id,ev){const x=byId(id);if(!x||x.t!=="texte")return;select(id);snap();editing=id;const d=dom(id);const tx=d.querySelector(".lv-tx");
@@ -198,7 +198,7 @@ const sw=(c,cls="")=>`<button type="button" class="lvSw ${cls}" data-c="${c}" st
 function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===panTab&&!blocForm));
  if(blocForm){pan.innerHTML=blocFormHTML();bindBlocForm();return}
  let h="";
- if(panTab==="textes"){h=`<h3>Textes</h3><p class="lvHint">Cliquez pour ajouter, puis deux clics sur le texte pour l’écrire.</p>`+Object.entries(TXT).map(([k,v])=>`<button type="button" class="lvAdd tx" data-tx="${k}"><span style="font-family:${(LVFONTS[v.o.f]||LVFONTS.rubik)[1]};font-size:${Math.min(26,Math.max(12,v.o.s*.55))}px;font-weight:${v.o.b?700:400};font-style:${v.o.i?"italic":"normal"};${v.o.up?"text-transform:uppercase;letter-spacing:.2em;":""}color:${v.o.bg?"#fff":v.o.c};${v.o.bg?`background:${v.o.bg};padding:3px 10px;border-radius:99px;`:""}">${v.n}</span></button>`).join("")}
+ if(panTab==="textes"){h=`<h3>Textes</h3><p class="lvHint">Cliquez pour ajouter, puis deux clics sur le texte pour l’écrire.</p><button type="button" class="lvAdd sig" data-sig="1"><span class="lvSigP">Votre dévouée,</span><span class="lvSigN">Lady Marketing</span><small>Signature de Lady Marketing</small></button>`+Object.entries(TXT).map(([k,v])=>`<button type="button" class="lvAdd tx" data-tx="${k}"><span style="font-family:${(LVFONTS[v.o.f]||LVFONTS.rubik)[1]};font-size:${Math.min(26,Math.max(12,v.o.s*.55))}px;font-weight:${v.o.b?700:400};font-style:${v.o.i?"italic":"normal"};${v.o.up?"text-transform:uppercase;letter-spacing:.2em;":""}color:${v.o.bg?"#fff":v.o.c};${v.o.bg?`background:${v.o.bg};padding:3px 10px;border-radius:99px;`:""}">${v.n}</span></button>`).join("")}
  else if(panTab==="pictos"){const ks=[...new Set([...Object.keys(LIB),...BRI])];h=`<h3>${pickFor?"Remplacer le picto":"Pictos"}</h3><input class="lvIn" id="lvPs" placeholder="Rechercher un picto…"><div class="lvGrid" id="lvPg2">${ks.map(k=>`<button type="button" class="lvPic" data-p="${e(k)}" title="${e(NAMES[k]||k)}"><img src="${e(lvUrl(LIB[k]||("picto/"+k+".webp")))}" alt="" loading="lazy"></button>`).join("")}</div>`}
  else if(panTab==="images"){const ims=knownImgs();h=`<h3>Images</h3><button type="button" class="lvb main wide" id="lvUp">⬆ Importer une image</button><h4>Cadres photo</h4><p class="lvHint">Posez un cadre, puis glissez une photo dessus (ou double-cliquez).</p><div class="lvGrid fr">${Object.entries(LVMASKN).filter(([k])=>k).map(([k,n])=>`<button type="button" class="lvFr" data-fr="${k}" title="${n}"><span class="lvFrS">${lvInner({t:"image",m:k,w:60})}</span><small>${n}</small></button>`).join("")}</div><p class="lvHint">Vous pouvez aussi glisser une photo directement sur la page, ou la coller (Ctrl+V).</p>${ims.length?`<h4>Déjà utilisées</h4><div class="lvGrid im">${ims.map(u=>`<button type="button" class="lvPic im" data-u="${e(u)}"><img src="${e(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}`}
  else if(panTab==="formes"){h=`<h3>Formes</h3><div class="lvGrid fm">`+Object.entries(FORMES).map(([k,v])=>`<button type="button" class="lvShp" data-f="${k}" title="${v.n}"><span class="sh ${k}"></span><small>${v.n}</small></button>`).join("")+`</div>`}
@@ -206,7 +206,7 @@ function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.c
   const lab=st=>{const t=String(st.titre||st.kicker||st.question||st.texte||st.intro||"").replace(/<[^>]+>|[*_#>]/g," ").replace(/\s+/g," ").trim();return t.length>60?t.slice(0,58)+"…":t};
   h=`<h3>Blocs</h3><p class="lvHint">Tous les blocs de l’ancien studio. Ils restent interactifs dans la gazette. Double-cliquez sur un bloc posé pour modifier son contenu.</p>
   ${mine.length?`<h4>Ma gazette actuelle</h4><button type="button" class="lvb main wide" id="lvImpAll">⇣ Importer toute ma gazette en pages</button><p class="lvHint">Ou ajoutez un bloc à la fois :</p>${mine.map(([st,i])=>`<button type="button" class="lvAdd bl" data-mine="${i}"><b>${e(BLOCS[st.type].n)}</b><small>${e(lab(st)||"—")}</small></button>`).join("")}`:""}
-  <h4>Nouveaux blocs</h4>`+Object.entries(BLOCS).map(([k,v])=>`<button type="button" class="lvAdd bl" data-b="${k}"><b>${e(v.n)}</b><small>${e(v.d)}</small></button>`).join("")}
+  <h4>Nouveaux blocs</h4><button type="button" class="lvAdd sig" data-sig="1"><span class="lvSigP">Votre dévouée,</span><span class="lvSigN">Lady Marketing</span><small>Signature de Lady Marketing</small></button>`+Object.entries(BLOCS).map(([k,v])=>`<button type="button" class="lvAdd bl" data-b="${k}"><b>${e(v.n)}</b><small>${e(v.d)}</small></button>`).join("")}
  else if(panTab==="fond"){const f=P().fond||{};h=`<h3>Fond de la page ${cur+1}</h3><div class="lvGrid tex">${Object.entries(LVTEX).map(([k,v])=>`<button type="button" class="lvTex${f.tex===k&&!f.img?" on":""}" data-tex="${k}"><span style="${lvBg({tex:k})}"></span><small>${v.n}</small></button>`).join("")}</div>
   <h4>Couleur libre</h4><div class="lvRow">${PAL.map(c=>sw(c)).join("")}<input type="color" id="lvFc" value="${f.c&&/^#[0-9a-f]{6}$/i.test(f.c)?f.c:"#ffffff"}" title="Autre couleur"></div>
   <h4>Image de fond</h4><div class="lvRow"><button type="button" class="lvb" id="lvFi">⬆ Choisir une image</button>${f.img?`<button type="button" class="lvb" id="lvFx">Retirer</button>`:""}</div>
@@ -214,6 +214,7 @@ function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.c
   <label class="lvChk"><input type="checkbox" id="lvNum"${L.numeros!==false?" checked":""}> Afficher les numéros de page</label>`}
  pan.innerHTML=h;bindPan()}
 function bindPan(){const pan=q("#lvPan");
+ pan.querySelectorAll("[data-sig]").forEach(b=>b.onclick=()=>add({t:"signature",fo:"Votre dévouée,",nm:"Lady Marketing",d:"plume",f:"great",c:"#E71C7C",c2:"#2D3F58",al:"center",s:17,w:340,h:100}));
  pan.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{const o=clone(TXT[b.dataset.tx].o);add(o)});
  pan.querySelectorAll(".lvPic[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(pickFor&&byId(pickFor)){const x=byId(pickFor);act(()=>{x.p=k});pickFor=null;renderPan();return}add({t:"picto",p:k,w:120,h:120})});
  const ps=pan.querySelector("#lvPs");if(ps)ps.oninput=()=>{const v=ps.value.toLowerCase();pan.querySelectorAll(".lvPic[data-p]").forEach(b=>b.hidden=v&&!(b.title.toLowerCase().includes(v)||b.dataset.p.includes(v)))};
@@ -275,6 +276,12 @@ function renderCtx(){const c=q("#lvCtx"),x=SEL();let h="";
   <span class="lvSep"></span>${["left","center","right","justify"].map(a=>`<button type="button" class="lvb ic ${(x.al||"left")===a?"on":""}" data-al="${a}" title="${{left:"À gauche",center:"Centré",right:"À droite",justify:"Justifié"}[a]}">${{left:"⯇",center:"≡",right:"⯈",justify:"☰"}[a]}</button>`).join("")}
   <label class="lvMini" title="Interligne">↕<input type="number" step=".05" min=".6" max="4" value="${x.lh??1.3}" data-k="lh"></label><label class="lvMini" title="Espacement des lettres">↔<input type="number" step="1" min="-5" max="40" value="${x.ls??0}" data-k="ls"></label>
   <button type="button" class="lvb" data-pop="bg" title="Fond derrière le texte">Surligner</button>${shd}${opa}${lay}`}
+ else if(x.t==="signature"){h=`<label class="lvMini" title="Formule au-dessus">✎<input class="lvTxtI" type="text" value="${e(x.fo??"")}" data-k="fo" placeholder="Votre dévouée,"></label><label class="lvMini" title="Nom">✒<input class="lvTxtI" type="text" value="${e(x.nm??"")}" data-k="nm" placeholder="Lady Marketing"></label>
+  <select class="lvSel2 sm" data-k="f" title="Écriture du nom">${["great","pinyon","dancing","playfair","cormorant"].map(k=>`<option value="${k}"${(x.f||"great")===k?" selected":""}>${LVFONTS[k][0]}</option>`).join("")}</select>
+  <select class="lvSel2 sm" data-k="d" title="Petit dessin">${Object.entries({plume:"Avec la plume",cachet:"Avec le cachet",aucun:"Sans dessin"}).map(([k,n])=>`<option value="${k}"${(x.d||"plume")===k?" selected":""}>${n}</option>`).join("")}</select>
+  <span class="lvNumI"><button type="button" class="lvb ic" data-s="-1">−</button><input type="number" min="6" max="120" value="${Math.round(x.s||18)}" data-k="s" title="Taille"><button type="button" class="lvb ic" data-s="1">+</button></span>
+  <button type="button" class="lvb ic col" data-pop="c" title="Couleur du nom"><b style="color:${x.c||"#E71C7C"}">A</b><i style="background:${x.c||"#E71C7C"}"></i></button><button type="button" class="lvb ic col" data-pop="c2" title="Couleur de la formule"><b style="color:${x.c2||"#2D3F58"}">a</b><i style="background:${x.c2||"#2D3F58"}"></i></button>
+  ${["left","center","right"].map(a=>`<button type="button" class="lvb ic ${(x.al||"center")===a?"on":""}" data-al="${a}">${{left:"⯇",center:"≡",right:"⯈"}[a]}</button>`).join("")}${shd}${opa}${lay}`}
  else if(x.t==="image"){h=`<button type="button" class="lvb" data-a="rimg">⬆ ${x.src?"Remplacer":"Ajouter la photo"}</button><select class="lvSel2 sm" data-k="m" title="Forme de l’image">${Object.entries(LVMASKN).map(([k,n])=>`<option value="${k}"${(x.m||"")===k?" selected":""}>${n}</option>`).join("")}</select>${x.src&&x.fit!=="contain"?`<label class="lvMini" title="Cadrage horizontal">⇔<input type="range" min="0" max="100" value="${x.px??50}" data-k="px"></label><label class="lvMini" title="Cadrage vertical">⇕<input type="range" min="0" max="100" value="${x.py??50}" data-k="py"></label>`:""}<button type="button" class="lvb ${x.fit!=="contain"?"on":""}" data-fit="cover" title="L’image remplit le cadre">Remplir</button><button type="button" class="lvb ${x.fit==="contain"?"on":""}" data-fit="contain" title="On voit toute l’image">Entière</button>
   <label class="lvMini" title="Arrondi des coins">◜<input type="range" min="0" max="250" value="${x.rad||0}" data-k="rad"></label><button type="button" class="lvb ic col" data-pop="bc" title="Bordure"><b>▢</b><i style="background:${x.bc||"#fff"}"></i></button><label class="lvMini" title="Épaisseur de la bordure">▭<input type="range" min="0" max="20" value="${x.bw||0}" data-k="bw"></label>${shd}${opa}${lay}`}
  else if(x.t==="picto"){h=`<button type="button" class="lvb" data-a="rpic">✿ Changer de picto</button>${shd}${opa}${lay}`}

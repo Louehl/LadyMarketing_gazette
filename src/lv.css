@@ -161,3 +161,23 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvSel2.sm{min-width:0;font-size:13px;padding:5px 6px}
 .lvImgF{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lvImgF img{width:64px;height:64px;object-fit:cover;border-radius:8px}
 .lvPw .lv-ph{cursor:copy}
+
+.lv-sig{white-space:normal}
+.lv-sig-f{font:italic 400 .85em/1.25 'Playfair Display',Georgia,serif;margin:0 0 .05em}
+.lv-sig-n{white-space:nowrap;display:inline-flex;align-items:center;gap:.2em;font-size:2.5em;line-height:1.1}
+.lv-sig-i{height:1.15em;width:auto;margin-left:.05em;transform:rotate(-8deg)}
+.lv-sig-i.c{height:1em;transform:none}
+.lv-sig-u{display:block;width:62%;height:.7em;margin:-.05em auto 0}
+.lv-sig.al-left .lv-sig-u{margin-left:0}.lv-sig.al-right .lv-sig-u{margin-right:0}
+.reveal .lv-sig-n>span{animation:lvSigW 1.9s cubic-bezier(.4,0,.2,1) .5s both}
+.reveal .lv-sig-u path{stroke-dasharray:1;animation:lvSigU 1s ease 2.1s both}
+.reveal .lv-sig-i{animation:lvSigI .6s ease 2.2s both}
+@keyframes lvSigW{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lvSigU{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lvSigI{from{opacity:0;transform:translateY(-6px) rotate(-20deg)}}
+@media (prefers-reduced-motion:reduce){.reveal .lv-sig-n>span,.reveal .lv-sig-u path,.reveal .lv-sig-i{animation:none}}
+.lvAdd.sig{text-align:center;background:#fff8fb}
+.lvAdd.sig .lvSigP{display:block;font:italic 13px 'Playfair Display',serif;color:#2D3F58}
+.lvAdd.sig .lvSigN{display:block;font:30px/1.1 'Great Vibes',cursive;color:#E71C7C}
+.lvAdd.sig small{display:block;color:#7b8494;font-size:11px;margin-top:4px}
+.lvTxtI{width:120px;border:1px solid #d7dbe3;border-radius:8px;padding:5px 7px;font:inherit;font-size:13px}

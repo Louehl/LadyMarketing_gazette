@@ -54,9 +54,11 @@ function lvInner(x,o){const t=x.t;
  if(t==="forme"){const k=x.k;const bw=lvNum(x.bw,0,0,60);
   if(k==="ligne")return `<div class="lv-sh" style="position:absolute;left:0;right:0;top:50%;height:${Math.max(1,bw||2)}px;transform:translateY(-50%);background:${lvCss(x.bc||x.bg||"#2D3F58")};border-radius:${x.rond?"99px":"0"}"></div>`;
   return `<div class="lv-sh" style="background:${x.bg?lvCss(x.bg):"transparent"};${bw?`border:${bw}px ${x.pt?"dashed":"solid"} ${lvCss(x.bc||"#2D3F58")};`:""}border-radius:${k==="rond"?"50%":lvNum(x.rad,0,0,999)+"px"}"></div>`}
+ if(t==="signature"){const c=lvCss(x.c||"#E71C7C"),al=["left","right"].includes(x.al)?x.al:"center",F=LVFONTS[x.f]||LVFONTS.great;const dk=x.d==="aucun"?"":(x.d==="cachet"?"cachet":"plume");const di=dk?`<img class="lv-sig-i${dk==="cachet"?" c":""}" src="${lvUrl((typeof LIB!=="undefined"&&LIB[dk])||("picto/"+dk+".webp"))}" alt="" draggable="false">`:"";const fo=x.fo===undefined?"Votre dévouée,":String(x.fo);
+  return `<div class="lv-tx lv-sig al-${al}" style="font-size:${lvNum(x.s,18,4,200)}px;text-align:${al};color:${lvCss(x.c2||"#2D3F58")}">${fo.trim()?`<div class="lv-sig-f">${e(fo)}</div>`:""}<div class="lv-sig-n" style="color:${c};font-family:${F[1]}"><span>${e(x.nm||"Lady Marketing")}</span>${di}</div><svg class="lv-sig-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C40 2 70 13 100 7S160 1 196 6" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" pathLength="1"/></svg></div>`}
  if(t==="bloc")return `<div class="lv-bloc-in"></div>`;
  return ""}
-function lvEl(x,o){const t=x.t,auto=t==="texte"||t==="bloc";
+function lvEl(x,o){const t=x.t,auto=t==="texte"||t==="bloc"||t==="signature";
  return `<div class="lv-e lv-${t}" data-id="${String(x.id).replace(/[^\w-]/g,"")}" style="left:${lvNum(x.x,0,-2000,2000)}px;top:${lvNum(x.y,0,-2000,2000)}px;width:${lvNum(x.w,100,4,3000)}px;${auto?"":`height:${lvNum(x.h,100,1,3000)}px;`}"><div class="lv-r" style="${x.r?`transform:rotate(${lvNum(x.r,0,-360,360)}deg);`:""}${x.o!==undefined&&x.o!==""&&+x.o<100?`opacity:${lvNum(x.o,100,0,100)/100};`:""}${lvShadow(x)}">${lvInner(x,o)}</div></div>`}
 function lvPageHTML(p,o){return `<div class="lv-pg" style="${lvBg(p&&p.fond)}">${((p&&p.els)||[]).map(x=>lvEl(x,o)).join("")}</div>`}
 /* blocs interactifs : on réutilise les rubriques existantes */
