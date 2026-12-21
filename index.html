@@ -1212,6 +1212,42 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvAnPop h5{margin:8px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a93a3}
 .lvb.anim.on{background:#FCE7F0;border-color:#E71C7C;color:#b01562}
 .lvFr[data-fr^="rect"] .lvFrS{width:68px;height:45px;margin:4px 0 5px}
+/* ===== Support « livre ancien » ===== */
+.lv-anc #stage{background:radial-gradient(ellipse 60% 55% at 50% 44%,rgba(255,214,160,.20),rgba(255,214,160,0) 60%),radial-gradient(ellipse 120% 100% at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%),var(--tx-bois) center/1000px auto,#3a2418!important}
+.lv-anc .bk-top,.lv-anc .bk-top *{color:#f3e2c8!important}
+.lv-anc #stage .nav button,.lv-anc #prev,.lv-anc #next{background:rgba(255,246,230,.92)!important;color:#4a2a1e!important}
+.lv-anc .book{filter:drop-shadow(0 30px 34px rgba(0,0,0,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.4))!important}
+/* couverture en cuir (rempli à l'intérieur, filet doré) */
+.lv-anc .book.single::before,.lv-anc .book:not(.single)::before{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 10px,rgba(255,220,200,.12) 15px,rgba(0,0,0,.35) 22px,rgba(0,0,0,0) 30px),radial-gradient(ellipse 120% 110% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%),var(--tx-cuir) 0 0/300px auto,#5a1820!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 7px rgba(0,0,0,0),inset 0 0 18px rgba(0,0,0,.55),inset 0 2px 1px rgba(255,210,190,.18)!important}
+.lv-anc .book.single::before{inset:-16px -18px -18px -30px!important;border-radius:6px 12px 12px 6px!important}
+.lv-anc .book:not(.single)::before{inset:-16px -20px -20px -20px!important;border-radius:12px!important;background:linear-gradient(90deg,rgba(0,0,0,0) calc(50% - 26px),rgba(0,0,0,.55) calc(50% - 5px),rgba(255,220,200,.14) 50%,rgba(0,0,0,.55) calc(50% + 5px),rgba(0,0,0,0) calc(50% + 26px)),radial-gradient(ellipse 120% 110% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%),var(--tx-cuir) 0 0/300px auto,#5a1820!important}
+/* filet doré sur les rabats du cuir */
+.lv-anc .bk-deco{display:block!important;position:absolute;inset:-9px -11px -11px -11px;pointer-events:none;z-index:-1;border:1.5px solid rgba(214,170,84,.85);border-radius:8px;box-shadow:0 0 0 3px rgba(214,170,84,0),inset 0 0 0 2px rgba(0,0,0,0)}
+.lv-anc .book.single .bk-deco{inset:-9px -11px -11px -21px;border-radius:5px 9px 9px 5px}
+.lv-anc .bk-deco::before{content:"";position:absolute;inset:3px;border:.8px solid rgba(214,170,84,.55);border-radius:6px}
+.lv-anc .bk-rose{display:none!important}
+/* tranches des pages : vieilles pages dorées sur tranche */
+.lv-anc .book.single::after{inset:0 -8px -8px 0!important;background:#e9d9b4!important;box-shadow:1px 1px 0 #c9a660,2px 2px 0 #ecd9a8,3px 3px 0 #b88f45,4px 4px 0 #e6cf98,5px 5px 0 #c39a52,6px 6px 0 #efdcae,7px 7px 0 #a9813c,8px 8px 0 #8a6630!important}
+.lv-anc .book:not(.single)::after{inset:3px -9px -9px -9px!important;background:#e9d9b4!important;box-shadow:0 1px 0 #c9a660,0 2px 0 #ecd9a8,0 3px 0 #b88f45,0 4px 0 #e6cf98,0 5px 0 #c39a52,0 6px 0 #efdcae,0 7px 0 #a9813c,0 8px 0 #8a6630,-9px 0 0 -2px #d8bf86,9px 0 0 -2px #d8bf86!important}
+/* papier : bords jaunis, taches légères, courbure vers la reliure */
+.lv-anc .book .pg::after,.lv-anc .book.single .pg-r::after{background:linear-gradient(to right,rgba(70,40,15,.30),rgba(70,40,15,.06) 4%,rgba(255,250,235,.10) 7%,rgba(0,0,0,0) 12%),radial-gradient(ellipse 120% 105% at 55% 50%,rgba(0,0,0,0) 62%,rgba(120,80,30,.22) 100%),var(--tx-pap) 0 0/256px auto!important;mix-blend-mode:multiply}
+.lv-anc .book:not(.single) .pg-l::after{background:linear-gradient(to left,rgba(70,40,15,.42),rgba(70,40,15,.12) 3%,rgba(255,250,235,.16) 7%,rgba(0,0,0,0) 15%),radial-gradient(ellipse 120% 105% at 45% 50%,rgba(0,0,0,0) 62%,rgba(120,80,30,.22) 100%),var(--tx-pap) 0 0/256px auto!important}
+.lv-anc .book:not(.single) .pg-r::after{background:linear-gradient(to right,rgba(70,40,15,.42),rgba(70,40,15,.12) 3%,rgba(255,250,235,.16) 7%,rgba(0,0,0,0) 15%),radial-gradient(ellipse 120% 105% at 55% 50%,rgba(0,0,0,0) 62%,rgba(120,80,30,.22) 100%),var(--tx-pap) 64px 0/256px auto!important}
+.lv-anc .book .pg{background:#f7efdc!important}
+.lv-anc .book .folio{color:#8a6a45!important}
+/* signet en soie */
+.lv-anc .bk-rib{display:block!important;right:74px!important;left:auto!important;top:calc(100% - 4px)!important;width:16px!important;height:58px!important;z-index:-1!important;background:linear-gradient(90deg,#6e0f2c,#b3264f 45%,#7d1233)!important;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)!important;opacity:1;box-shadow:none!important;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45))}
+.lv-anc .book:not(.single) .bk-rib{right:calc(50% - 40px)!important}
+.lv-anc .lv-endp{background:radial-gradient(circle at 25% 25%,rgba(122,24,48,.18) 0 5px,rgba(0,0,0,0) 6px) 0 0/30px 30px,radial-gradient(circle at 75% 75%,rgba(122,24,48,.18) 0 5px,rgba(0,0,0,0) 6px) 0 0/30px 30px,#efe0c4}
+.lv-anc .lv-endp p{color:#7a1830}
+.lvAdd.bl.on{border-color:#E71C7C;background:#fff8fb;box-shadow:0 0 0 2px #FCE7F0}
+.lv-anc .bk-top button,.lv-anc .bk-top button *{color:#4a2a1e!important}
+.lv-anc .book.single .bk-rib{right:26px!important}
+.lv-anc .book:not(.single) .bk-rib{right:90px!important}
+.lv-anc .book.single::before{inset:-20px -22px -22px -34px!important}
+.lv-anc .book:not(.single)::before{inset:-20px -24px -24px -24px!important}
+.lv-anc .bk-deco{inset:-12px -14px -14px -14px}
+.lv-anc .book.single .bk-deco{inset:-12px -14px -14px -26px}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1269,7 +1305,7 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 <script>
 {
 const INLINE=null;
-const GZ_V="1797859931";
+const GZ_V="1797861997";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1648,7 +1684,7 @@ function lvFillBlocs(root,p,run,exec){const inits=[];((p&&p.els)||[]).forEach(x=
   if(run&&out.init)inits.push(()=>{try{out.init(box)}catch(err){}});else if(exec&&out.init&&st.type!=="voeux"&&st.type!=="chiffres"){try{out.init(box)}catch(err){}}});return inits}
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if(LV.numeros===false)document.body.classList.add("lv-nonum");
+if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien"){document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)}if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
 function lvBuild(){pages=[];starts.length=0;
  LV.pages.forEach((p,i)=>{const el=mk(lvPageHTML(p),"lv-pc");const inits=lvFillBlocs(el,p,true);pages.push({el,lv:1,init:inits.length?(()=>inits.forEach(f=>f())):null})})}
@@ -1705,7 +1741,7 @@ const NUM=i=>pages[i]===GARDE?0:(single&&!LV?i:i+1);
 function render(){if(single)put(pr,pages[pos],NUM(pos));else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
 const PW=500,PH=700;let VW1=true;try{VW1=localStorage.getItem("gz-vue")!=="2"}catch(x){}
 function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=VW1||W<820||W<H*1.05;{const vb=document.getElementById("vwT");if(vb)vb.textContent=VW1?"📖 Voir en double page":"📄 Voir page par page"}book.classList.toggle("single",single);$("#meas").classList.remove("single");
- const avH=Math.max(300,H-118),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),MX=GZB?18:46,MY=GZB?14:58,z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
+ const avH=Math.max(300,H-118),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),LVA=document.body.classList.contains("lv-anc"),MX=GZB?18:(LVA?62:46),MY=GZB?14:(LVA?66:58),z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
  book.style.zoom=z;const tp=$(".bk-top");if(tp)tp.style.width=Math.round(PW*(single?1:2)*z)+"px";
  const changed=book.style.getPropertyValue("--pw")!==pw+"px"||book.style.getPropertyValue("--ph")!==ph+"px";[book,$("#meas")].forEach(x=>{x.style.setProperty("--pw",pw+"px");x.style.setProperty("--ph",ph+"px")});if(changed&&!busy){const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render();return}
  if(was!==single&&!busy){const si=pageStory(cp);build();const pi=Math.min(si>=0?starts[si]??0:0,pages.length-1);pos=single?pi:spOf(pi);render()}}
@@ -1991,7 +2027,7 @@ function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.c
   <h4>Couleur libre</h4><div class="lvRow">${PAL.map(c=>sw(c)).join("")}<input type="color" id="lvFc" value="${f.c&&/^#[0-9a-f]{6}$/i.test(f.c)?f.c:"#ffffff"}" title="Autre couleur"></div>
   <h4>Image de fond</h4><div class="lvRow"><button type="button" class="lvb" id="lvFi">⬆ Choisir une image</button>${f.img?`<button type="button" class="lvb" id="lvFx">Retirer</button>`:""}</div>
   <h4>Toutes les pages</h4><button type="button" class="lvb wide" id="lvFall">Appliquer ce fond à toutes les pages</button>
-  <label class="lvChk"><input type="checkbox" id="lvNum"${L.numeros!==false?" checked":""}> Afficher les numéros de page</label>`}
+  <label class="lvChk"><input type="checkbox" id="lvNum"${L.numeros!==false?" checked":""}> Afficher les numéros de page</label><h4>Support du livre</h4><div class="lvSup">${[["ancien","Livre ancien","Cuir, pages jaunies dorées sur tranche, table en bois"],["moderne","Livre moderne","Couverture rose, pages blanches"]].map(([k,n,d])=>`<button type="button" class="lvAdd bl${(L.support||"ancien")===k?" on":""}" data-sup="${k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div><p class="lvHint">Visible dans l’aperçu du livre et dans la gazette.</p>`}
  pan.innerHTML=h;bindPan()}
 function bindPan(){const pan=q("#lvPan");
  pan.querySelectorAll("[data-sig]").forEach(b=>b.onclick=()=>add({t:"signature",fo:"Votre dévouée,",nm:"Lady Marketing",d:"plume",f:"great",c:"#E71C7C",c2:"#2D3F58",al:"center",s:17,w:340,h:100}));
@@ -2020,6 +2056,7 @@ function bindPan(){const pan=q("#lvPan");
  const fi=pan.querySelector("#lvFi");if(fi)fi.onclick=()=>{const f=q("#lvFile");f.value="";f.onchange=()=>{const file=f.files[0];if(!file)return;const id=++upN;toast("Envoi de l’image…");ups.set(id,m=>{if(m.t==="lvupok"){act(()=>{P().fond={...(P().fond||{}),img:m.url}});renderPan()}else toast(m.err||"Envoi impossible")});send({t:"lvup",id,file})};f.click()};
  const fx=pan.querySelector("#lvFx");if(fx)fx.onclick=()=>{act(()=>{const f=P().fond||{};delete f.img});renderPan()};
  const fa=pan.querySelector("#lvFall");if(fa)fa.onclick=()=>{act(()=>{const f=clone(P().fond||{});L.pages.forEach(p=>p.fond=clone(f))});renderThumbs();toast("Fond appliqué à toutes les pages")};
+ pan.querySelectorAll("[data-sup]").forEach(b=>b.onclick=()=>{act(()=>{L.support=b.dataset.sup});renderPan();toast(b.dataset.sup==="ancien"?"Support : livre ancien":"Support : livre moderne")});
  const nm=pan.querySelector("#lvNum");if(nm)nm.onchange=()=>act(()=>{L.numeros=nm.checked})}
 /* formulaire des blocs interactifs */
 function openBlocForm(){const x=SEL();if(!x||x.t!=="bloc")return;blocForm=true;renderPan()}

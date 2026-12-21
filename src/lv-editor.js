@@ -228,7 +228,7 @@ function renderPan(){const pan=q("#lvPan");qa("#lvRail [data-t]").forEach(b=>b.c
   <h4>Couleur libre</h4><div class="lvRow">${PAL.map(c=>sw(c)).join("")}<input type="color" id="lvFc" value="${f.c&&/^#[0-9a-f]{6}$/i.test(f.c)?f.c:"#ffffff"}" title="Autre couleur"></div>
   <h4>Image de fond</h4><div class="lvRow"><button type="button" class="lvb" id="lvFi">⬆ Choisir une image</button>${f.img?`<button type="button" class="lvb" id="lvFx">Retirer</button>`:""}</div>
   <h4>Toutes les pages</h4><button type="button" class="lvb wide" id="lvFall">Appliquer ce fond à toutes les pages</button>
-  <label class="lvChk"><input type="checkbox" id="lvNum"${L.numeros!==false?" checked":""}> Afficher les numéros de page</label>`}
+  <label class="lvChk"><input type="checkbox" id="lvNum"${L.numeros!==false?" checked":""}> Afficher les numéros de page</label><h4>Support du livre</h4><div class="lvSup">${[["ancien","Livre ancien","Cuir, pages jaunies dorées sur tranche, table en bois"],["moderne","Livre moderne","Couverture rose, pages blanches"]].map(([k,n,d])=>`<button type="button" class="lvAdd bl${(L.support||"ancien")===k?" on":""}" data-sup="${k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div><p class="lvHint">Visible dans l’aperçu du livre et dans la gazette.</p>`}
  pan.innerHTML=h;bindPan()}
 function bindPan(){const pan=q("#lvPan");
  pan.querySelectorAll("[data-sig]").forEach(b=>b.onclick=()=>add({t:"signature",fo:"Votre dévouée,",nm:"Lady Marketing",d:"plume",f:"great",c:"#E71C7C",c2:"#2D3F58",al:"center",s:17,w:340,h:100}));
@@ -257,6 +257,7 @@ function bindPan(){const pan=q("#lvPan");
  const fi=pan.querySelector("#lvFi");if(fi)fi.onclick=()=>{const f=q("#lvFile");f.value="";f.onchange=()=>{const file=f.files[0];if(!file)return;const id=++upN;toast("Envoi de l’image…");ups.set(id,m=>{if(m.t==="lvupok"){act(()=>{P().fond={...(P().fond||{}),img:m.url}});renderPan()}else toast(m.err||"Envoi impossible")});send({t:"lvup",id,file})};f.click()};
  const fx=pan.querySelector("#lvFx");if(fx)fx.onclick=()=>{act(()=>{const f=P().fond||{};delete f.img});renderPan()};
  const fa=pan.querySelector("#lvFall");if(fa)fa.onclick=()=>{act(()=>{const f=clone(P().fond||{});L.pages.forEach(p=>p.fond=clone(f))});renderThumbs();toast("Fond appliqué à toutes les pages")};
+ pan.querySelectorAll("[data-sup]").forEach(b=>b.onclick=()=>{act(()=>{L.support=b.dataset.sup});renderPan();toast(b.dataset.sup==="ancien"?"Support : livre ancien":"Support : livre moderne")});
  const nm=pan.querySelector("#lvNum");if(nm)nm.onchange=()=>act(()=>{L.numeros=nm.checked})}
 /* formulaire des blocs interactifs */
 function openBlocForm(){const x=SEL();if(!x||x.t!=="bloc")return;blocForm=true;renderPan()}
