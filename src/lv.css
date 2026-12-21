@@ -290,3 +290,13 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lv-anc .book:not(.single)::before{inset:-20px -24px -24px -24px!important}
 .lv-anc .bk-deco{inset:-12px -14px -14px -14px}
 .lv-anc .book.single .bk-deco{inset:-12px -14px -14px -26px}
+/* chiffre animé */
+.lv-ch{white-space:normal}
+.lv-ch-n{font-size:1em;line-height:1.05;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.lv-ch-a{font-size:.6em;margin:0 .04em}
+.lv-ch-l{font:400 .3em/1.3 Rubik,sans-serif;margin-top:.25em;min-width:6em}
+.lv-ch-l{font-size:max(11px,.3em)}
+.lvTxtI.sm{width:70px}.lvTxtI.xs{width:38px}
+/* ancien bloc chiffres : sans cadre */
+.lv-bloc .tl{background:none!important;box-shadow:none!important;border:0!important}
+.lv-bloc .tl-pi{display:none!important}

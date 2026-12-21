@@ -64,9 +64,11 @@ function lvInner(x,o){const t=x.t;
   return `<div class="lv-sh" style="background:${x.bg?lvCss(x.bg):"transparent"};${bw?`border:${bw}px ${x.pt?"dashed":"solid"} ${lvCss(x.bc||"#2D3F58")};`:""}border-radius:${k==="rond"?"50%":lvNum(x.rad,0,0,999)+"px"}"></div>`}
  if(t==="signature"){const c=lvCss(x.c||"#E71C7C"),al=["left","right"].includes(x.al)?x.al:"center",F=LVFONTS[x.f]||LVFONTS.great;const dk=x.d==="aucun"?"":(x.d==="cachet"?"cachet":"plume");const di=dk?`<img class="lv-sig-i${dk==="cachet"?" c":""}" src="${lvUrl((typeof LIB!=="undefined"&&LIB[dk])||("picto/"+dk+".webp"))}" alt="" draggable="false">`:"";const fo=x.fo===undefined?"Votre dévouée,":String(x.fo);
   return `<div class="lv-tx lv-sig al-${al}" style="font-size:${lvNum(x.s,18,4,200)}px;text-align:${al};color:${lvCss(x.c2||"#2D3F58")}">${fo.trim()?`<div class="lv-sig-f">${e(fo)}</div>`:""}<div class="lv-sig-n" style="color:${c};font-family:${F[1]}"><span>${e(x.nm||"Lady Marketing")}</span>${di}</div><svg class="lv-sig-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C40 2 70 13 100 7S160 1 196 6" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" pathLength="1"/></svg></div>`}
+ if(t==="chiffre"){const F=LVFONTS[x.f]||LVFONTS.playfair,al=["left","right"].includes(x.al)?x.al:"center";const v=String(x.v??"0");
+  return `<div class="lv-tx lv-ch" style="font-size:${lvNum(x.s,44,8,300)}px;text-align:${al}"><div class="lv-ch-n" style="font-family:${F[1]};color:${lvCss(x.c||"#E71C7C")}">${x.pre?`<span class="lv-ch-a">${e(x.pre)}</span>`:""}<span class="lv-ch-v" data-v="${e(v)}">${e(v)}</span>${x.suf?`<span class="lv-ch-a">${e(x.suf)}</span>`:""}</div>${String(x.lg||"").trim()?`<div class="lv-ch-l" style="color:${lvCss(x.c2||"#2D3F58")}">${e(x.lg)}</div>`:""}</div>`}
  if(t==="bloc")return `<div class="lv-bloc-in"></div>`;
  return ""}
-function lvEl(x,o){const t=x.t,auto=t==="texte"||t==="bloc"||t==="signature";const an=LVAN[x.an]?x.an:"",lp=LVLOOP[x.lp]?x.lp:"";const dur=LVSPD[x.av]||LVSPD.normal,del=lvNum(x.ad,0,0,30);
+function lvEl(x,o){const t=x.t,auto=t==="texte"||t==="bloc"||t==="signature"||t==="chiffre";const an=LVAN[x.an]?x.an:"",lp=LVLOOP[x.lp]?x.lp:"";const dur=LVSPD[x.av]||LVSPD.normal,del=lvNum(x.ad,0,0,30);
  return `<div class="lv-e lv-${t}${an?" lv-an lv-an-"+an:""}${lp?" lv-lp lv-lp-"+lp:""}" data-id="${String(x.id).replace(/[^\w-]/g,"")}" style="${an||lp?`--ad:${del}s;--av:${dur}s;`:""}left:${lvNum(x.x,0,-2000,2000)}px;top:${lvNum(x.y,0,-2000,2000)}px;width:${lvNum(x.w,100,4,3000)}px;${auto?"":`height:${lvNum(x.h,100,1,3000)}px;`}"><div class="lv-r" style="${x.r?`transform:rotate(${lvNum(x.r,0,-360,360)}deg);`:""}${x.o!==undefined&&x.o!==""&&+x.o<100?`opacity:${lvNum(x.o,100,0,100)/100};`:""}${lvShadow(x)}">${lvInner(x,o)}</div></div>`}
 function lvPageHTML(p,o){return `<div class="lv-pg" style="${lvBg(p&&p.fond)}">${((p&&p.els)||[]).map(x=>lvEl(x,o)).join("")}</div>`}
 /* blocs interactifs : on réutilise les rubriques existantes */
@@ -76,3 +78,10 @@ function lvFillBlocs(root,p,run,exec){const inits=[];((p&&p.els)||[]).forEach(x=
   let si=-1;if(run){if(!LVW.has(x.id)){D.stories=D.stories||[];D.stories.push(st);LVW.set(x.id,D.stories.length-1)}si=LVW.get(x.id)}
   let out;try{out=r(st)[0]||{}}catch(err){out={html:""}}box.innerHTML=out.html||"";if(si>=0)box.dataset.si=si;box.querySelectorAll("svg.ink g[stroke] :is(path,circle,ellipse,rect,line,polyline)").forEach(n=>n.setAttribute("pathLength","1"));
   if(run&&out.init)inits.push(()=>{try{out.init(box)}catch(err){}});else if(exec&&out.init&&st.type!=="voeux"&&st.type!=="chiffres"){try{out.init(box)}catch(err){}}});return inits}
+
+/* compteur des chiffres animés */
+function lvCount(root){if(!root)return;root.querySelectorAll(".lv-ch-v").forEach(n=>{const raw=n.dataset.v||"";const m=raw.match(/^([^0-9]*)([0-9][0-9\s\u202f.]*)(?:,([0-9]+))?(.*)$/);if(!m){n.textContent=raw;return}
+ const intS=m[2].replace(/[\s\u202f.]/g,""),dec=m[3]||"",sep=/[\s\u202f]/.test(m[2])?"\u202f":(/\./.test(m[2])&&!dec?".":"");const target=parseFloat(intS+(dec?"."+dec:""));if(!isFinite(target)){n.textContent=raw;return}
+ const fmt=v=>{let [i,d]=v.toFixed(dec.length).split(".");if(sep)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,sep);return m[1]+i+(dec?","+d:"")+m[4]};
+ const el=n.closest(".lv-e");const delay=el?parseFloat(getComputedStyle(el).getPropertyValue("--ad"))||0:0;const dur=1600;n.textContent=fmt(0);
+ const t0=performance.now()+delay*1000;const step=t=>{if(!n.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0)/dur));n.textContent=fmt(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else n.textContent=raw};requestAnimationFrame(step)})}
