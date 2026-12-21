@@ -146,3 +146,18 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .lvPop{position:fixed;z-index:100;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(20,30,50,.25);padding:12px;width:240px}
 .lvToast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);background:#2D3F58;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:120}
 .lvToast.on{opacity:1;transform:translate(-50%,0)}
+
+.lv-ph span{font-size:13px}
+.lv-pol{width:100%;height:100%;background:#fff;padding:6% 6% 22%;box-sizing:border-box;box-shadow:0 6px 16px rgba(40,20,30,.22)}
+.lv-pol .lv-img,.lv-pol .lv-ph{width:100%;height:100%}
+.lvMeas{position:fixed;left:-3000px;top:0;width:500px;height:700px;visibility:hidden;pointer-events:none}
+.lvGrid.fr{grid-template-columns:repeat(3,1fr)}
+.lvFr{border:1px solid #eceef2;background:#fafbfc;border-radius:10px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.lvFr:hover{border-color:#E71C7C}.lvFr small{font-size:10.5px;color:#6b7484}
+.lvFrS{width:54px;height:54px;display:block;position:relative}
+.lvFrS>*{width:100%;height:100%}
+.lvFrS .lv-ph{background:#E71C7C!important;color:transparent}
+.lvFrS .lv-pol{padding:5px 5px 13px;box-shadow:0 2px 5px rgba(0,0,0,.25)}.lvFrS .lv-pol .lv-ph{background:#f7b8d3!important}
+.lvSel2.sm{min-width:0;font-size:13px;padding:5px 6px}
+.lvImgF{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lvImgF img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.lvPw .lv-ph{cursor:copy}
