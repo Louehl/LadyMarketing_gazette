@@ -1134,7 +1134,7 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 <script>
 {
 const INLINE=null;
-const GZ_V="1797849815";
+const GZ_V="1797850080";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1675,7 +1675,7 @@ function fit(){const box=q("#lvPwBox");if(!box)return;const W=ws.clientWidth-60,
  const pw=q("#lvPw");pw.style.transform=`scale(${Z})`;box.style.width=500*Z+"px";box.style.height=700*Z+"px";app.style.setProperty("--iz",1/Z);
  spread.querySelectorAll(".lvFace").forEach(f=>{f.style.width=500*Z+"px";f.style.height=700*Z+"px";const fi=f.querySelector(".lvFaceIn");if(fi)fi.style.transform=`scale(${Z})`});
  q("#lvZv").textContent=Math.round(ZF*100)+" %";drawSel()}
-addEventListener("resize",()=>fit());
+addEventListener("resize",()=>fit());try{new ResizeObserver(()=>fit()).observe(ws)}catch(err){}
 q("#lvZi").onclick=()=>{ZF=Math.min(3,ZF+.25);fit()};q("#lvZo").onclick=()=>{ZF=Math.max(.5,ZF-.25);fit()};q("#lvZf").onclick=()=>{ZF=1;fit()};
 function renderPage(){const pc=q("#lvPc");if(!pc)return;if(editing)return;pc.innerHTML=lvPageHTML(P(),{edit:1});lvFillBlocs(pc,P(),false);
  pc.querySelectorAll(".lv-bloc-in").forEach(b=>b.querySelectorAll("input,textarea,button,select").forEach(x=>{x.tabIndex=-1}));

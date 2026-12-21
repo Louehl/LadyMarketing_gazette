@@ -73,7 +73,7 @@ function fit(){const box=q("#lvPwBox");if(!box)return;const W=ws.clientWidth-60,
  const pw=q("#lvPw");pw.style.transform=`scale(${Z})`;box.style.width=500*Z+"px";box.style.height=700*Z+"px";app.style.setProperty("--iz",1/Z);
  spread.querySelectorAll(".lvFace").forEach(f=>{f.style.width=500*Z+"px";f.style.height=700*Z+"px";const fi=f.querySelector(".lvFaceIn");if(fi)fi.style.transform=`scale(${Z})`});
  q("#lvZv").textContent=Math.round(ZF*100)+" %";drawSel()}
-addEventListener("resize",()=>fit());
+addEventListener("resize",()=>fit());try{new ResizeObserver(()=>fit()).observe(ws)}catch(err){}
 q("#lvZi").onclick=()=>{ZF=Math.min(3,ZF+.25);fit()};q("#lvZo").onclick=()=>{ZF=Math.max(.5,ZF-.25);fit()};q("#lvZf").onclick=()=>{ZF=1;fit()};
 function renderPage(){const pc=q("#lvPc");if(!pc)return;if(editing)return;pc.innerHTML=lvPageHTML(P(),{edit:1});lvFillBlocs(pc,P(),false);
  pc.querySelectorAll(".lv-bloc-in").forEach(b=>b.querySelectorAll("input,textarea,button,select").forEach(x=>{x.tabIndex=-1}));
