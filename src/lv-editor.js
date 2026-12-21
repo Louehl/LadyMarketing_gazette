@@ -167,7 +167,7 @@ const BICO={signature:"✒️",texte:"📝",citation:"❝",couverture:"💌",fin
 const BCATS=[{n:"Textes et signature",i:"✍️",k:["signature","texte","citation","couverture","fin"]},{n:"Chiffres et infos",i:"📊",k:["chiffres","agenda","anniversaires","cartes"]},{n:"L’équipe",i:"👥",k:["portraits","evolutions"]},{n:"Jeux et votes",i:"🎲",k:["sondage","quiz","test","enquete","horoscope","meme","potin"]},{n:"Messages des lecteurs",i:"💬",k:["ragots"]},{n:"Photos et fêtes",i:"🎉",k:["photo","picto","voeux"]}];
 BDESC.signature="Votre dévouée, Lady Marketing";BDESC.evolutions="Qui évolue vers quel service";
 
-const BLOCS=Object.fromEntries(Object.entries(TYPES).filter(([k])=>!BSKIP.has(k)).map(([k,v])=>[k,{n:v.nom,d:BDESC[k]||"",w:k==="portraits"||k==="voeux"||k==="couverture"?440:420}]));
+const BLOCS=Object.fromEntries(Object.entries(TYPES).filter(([k])=>!BSKIP.has(k)).map(([k,v])=>[k,{n:v.nom,d:BDESC[k]||"",w:k==="portraits"||k==="voeux"||k==="couverture"?440:(k==="sondage"?340:420)}]));
 const BDEF=k=>{const s=(CFG.samples&&CFG.samples[k])||(CFG.defs&&CFG.defs[k])||{type:k};const o=clone(s);o.type=k;delete o.colle;delete o.duree;return o};
 /* ---------- images ---------- */
 let upN=0;const ups=new Map();
