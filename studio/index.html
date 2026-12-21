@@ -1576,6 +1576,7 @@ body.lvedit{overflow:hidden;background:#eef0f4}
 .sticker.sdg .lady{position:relative;background:#2D3F58;border-radius:12px 12px 12px 4px;padding:9px 12px 9px 42px;margin-top:8px;font-size:12px;line-height:1.4}
 .sticker.sdg .lady::before{content:"";position:absolute;left:9px;top:8px;width:24px;height:24px;border-radius:50%;background:#E71C7C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3c-6 1-11 6-13 13l-2 5 2-1c1-3 3-5 5-6-2 0-3 0-4 1 2-5 6-9 12-12z' fill='%23fff'/%3E%3C/svg%3E") center/62% no-repeat}
 .sticker.sdg .sgn{margin-top:8px}
+.sticker.sdg .opt.lk{cursor:default}.sticker.sdg .opt.lk:hover{transform:none;border-color:#f1d9e5;box-shadow:0 2px 0 rgba(231,28,124,.06)}.sticker.sdg .opt.lk:not(.sel){opacity:.55}.sticker.sdg .opt.lk.sel:hover{border-color:#E71C7C}
 .sticker.sdg .lady b{font-weight:500}
 .joined .sticker.sdg{padding:22px 14px 12px}
 .joined .sticker.sdg .opt{min-height:40px;font-size:14px}
@@ -1691,8 +1692,11 @@ const R={
    const st=x=>{const k=Math.max(0,Math.min(1,(x-t0)/dur)),q=1-(1-k)**3;V.forEach(o=>{if(o)o.v.textContent=o.F(o.T*q)});if(k<1)requestAnimationFrame(st);else T.forEach(t=>t.classList.add("done"))};requestAnimationFrame(st)}}]},
 
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker sdg"><span class="sdg-tag">Sondage</span><div class="q">${e(s.question)}</div><svg class="sdg-orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6h44M74 6h44" stroke="currentColor" stroke-width="1"/><path d="M60 1l5 5-5 5-5-5z" fill="currentColor"/></svg><div class="sdg-opts">${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span><span class="ot">${e(o.texte)}</span><span class="rd" aria-hidden="true"></span></button>`).join("")}</div><p class="sdg-ft">Un clic pour voter · Lady Marketing vous répond</p><div class="out"></div></div>`,
-  init:el=>{const si=(D.stories||[]).indexOf(s);const vote=(o,i)=>{const T=window.__gzT;if(T){T.add("vote",{si,data:{q:String(s.question||"").slice(0,200),i,opt:String(o.texte||"").slice(0,200)}});T.flush()}$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`;const ft=$(".sdg-ft",el);if(ft)ft.textContent="✓ Vote enregistré · vous pouvez changer d’avis"};
-   $$(".opt",el).forEach(b=>b.onclick=()=>{$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i,o=s.options[i];
+  init:el=>{const si=(D.stories||[]).indexOf(s);const VK="gz-vote:"+(typeof GZ_ED==="string"?GZ_ED:"")+":"+String(s.question||"").slice(0,120);
+   const lock=(o,i)=>{$$(".opt",el).forEach((x,j)=>{x.disabled=true;x.classList.toggle("sel",j===i);x.classList.add("lk")});el.querySelector(".sdg")&&el.querySelector(".sdg").classList.add("done");$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`;const ft=$(".sdg-ft",el);if(ft)ft.textContent="✓ Votre vote est enregistré"};
+   const vote=(o,i)=>{try{localStorage.setItem(VK,String(i))}catch(err){}const T=window.__gzT;if(T){T.add("vote",{si,data:{q:String(s.question||"").slice(0,200),i,opt:String(o.texte||"").slice(0,200)}});T.flush()}lock(o,i)};
+   let prev=null;try{prev=localStorage.getItem(VK)}catch(err){}if(prev!==null&&s.options&&s.options[+prev]){lock(s.options[+prev],+prev);return}
+   $$(".opt",el).forEach(b=>b.onclick=()=>{if(b.disabled||el.querySelector(".opt.lk"))return;$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i,o=s.options[i];
     if(!gzNom()&&window.__gzT){const out=$(".out",el);out.innerHTML=`<form class="sgn"><label>Signez votre vote, très cher lecteur :</label><div><input type="text" maxlength="80" placeholder="Prénom Nom" autocomplete="name" required><button type="submit">Signer</button></div></form>`;const f=$("form",out),inp=$("input",f);setTimeout(()=>inp.focus(),30);f.onsubmit=ev=>{ev.preventDefault();if(!gzSetNom(inp.value)){inp.focus();return}vote(o,i)};return}
     vote(o,i)})}}],
  citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
@@ -2940,7 +2944,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797859873";
+const STUDIO_V="1797859931";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
@@ -3014,7 +3018,7 @@ $("#pvModal").onclick=ev=>{if(ev.target===$("#pvModal"))$("#pvClose").click()};
     if(r.type==="end"){v.end=true;tot=Math.max(tot,r.page||0)}
     if(r.type==="page"&&r.page){v.max=Math.max(v.max,r.page);v.seen.add(r.page);const P=pg[r.page]||(pg[r.page]={ms:0,vis:new Set()});P.ms+=r.ms||0;P.vis.add(r.k)}
     if(r.type==="jeu"||r.type==="vote"){v.jeu=true;const k=r.si??-1,G=games[k]||(games[k]={type:(r.data&&r.data.type)||(r.type==="vote"?"sondage":""),vis:new Set()});G.vis.add(r.k)}
-    if(r.type==="vote"&&r.data){const q=r.data.q||"Sondage",Pq=polls[q]||(polls[q]={last:new Map()});Pq.last.set(r.k,{opt:r.data.opt||"?",i:r.data.i})}});
+    if(r.type==="vote"&&r.data){const q=r.data.q||"Sondage",Pq=polls[q]||(polls[q]={last:new Map()});if(!Pq.last.has(r.k))Pq.last.set(r.k,{opt:r.data.opt||"?",i:r.data.i})}});
    const U=V.size,ended=[...V.values()].filter(v=>v.end).length,players=[...V.values()].filter(v=>v.jeu).length;
    const named=[...V.values()].filter(v=>v.nom).map(v=>v.nom).sort((a,b)=>a.localeCompare(b,"fr"));
    const totMs=Object.values(pg).reduce((a,p)=>a+p.ms,0);
