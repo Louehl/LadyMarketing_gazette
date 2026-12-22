@@ -660,3 +660,59 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 /* Meme : cadre photo toujours identique (carré), quelle que soit l'image */
 .mmw .meme{aspect-ratio:1/1!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important;display:grid!important;place-items:center!important;overflow:hidden!important}
 .mmw .meme img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+/* ===== Page mystère ===== */
+.mys{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.mys .kick{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;margin:0!important;padding:0!important;border:0!important;background:none!important;font:400 10.5px/1 Rubik,sans-serif!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:#8c1d3a!important;-webkit-text-fill-color:#8c1d3a!important;font-style:normal!important}
+.mys .kick::before,.mys .kick::after{content:""!important;display:block!important;position:static!important;flex:1;height:1px;width:auto!important;border:0!important;background:linear-gradient(90deg,transparent,#d4b47c 40%,#d4b47c 60%,transparent)!important}
+.mys-env{position:relative;width:100%;aspect-ratio:1.45;margin-top:34px;perspective:900px;transition:aspect-ratio .9s ease,margin .9s ease}
+.mys-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#7a1631,#9b2342 55%,#6d1129);box-shadow:0 22px 34px -20px rgba(80,10,30,.7)}
+.mys-front{position:absolute;inset:0;border-radius:6px;z-index:3;pointer-events:none;background:linear-gradient(160deg,#8e1f3b,#a52a4a 60%,#7c1733);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(246,216,140,.35)}
+.mys-front::after{content:"";position:absolute;inset:8px;border:1px solid rgba(246,216,140,.45);border-radius:3px;clip-path:inherit}
+.mys-flap{position:absolute;left:0;right:0;top:0;height:66%;z-index:4;transform-origin:50% 0;background:linear-gradient(180deg,#a52a4a,#861c38);clip-path:polygon(0 0,100% 0,50% 97%);transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s;filter:drop-shadow(0 4px 4px rgba(60,0,20,.35))}
+.mys-letter{position:absolute;left:5%;right:5%;top:8%;bottom:6%;z-index:2;border-radius:3px;background:linear-gradient(180deg,#fffaf0,#fbf1df);box-shadow:0 6px 16px -8px rgba(60,20,20,.4);transition:top 1s cubic-bezier(.3,1.2,.4,1) .6s,bottom 1s ease .6s,left .8s ease .6s,right .8s ease .6s;overflow:hidden}
+.mys-in{opacity:0;transition:opacity .6s ease 1.3s;height:100%;display:flex;flex-direction:column;padding:12px 14px 0}
+.mys-in h2{font:400 38px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;letter-spacing:0!important;margin:2px 0 6px!important}
+.mys-sc{flex:1;overflow:auto;text-align:left;padding:0 6px 10px;scrollbar-width:thin;scrollbar-color:#d4b47c transparent;overscroll-behavior:contain}
+.mys-sc p{margin:0 0 10px;font:400 13.5px/1.65 Rubik,sans-serif;color:#2D3F58}
+.mys-sc p:first-child::first-letter{float:left;font:400 44px/.9 "Great Vibes",cursive;color:#8c1d3a;margin:4px 8px 0 0}
+.mys-fade{position:absolute;left:0;right:0;bottom:0;height:40px;pointer-events:none;background:linear-gradient(180deg,rgba(251,241,223,0),#fbf1df 85%);transition:opacity .4s}
+.mys-fin{text-align:center!important;margin:14px 0 6px!important}
+.mys-turn{border:0;border-radius:99px;padding:10px 18px;font:400 13px/1.2 Rubik,sans-serif;color:#fff;background:#2D3F58;cursor:pointer;animation:finPulse 1.8s ease-in-out infinite}
+.mys-turn span{display:inline-block;animation:mysArrow 1.2s ease-in-out infinite}
+.mys-turn:hover{background:#8c1d3a}
+.mys-open{position:absolute;left:50%;top:64%;z-index:6;width:26%;max-width:110px;aspect-ratio:1;margin:0;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-50%);transition:transform .25s}
+.mys-open img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(40,0,10,.5));animation:mysThrob 2.4s ease-in-out infinite}
+.mys-open:hover{transform:translate(-50%,-50%) scale(1.07) rotate(-4deg)}
+.mys-shard{position:absolute;inset:0;background:url() center/100% no-repeat;opacity:0}
+.mys-acc{margin:4px 0 0;font:400 22px/1.2 "Great Vibes",cursive;color:#8c1d3a;transition:opacity .5s}
+.mys-btn{border:0;border-radius:99px;padding:11px 22px;font:400 14px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 8px 18px -10px rgba(122,22,49,.8),inset 0 0 0 1px rgba(255,220,170,.35);cursor:pointer;animation:finPulse 1.8s ease-in-out infinite;transition:opacity .4s}
+.mys-wh{position:absolute;inset:-30px -10px;z-index:7;pointer-events:none}
+.mys-wh i{position:absolute;font:400 20px/1 "Great Vibes",cursive;font-style:normal;color:rgba(140,29,58,.55);white-space:nowrap;opacity:0;animation:mysWh 6s ease-in-out calc(var(--i)*1s) infinite}
+.mys-wh i:nth-child(1){left:2%;top:10%}.mys-wh i:nth-child(2){right:4%;top:4%}.mys-wh i:nth-child(3){left:8%;bottom:8%}.mys-wh i:nth-child(4){right:2%;bottom:16%}.mys-wh i:nth-child(5){left:38%;top:-4%}.mys-wh i:nth-child(6){right:30%;bottom:-2%}
+/* ouverture */
+.mys.crack .mys-open img{animation:mysCrack .65s ease forwards}
+.mys.crack .mys-env{animation:finShake .45s ease}
+.mys.open .mys-open{pointer-events:none;opacity:0;transition:opacity .3s}
+.mys.open .mys-flap{transform:rotateX(180deg);z-index:1}
+.mys.open .mys-env{aspect-ratio:.62;margin-top:6px}
+.mys.open .mys-letter{top:-2%;bottom:2%;left:1%;right:1%;z-index:5}
+.mys.open .mys-in{opacity:1}
+.mys.open .mys-front{opacity:0;transition:opacity .6s ease .9s}
+.mys.open .mys-back{opacity:0;transition:opacity .6s ease .9s}
+.mys.open .mys-acc,.mys.open .mys-btn{opacity:0;pointer-events:none;height:0;margin:0;padding:0;overflow:hidden}
+.mys.open .mys-wh{display:none}
+@keyframes mysThrob{50%{transform:scale(1.05);filter:drop-shadow(0 6px 14px rgba(231,28,124,.45))}}
+@keyframes mysCrack{0%{transform:none}30%{transform:scale(1.15) rotate(-8deg)}60%{transform:scale(.9) rotate(10deg);opacity:1}100%{transform:scale(1.6) rotate(30deg);opacity:0;filter:blur(3px)}}
+@keyframes mysWh{0%,100%{opacity:0;transform:translateY(6px)}25%,55%{opacity:1;transform:none}80%{opacity:0;transform:translateY(-8px)}}
+@keyframes mysArrow{50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.mys *{animation:none!important;transition:none!important}}
+.mys.open .mys-flap{opacity:0;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .4s ease .75s}
+.mys.open .mys-env{aspect-ratio:.7}
+.mys-sc{padding-bottom:26px}
+.mys-fin{margin-bottom:14px!important}
+/* Éditeur : mode test (on clique dans les blocs comme un lecteur) */
+.lvTesting .lvPw .lv-bloc-in *{pointer-events:auto!important}
+.lvTesting .lvPw .lv-bloc-in input,.lvTesting .lvPw .lv-bloc-in button{cursor:pointer}
+.lvTesting #lvOv{display:none!important}
+.lvTesting .lvPw{cursor:default!important;outline:3px solid rgba(231,28,124,.35);outline-offset:4px}
+.lvb[data-a="test"].on{background:#E71C7C!important;color:#fff!important;border-color:#E71C7C!important}
