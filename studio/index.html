@@ -2657,7 +2657,8 @@ addEventListener("resize",()=>fit());try{let roT;new ResizeObserver(()=>{const k
 q("#lvZi").onclick=()=>{ZF=Math.min(3,ZF+.25);fit()};q("#lvZo").onclick=()=>{ZF=Math.max(.5,ZF-.25);fit()};q("#lvZf").onclick=()=>{ZF=1;fit()};
 function renderPage(){const pc=q("#lvPc");if(!pc)return;if(editing)return;pc.innerHTML=lvPageHTML(P(),{edit:1});lvFillBlocs(pc,P(),false,true);
  pc.querySelectorAll(".lv-bloc-in").forEach(b=>b.querySelectorAll("input,textarea,button,select").forEach(x=>{x.tabIndex=-1}));
- measure();if(cropId){const cd=dom(cropId);if(cd)cd.classList.add("lv-cropping")}drawSel();pc.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",()=>{measure();drawSel()},{once:true})})}
+ measure();mmApply();if(cropId){const cd=dom(cropId);if(cd)cd.classList.add("lv-cropping")}drawSel();pc.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",()=>{measure();drawSel()},{once:true})})}
+function mmApply(){const M=window.__mmShow;if(!M)return;const d=dom(M.id);if(!d)return;const sds=[...d.querySelectorAll(".mm-sd")];if(!sds.length)return;const k=Math.min(M.k,sds.length-1);sds.forEach((n,i)=>n.classList.toggle("on",i===k));const ct=d.querySelector(".mm-ct");if(ct)ct.textContent=`${k+1} / ${sds.length}`}
 function measure(){const pc=q("#lvPc");if(!pc)return;P().els.forEach(x=>{if(AUTO(x.t)){const d=pc.querySelector(`.lv-e[data-id="${x.id}"]`);if(d)x.h=Math.round(d.offsetHeight)}})}
 const dom=id=>q(`#lvPc .lv-e[data-id="${id}"]`);
 /* ---------- sélection ---------- */
@@ -2877,6 +2878,8 @@ const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
 function setP(o,p,v){const ks=p.split(".");let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]={};a=a[ks[i]]}a[ks[ks.length-1]]=v}
 let bfT,bfSnap=false;
 function bindBlocForm(){const pan=q("#lvPan"),x=SEL();if(!x)return;const st=x.story;
+ const mmShow=k=>{window.__mmShow={id:x.id,k};mmApply()};
+ pan.querySelectorAll("[data-p],[data-img],button").forEach(i=>{const p=i.dataset.p||i.dataset.img||i.dataset.del||Object.values(i.dataset)[0]||"";const m=/^suite\.(\d+)/.exec(p);const f=()=>mmShow(m?+m[1]+1:0);if(st.type==="meme"){i.addEventListener("focus",f);i.addEventListener("pointerdown",f)}});
  q("#lvBfX").onclick=closeBlocForm;
  const upd=()=>{clearTimeout(bfT);bfT=setTimeout(()=>{bfSnap=false;renderPage();thumb(cur);save()},250)};
  pan.querySelectorAll("[data-p]").forEach(i=>{const ev=i.tagName==="SELECT"||i.dataset.bool?"onchange":"oninput";i[ev]=()=>{if(!bfSnap){snap();bfSnap=true}setP(st,i.dataset.p,i.dataset.bool?i.checked:(i.dataset.num?(i.value===""?"":+i.value):i.value));upd()}});
@@ -3054,7 +3057,7 @@ const T={
  finale:{nom:"Grand final",f:[KICK,TIT,L("texte","Votre lettre de fin (aussi longue que vous voulez)","area"),L("formule","Formule avant la signature"),L("signature","Signature"),L("bouton","Texte du bouton qui scelle la lettre"),L("fin","Le tout dernier mot")]},
  vraifaux:{nom:"Vrai ou faux",f:[KICK,TIT,L("intro","Introduction","area"),L("questions","Affirmations","list",{item:"Affirmation",f:[L("affirmation","L'affirmation"),L("vrai","C'est vrai (décoché = c'est faux)","bool"),L("motBon","Petit mot de Lady si bonne réponse","area"),L("motRate","Petit mot de Lady si mauvaise réponse","area"),L("explication","Petit mot affiché dans tous les cas (facultatif)","area")],mk:()=>({affirmation:"",vrai:true,motBon:"",motRate:"",explication:""})}),L("b0","Barème · moins de 30 % de bonnes réponses"),L("b1","Barème · de 30 à 54 %"),L("b2","Barème · de 55 à 79 %"),L("b3","Barème · 80 % et plus (sans être parfait)"),L("b4","Barème · sans faute")]},
  quiadit:{nom:"Qui a dit ça ?",f:[KICK,TIT,L("intro","Introduction","area"),L("melanger","Mélanger l'ordre des citations","bool"),L("citations","Citations","list",{item:"Citation",f:[L("phrase","La phrase culte"),L("reponse","Qui l'a dit (bonne réponse)"),L("autres","Autres noms proposés (facultatif : sinon on pioche parmi les auteurs des autres citations)"),L("anecdote","Petit mot de Lady après la réponse","area")],mk:()=>({phrase:"",reponse:"",autres:"",anecdote:""})}),L("b0","Barème · moins de 30 % de bonnes réponses"),L("b1","Barème · de 30 à 54 %"),L("b2","Barème · de 55 à 79 %"),L("b3","Barème · 80 % et plus (sans être parfait)"),L("b4","Barème · sans faute")]},
- meme:{nom:"Meme",f:[KICK,L("image","Image du meme","image"),L("emoji","Emoji affiché s'il n'y a pas d'image"),L("legende","Légende","area"),L("curseur","Afficher le curseur de réaction","bool"),L("gauche","Texte à gauche du curseur"),L("droite","Texte à droite du curseur"),L("suite","Memes à la chaîne (bouton « Meme suivant »)","list",{item:"Meme",f:[L("image","Image du meme","image"),L("emoji","Emoji s'il n'y a pas d'image"),L("legende","Légende","area")],mk:()=>({image:"",emoji:"😂",legende:""})})]},
+ meme:{nom:"Meme",f:[KICK,L("image","Image du meme","image"),L("emoji","Emoji affiché s'il n'y a pas d'image"),L("legende","Légende","area"),L("curseur","Afficher le curseur de réaction","bool"),L("gauche","Texte à gauche du curseur"),L("droite","Texte à droite du curseur"),L("suite","Memes à la chaîne (bouton « Meme suivant »)","list",{item:"Meme",f:[L("image","Image du meme","image"),L("emoji","Emoji (seulement s'il n'y a pas de photo, ex. 😂)"),L("legende","Légende","area")],mk:()=>({image:"",emoji:"😂",legende:""})})]},
  cartes:{nom:"Cartes (évolutions, annonces…)",auto:1,f:[KICK,TIT,L("cartes","Cartes","list",{item:"Carte",f:[L("titre","Titre"),L("texte","Texte","area")],mk:()=>({titre:"",texte:""})}),L("texte","Texte en bas","area")]},
  agenda:{nom:"Agenda",auto:1,f:[KICK,TIT,L("evenements","Événements","list",{item:"Événement",f:[L("jour","Jour (chiffre)"),L("jourSem","Jour de la semaine abrégé"),L("titre","Titre"),L("texte","Texte","area")],mk:()=>({jour:"",jourSem:"",titre:"",texte:""})})]},
  potin:{nom:"Potin flouté",f:[KICK,TIT,L("texte","Le potin (flouté jusqu'au clic)","area"),L("bouton","Texte du bouton")]},
@@ -3452,7 +3455,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797954258";
+const STUDIO_V="1797955969";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
