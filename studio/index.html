@@ -1788,6 +1788,38 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .mm-nav .mm-pv:disabled{opacity:.35;cursor:default}
 .mm-ct{font:400 11px/1 Rubik,sans-serif;letter-spacing:.14em;color:#8a93a3}
 @keyframes mmIn{from{opacity:0;transform:translateX(14px)}}
+/* ===== Jeu « Vrai ou faux » ===== */
+.vf{display:flex;flex-direction:column;gap:8px}
+.vf h2{font:400 40px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;letter-spacing:0!important;margin:0!important}
+.vf-box{overflow:hidden;padding:4px 2px 2px}
+.vf-card{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.vf-card:active{cursor:grabbing}
+.vf-in{animation:vfIn .35s ease}.vf-inl{animation:vfInL .35s ease}
+.vf-q{margin:6px 4px 14px;font:400 19px/1.4 Rubik,sans-serif;color:#2D3F58}
+.vf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vf-b{border:1.5px solid #f1d9e5;background:#fff;border-radius:14px;padding:12px 8px;font:400 16px/1 Rubik,sans-serif;color:#2D3F58;cursor:pointer;transition:transform .15s,border-color .15s,background .2s}
+.vf-b:hover:not(:disabled){transform:translateY(-1px);border-color:#E71C7C}
+.vf-b:disabled{cursor:default}
+.vf-b.ok{background:linear-gradient(90deg,#E71C7C,#c8166d);border-color:#E71C7C;color:#fff;animation:qadPop .35s ease}
+.vf-b.ok::after{content:" ✓"}
+.vf-b.ko{background:#f3f4f6;border-color:#e3e6ec;color:#9aa3b2;text-decoration:line-through;animation:qadShake .4s ease}
+.vf-b:disabled:not(.ok):not(.ko){opacity:.5}
+.vf-res{margin-top:10px}
+.vf-sw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.vf-hint{font:400 12px/1.2 Rubik,sans-serif;color:#8a93a3}
+.vf-done .vf-hint{color:#c41568}
+.vf-arr{width:34px;height:34px;border-radius:50%;border:0;background:#2D3F58;color:#fff;font:400 16px/1 Rubik,sans-serif;cursor:pointer}
+.vf-arr:hover:not(:disabled){background:#E71C7C}
+.vf-arr:disabled{opacity:.25;cursor:default}
+.vf-done .vf-arr{animation:vfNudge 1.4s ease .6s 2}
+.vf-nope{animation:qadShake .4s ease}
+.vf-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.vf-dots i{width:7px;height:7px;border-radius:50%;background:#ecdbe4;transition:all .2s}
+.vf-dots i.on{width:18px;border-radius:4px;background:#2D3F58}
+.vf-dots i.y{background:#E71C7C}.vf-dots i.n{background:#b7bfcc}
+@keyframes vfIn{from{opacity:0;transform:translateX(40px) rotate(2deg)}}
+@keyframes vfInL{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}}
+@keyframes vfNudge{50%{transform:translateX(5px)}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2000,6 +2032,26 @@ const R={
  horoscope:s=>{const Z=[["♈","Bélier"],["♉","Taureau"],["♊","Gémeaux"],["♋","Cancer"],["♌","Lion"],["♍","Vierge"],["♎","Balance"],["♏","Scorpion"],["♐","Sagittaire"],["♑","Capricorne"],["♒","Verseau"],["♓","Poissons"]],T=s.signes||[];
   return[{html:`${kick(s)}${h2(s)}${s.consigne?`<p class="small">${e(s.consigne)}</p>`:""}<div class="zod">${Z.map((z,i)=>`<button data-i="${i}" type="button"><b>${z[0]}</b>${z[1]}</button>`).join("")}</div><div class="out" style="min-height:96px"></div>`,
   init:el=>$$(".zod button",el).forEach(b=>b.onclick=()=>{$$(".zod button",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i;$(".out",el).innerHTML=`<div class="sticker" style="animation:in .3s"><h3>${Z[i][0]} ${Z[i][1]}</h3><p>${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p></div>`})}]},
+ vraifaux:s=>[{html:`<div class="vf">${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="vf-box"></div></div>`,
+  init:el=>{const box=$(".vf-box",el),Q=(s.questions||[]).filter(c=>String(c.affirmation||"").trim());let qi=0,sc=0,ans=[];
+   ["pointerdown","touchstart","touchmove","touchend","mousedown"].forEach(t=>box.addEventListener(t,ev=>ev.stopPropagation()));
+   const dots=()=>`<div class="vf-dots">${Q.map((_,i)=>`<i class="${i===qi?"on":ans[i]===true?"y":ans[i]===false?"n":""}"></i>`).join("")}</div>`;
+   const end=()=>{const r=sc/Q.length;box.innerHTML=`<div class="qad-card vf-card vf-in"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${Q.length}</span></div><p class="qad-msg">${e(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !"))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=()=>{qi=0;sc=0;ans=[];show(1)}};
+   const go=d=>{const c=$(".vf-card",box);if(!c)return;c.style.transition="transform .3s ease,opacity .3s";c.style.transform=`translateX(${d<0?-120:120}%) rotate(${d<0?-8:8}deg)`;c.style.opacity="0";setTimeout(()=>{qi+=d<0?1:-1;if(qi>=Q.length)end();else show(d<0?1:-1)},RED?0:260)};
+   const show=dir=>{if(!Q.length){box.innerHTML=`<p class="qad-empty">Ajoutez une affirmation pour lancer le jeu.</p>`;return}
+    const c=Q[qi],done=ans[qi]!==undefined,last=qi===Q.length-1;
+    box.innerHTML=`<div class="qad-card vf-card ${RED?"":dir<0?"vf-inl":"vf-in"}"><p class="qad-lbl">Affirmation ${qi+1} / ${Q.length}</p><p class="vf-q">${e(c.affirmation)}</p><div class="vf-btns"><button class="vf-b vf-v" type="button" data-v="1">Vrai</button><button class="vf-b vf-f" type="button" data-v="0">Faux</button></div><div class="vf-res"></div><div class="vf-sw"><span class="vf-hint">${done?(last?"Glissez pour voir votre score":"Glissez pour la suivante"):"Répondez pour continuer"}</span><button class="vf-arr" type="button" aria-label="Suivante" ${done?"":"disabled"}>→</button></div></div>${dots()}`;
+    const card=$(".vf-card",box),res=$(".vf-res",box),hint=$(".vf-hint",box),arr=$(".vf-arr",box);
+    const reveal=()=>{const okv=c.vrai!==false,ok=ans[qi];$$(".vf-b",box).forEach(b=>{b.disabled=true;const v=b.dataset.v==="1";if(v===okv)b.classList.add("ok");else if(ans[qi]===false)b.classList.add("ko")});res.innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${ok?"Bien vu !":"Raté…"} C'est <strong>${okv?"vrai":"faux"}</strong>.</p>${c.explication?`<p class="qad-anec">${e(c.explication)}</p>`:""}`;hint.textContent=last?"Glissez pour voir votre score":"Glissez pour la suivante";arr.disabled=false;card.classList.add("vf-done")};
+    if(done)reveal();
+    $$(".vf-b",box).forEach(b=>b.onclick=()=>{if(ans[qi]!==undefined)return;const ok=(b.dataset.v==="1")===(c.vrai!==false);ans[qi]=ok;if(ok)sc++;reveal();box.querySelector(".vf-dots").outerHTML=dots();
+     try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"vraifaux",q:String(c.affirmation).slice(0,120),ok}});T.flush()}}catch(err){}});
+    arr.onclick=()=>go(-1);
+    let x0=null,dx=0;card.addEventListener("pointerdown",ev=>{if(ev.target.closest("button"))return;x0=ev.clientX;dx=0;card.style.transition="none";try{card.setPointerCapture(ev.pointerId)}catch(err){}});
+    card.addEventListener("pointermove",ev=>{if(x0===null)return;dx=ev.clientX-x0;if(ans[qi]===undefined&&dx<0)dx*=.25;if(qi===0&&dx>0)dx*=.25;card.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`});
+    const up=()=>{if(x0===null)return;x0=null;if(dx<-60&&ans[qi]!==undefined)go(-1);else if(dx>60&&qi>0)go(1);else{card.style.transition="transform .25s ease";card.style.transform="";if(dx<-30&&ans[qi]===undefined){hint.textContent="Répondez d'abord 😉";card.classList.add("vf-nope");setTimeout(()=>card.classList.remove("vf-nope"),400)}}};
+    card.addEventListener("pointerup",up);card.addEventListener("pointercancel",up)};
+   show(1)}}],
  quiadit:s=>[{html:`<div class="qad">${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="qad-box"></div></div>`,
   init:el=>{const box=$(".qad-box",el),Q=(s.citations||[]).filter(c=>String(c.phrase||"").trim()&&String(c.reponse||"").trim());let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
@@ -2545,11 +2597,11 @@ const FORMES={rect:{n:"Rectangle",o:{t:"forme",k:"rect",bg:"#FCE7F0",w:220,h:140
 const TYPES=CFG.types||{};
 const BDESC={sondage:"Vos collègues votent, vous voyez leurs noms dans les statistiques",ragots:"Un message arrive directement dans le studio",chiffres:"Les chiffres montent tout seuls à l’ouverture",evolutions:"Qui évolue vers quel service",portraits:"Photos des nouveaux talents, qui s’ouvrent au clic",quiz:"Une question, la bonne réponse se révèle",enquete:"Qui est le coupable ? Les lecteurs votent",test:"Test de personnalité avec résultats",horoscope:"Les prédictions des 12 signes",meme:"Une image drôle et deux réactions",cartes:"Des cartes à retourner",agenda:"Les dates à retenir",potin:"Un potin flouté à révéler au clic",anniversaires:"Les anniversaires du mois",voeux:"Grand titre animé et feu d’artifice",texte:"Titre et paragraphes, comme dans l’ancien studio",citation:"Une citation mise en valeur",photo:"Une photo avec légende",picto:"Un picto avec légende",couverture:"La lettre de couverture",fin:"Le mot de la fin"};
 const BSKIP=new Set(["espace","chiffres","texte","citation","couverture","fin","photo","picto"]);const MINE=t=>!!TYPES[t]&&t!=="espace";
-const BNOM={quiadit:"Qui a dit ça ?",chiffre:"Chiffre animé",chiffre3:"3 chiffres côte à côte",signature:"Signature de Lady Marketing",texte:"Texte / article",citation:"Citation",couverture:"Lettre de couverture",fin:"Mot de la fin",chiffres:"Chiffres clés",agenda:"Agenda",anniversaires:"Anniversaires",cartes:"Cartes d’annonces",portraits:"Portraits des nouveaux",evolutions:"Promotions",sondage:"Sondage",quiz:"Quiz",test:"Test de personnalité",enquete:"Enquête : qui est coupable ?",horoscope:"Horoscope",meme:"Meme",potin:"Potin flouté",ragots:"Boîte à ragots",voeux:"Vœux animés",photo:"Photo avec légende",picto:"Picto avec légende"};
-const BICO={quiadit:"🗣️",chiffre:"🔢",chiffre3:"📈",signature:"✒️",texte:"📝",citation:"❝",couverture:"💌",fin:"🎀",chiffres:"📊",agenda:"📅",anniversaires:"🎂",cartes:"🃏",portraits:"🖼️",evolutions:"🎖️",sondage:"🗳️",quiz:"❓",test:"🎭",enquete:"🔍",horoscope:"✨",meme:"😂",potin:"🤫",ragots:"💬",voeux:"🎆",photo:"📷",picto:"🌸"};
-const BCATS=[{n:"Chiffres et infos",i:"📊",k:["chiffre","chiffre3","agenda","anniversaires","cartes"]},{n:"L’équipe",i:"👥",k:["portraits","evolutions"]},{n:"Jeux et votes",i:"🎲",k:["quiadit","sondage","quiz","test","enquete","horoscope","meme","potin"]},{n:"Messages des lecteurs",i:"💬",k:["ragots"]},{n:"Fêtes",i:"🎉",k:["voeux"]}];
+const BNOM={vraifaux:"Vrai ou faux",quiadit:"Qui a dit ça ?",chiffre:"Chiffre animé",chiffre3:"3 chiffres côte à côte",signature:"Signature de Lady Marketing",texte:"Texte / article",citation:"Citation",couverture:"Lettre de couverture",fin:"Mot de la fin",chiffres:"Chiffres clés",agenda:"Agenda",anniversaires:"Anniversaires",cartes:"Cartes d’annonces",portraits:"Portraits des nouveaux",evolutions:"Promotions",sondage:"Sondage",quiz:"Quiz",test:"Test de personnalité",enquete:"Enquête : qui est coupable ?",horoscope:"Horoscope",meme:"Meme",potin:"Potin flouté",ragots:"Boîte à ragots",voeux:"Vœux animés",photo:"Photo avec légende",picto:"Picto avec légende"};
+const BICO={vraifaux:"✅",quiadit:"🗣️",chiffre:"🔢",chiffre3:"📈",signature:"✒️",texte:"📝",citation:"❝",couverture:"💌",fin:"🎀",chiffres:"📊",agenda:"📅",anniversaires:"🎂",cartes:"🃏",portraits:"🖼️",evolutions:"🎖️",sondage:"🗳️",quiz:"❓",test:"🎭",enquete:"🔍",horoscope:"✨",meme:"😂",potin:"🤫",ragots:"💬",voeux:"🎆",photo:"📷",picto:"🌸"};
+const BCATS=[{n:"Chiffres et infos",i:"📊",k:["chiffre","chiffre3","agenda","anniversaires","cartes"]},{n:"L’équipe",i:"👥",k:["portraits","evolutions"]},{n:"Jeux et votes",i:"🎲",k:["vraifaux","quiadit","sondage","quiz","test","enquete","horoscope","meme","potin"]},{n:"Messages des lecteurs",i:"💬",k:["ragots"]},{n:"Fêtes",i:"🎉",k:["voeux"]}];
 const BCATM=[{n:"Textes",i:"✍️",k:["texte","citation","couverture","fin"]},{n:"Photos et pictos",i:"📷",k:["photo","picto"]},...BCATS];
-BDESC.chiffre="Juste le chiffre qui monte et sa légende, sans cadre";BDESC.chiffre3="Trois chiffres animés alignés, prêts à modifier";BDESC.quiadit="Une phrase culte : trouvez qui l’a prononcée";BDESC.signature="Votre dévouée, Lady Marketing";BDESC.evolutions="Qui évolue vers quel service";
+BDESC.chiffre="Juste le chiffre qui monte et sa légende, sans cadre";BDESC.chiffre3="Trois chiffres animés alignés, prêts à modifier";BDESC.vraifaux="Des affirmations à départager, carte par carte";BDESC.quiadit="Une phrase culte : trouvez qui l’a prononcée";BDESC.signature="Votre dévouée, Lady Marketing";BDESC.evolutions="Qui évolue vers quel service";
 
 const BLOCS=Object.fromEntries(Object.entries(TYPES).filter(([k])=>!BSKIP.has(k)).map(([k,v])=>[k,{n:v.nom,d:BDESC[k]||"",w:k==="portraits"||k==="voeux"||k==="couverture"?440:(k==="sondage"?340:420)}]));
 const BDEF=k=>{const s=(CFG.samples&&CFG.samples[k])||(CFG.defs&&CFG.defs[k])||{type:k};const o=clone(s);o.type=k;delete o.colle;delete o.duree;return o};
@@ -2662,7 +2714,7 @@ function blocFormHTML(){const x=SEL();if(!x||x.t!=="bloc")return"";const st=x.st
   if(t==="picto")return `<label class="lvF"><span>${e(l)}</span><select class="lvIn" data-p="${p}"><option value="">Automatique / aucun</option>${pictoKeys().map(a=>`<option value="${e(a)}"${v===a?" selected":""}>${e(NAMES[a]||a)}</option>`).join("")}</select></label>`;
   if(t==="image")return `<div class="lvF"><span>${e(l)}</span><div class="lvImgF">${v?`<img src="${e(lvUrl(v))}" alt="">`:""}<button type="button" class="lvb sm" data-img="${p}">⬆ ${v?"Changer":"Choisir"} la photo</button>${v?`<button type="button" class="lvb sm" data-imgx="${p}">Retirer</button>`:""}</div></div>`;
   if(t==="signs"){const arr=Array.isArray(v)?v:[];return `<div class="lvF"><span>${e(l)}</span>${SIGNS.map((n,i)=>`<label class="lvF"><span>${n}</span><textarea data-p="${p}.${i}" rows="2">${e(arr[i]||"")}</textarea></label>`).join("")}</div>`}
-  if(t==="list"){const arr=Array.isArray(v)?v:[],O=f.o||{};return `<div class="lvF"><span>${e(l)}</span>${arr.map((it,i)=>`<div class="lvLi"><div class="lvLiH"><b>${e(O.item||"Élément")} ${i+1}</b>${O.fixed?"":`<button type="button" class="lvb sm" data-del="${p}.${i}">Supprimer</button>`}</div>${(O.f||[]).map(sf=>fld(sf,it,`${p}.${i}.`)).join("")}</div>`).join("")}${O.fixed?"":`<button type="button" class="lvb sm" data-addl="${p}">＋ Ajouter ${O.item==="Citation"?"une citation":(O.item?"("+e(O.item)+")":"")}</button>`}</div>`}
+  if(t==="list"){const arr=Array.isArray(v)?v:[],O=f.o||{};return `<div class="lvF"><span>${e(l)}</span>${arr.map((it,i)=>`<div class="lvLi"><div class="lvLiH"><b>${e(O.item||"Élément")} ${i+1}</b>${O.fixed?"":`<button type="button" class="lvb sm" data-del="${p}.${i}">Supprimer</button>`}</div>${(O.f||[]).map(sf=>fld(sf,it,`${p}.${i}.`)).join("")}</div>`).join("")}${O.fixed?"":`<button type="button" class="lvb sm" data-addl="${p}">＋ Ajouter ${O.item==="Citation"?"une citation":O.item==="Affirmation"?"une affirmation":(O.item?"("+e(O.item)+")":"")}</button>`}</div>`}
   return `<label class="lvF"><span>${e(l)}</span><input class="lvIn" data-p="${p}" value="${e(v)}"></label>`};
  return `<button type="button" class="lvb sm" id="lvBfX">← Retour</button><h3>${BICO[st.type]||""} ${e(BNOM[st.type]||(BLOCS[st.type]||{}).n||"Bloc")}</h3><p class="lvHint">Les changements s’affichent tout de suite sur la page.</p>${F.map(f=>fld(f,st,"")).join("")}`}
 const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
@@ -2842,6 +2894,7 @@ const T={
  enquete:{nom:"Enquête",f:[KICK,TIT,L("consigne","Consigne"),L("suspects","Suspects","list",{item:"Suspect",f:[L("emoji","Emoji"),L("service","Service"),L("surnom","Surnom"),L("temoignage","Témoignage","area")],mk:()=>({emoji:"🕵️",service:"",surnom:"",temoignage:""})}),L("coupable","Numéro du coupable (1 = premier suspect de la liste)","num"),L("bouton","Texte du bouton"),L("victoire","Message si on trouve le coupable","area"),L("echec","Message si on se trompe","area")]},
  test:{nom:"Test de personnalité",f:[KICK,TIT,L("profils","Les 4 profils (A, B, C, D)","list",{item:"Profil",fixed:4,f:[L("nom","Nom du profil"),L("description","Description","area")]}),L("questions","Questions (chaque réponse A, B, C, D donne un point au profil du même rang)","list",{item:"Question",f:[L("question","Question"),L("a","Réponse A"),L("b","Réponse B"),L("c","Réponse C"),L("d","Réponse D")],mk:()=>({question:"",a:"",b:"",c:"",d:""})})]},
  horoscope:{nom:"Horoscope",f:[KICK,TIT,L("consigne","Consigne"),L("signes","Prédictions","signs")]},
+ vraifaux:{nom:"Vrai ou faux",f:[KICK,TIT,L("intro","Introduction","area"),L("questions","Affirmations","list",{item:"Affirmation",f:[L("affirmation","L'affirmation"),L("vrai","C'est vrai (décoché = c'est faux)","bool"),L("explication","Explication après la réponse","area")],mk:()=>({affirmation:"",vrai:true,explication:""})}),L("bravo","Message si toutes les bonnes réponses"),L("moyen","Message si au moins la moitié"),L("rate","Message sinon")]},
  quiadit:{nom:"Qui a dit ça ?",f:[KICK,TIT,L("intro","Introduction","area"),L("melanger","Mélanger l'ordre des citations","bool"),L("citations","Citations","list",{item:"Citation",f:[L("phrase","La phrase culte"),L("reponse","Qui l'a dit (bonne réponse)"),L("autres","Autres noms proposés (facultatif : sinon on pioche parmi les auteurs des autres citations)"),L("anecdote","Petit mot de Lady après la réponse","area")],mk:()=>({phrase:"",reponse:"",autres:"",anecdote:""})}),L("bravo","Message si toutes les bonnes réponses"),L("moyen","Message si au moins la moitié"),L("rate","Message sinon")]},
  meme:{nom:"Meme",f:[KICK,L("image","Image du meme","image"),L("emoji","Emoji affiché s'il n'y a pas d'image"),L("legende","Légende","area"),L("curseur","Afficher le curseur de réaction","bool"),L("gauche","Texte à gauche du curseur"),L("droite","Texte à droite du curseur"),L("suite","Memes à la chaîne (bouton « Meme suivant »)","list",{item:"Meme",f:[L("image","Image du meme","image"),L("emoji","Emoji s'il n'y a pas d'image"),L("legende","Légende","area")],mk:()=>({image:"",emoji:"😂",legende:""})})]},
  cartes:{nom:"Cartes (évolutions, annonces…)",auto:1,f:[KICK,TIT,L("cartes","Cartes","list",{item:"Carte",f:[L("titre","Titre"),L("texte","Texte","area")],mk:()=>({titre:"",texte:""})}),L("texte","Texte en bas","area")]},
@@ -2882,7 +2935,8 @@ const SAMPLE={accueil:{ambiance:"blanc",mots:"",mois:"octobre",nom:"La Gazette d
  {type:"anniversaires",fond:"gris",duree:9,kicker:"Gazette des anniversaires 🎂",titre:"Des bougies vont être soufflées",personnes:[{nom:"Elodie F. & Camille G.",date:"13 oct."},{nom:"Jalan",date:"16 oct."},{nom:"Benjamin",date:"17 oct."},{nom:"Johann",date:"20 oct."},{nom:"Joao",date:"26 oct."},{nom:"Lucie",date:"31 oct."}],texte:"Gâteaux et cadeaux bienvenus. Quant à l'âge… certains secrets restent bien gardés. 🥂"},
  {type:"fin",fond:"blanc",kicker:"Ainsi s'achève votre gazette…",titre:"Les murs ont des oreilles… et moi, j'ai les noms. 🪶",texte:"Votre Lady retourne rôder près de la machine à café. D'ici la prochaine édition, soyez sages et évitez de lui donner de la matière. 👀",signature:"Lady Marketing"}
 ]};
-const blank=type=>{const o={type,fond:"blanc"};if(T[type].auto)o.duree=8;T[type].f.forEach(f=>{if(f.t==="list")o[f.k]=f.o.fixed?Array.from({length:f.o.fixed},()=>Object.fromEntries(f.o.f.map(x=>[x.k,""]))):[f.o.mk()];else if(f.t==="bool")o[f.k]=true;else if(f.t==="signs")o[f.k]=Array(12).fill("");else if(f.t==="select")o[f.k]=Object.keys(f.o)[0];else o[f.k]=""});if(type==="couverture")o.titre="La Gazette";if(type==="enquete"){o.coupable=1;o.bouton="J'accuse !"}if(type==="potin")o.bouton="Lire le potin";if(type==="quiadit"){o.titre="Les phrases cultes";o.intro="Ces phrases ont résonné dans nos couloirs. Saurez-vous retrouver leur auteur ?";o.melanger=false;o.citations=[{phrase:"Vendredi, c'est boucherie !",reponse:"Andy Canali",autres:"Emmanuel Poyatos, Julien Maubon, Lucas Martinez",anecdote:"Notre Directeur Opérationnel ne plaisante jamais avec le menu du vendredi."},{phrase:"",reponse:"",autres:"",anecdote:""},{phrase:"",reponse:"",autres:"",anecdote:""},{phrase:"",reponse:"",autres:"",anecdote:""}];o.bravo="Rien ne vous échappe : Lady Marketing pourrait vous embaucher.";o.moyen="Pas mal ! Vous tendez l'oreille dans les couloirs.";o.rate="Il va falloir écouter un peu plus aux portes…"}
+const blank=type=>{const o={type,fond:"blanc"};if(T[type].auto)o.duree=8;T[type].f.forEach(f=>{if(f.t==="list")o[f.k]=f.o.fixed?Array.from({length:f.o.fixed},()=>Object.fromEntries(f.o.f.map(x=>[x.k,""]))):[f.o.mk()];else if(f.t==="bool")o[f.k]=true;else if(f.t==="signs")o[f.k]=Array(12).fill("");else if(f.t==="select")o[f.k]=Object.keys(f.o)[0];else o[f.k]=""});if(type==="couverture")o.titre="La Gazette";if(type==="enquete"){o.coupable=1;o.bouton="J'accuse !"}if(type==="potin")o.bouton="Lire le potin";if(type==="vraifaux"){o.titre="Vrai ou faux ?";o.intro="Testez vos connaissances sur la maison. Répondez, puis faites glisser la carte pour passer à la suivante.";o.questions=[{affirmation:"Mieux Assuré assure aussi les voitures sans permis.",vrai:true,explication:"Auto, moto, voiture sans permis et habitation : la maison couvre tout ce petit monde."},{affirmation:"Votre affirmation n°2",vrai:false,explication:""},{affirmation:"",vrai:true,explication:""}];o.bravo="Sans faute ! Lady Marketing est impressionnée.";o.moyen="Joli score, vous connaissez la maison.";o.rate="Il est temps de relire la gazette…"}
+ if(type==="quiadit"){o.titre="Les phrases cultes";o.intro="Ces phrases ont résonné dans nos couloirs. Saurez-vous retrouver leur auteur ?";o.melanger=false;o.citations=[{phrase:"Vendredi, c'est boucherie !",reponse:"Andy Canali",autres:"Emmanuel Poyatos, Julien Maubon, Lucas Martinez",anecdote:"Notre Directeur Opérationnel ne plaisante jamais avec le menu du vendredi."},{phrase:"",reponse:"",autres:"",anecdote:""},{phrase:"",reponse:"",autres:"",anecdote:""},{phrase:"",reponse:"",autres:"",anecdote:""}];o.bravo="Rien ne vous échappe : Lady Marketing pourrait vous embaucher.";o.moyen="Pas mal ! Vous tendez l'oreille dans les couloirs.";o.rate="Il va falloir écouter un peu plus aux portes…"}
  if(type==="meme"){o.emoji="😂";o.gauche="Ce n'est pas moi";o.droite="C'est tellement moi"}return o};
 
 /* ---------- État ---------- */
@@ -3239,7 +3293,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797936890";
+const STUDIO_V="1797937423";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};

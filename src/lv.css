@@ -489,3 +489,35 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .mm-nav .mm-pv:disabled{opacity:.35;cursor:default}
 .mm-ct{font:400 11px/1 Rubik,sans-serif;letter-spacing:.14em;color:#8a93a3}
 @keyframes mmIn{from{opacity:0;transform:translateX(14px)}}
+/* ===== Jeu « Vrai ou faux » ===== */
+.vf{display:flex;flex-direction:column;gap:8px}
+.vf h2{font:400 40px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;letter-spacing:0!important;margin:0!important}
+.vf-box{overflow:hidden;padding:4px 2px 2px}
+.vf-card{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.vf-card:active{cursor:grabbing}
+.vf-in{animation:vfIn .35s ease}.vf-inl{animation:vfInL .35s ease}
+.vf-q{margin:6px 4px 14px;font:400 19px/1.4 Rubik,sans-serif;color:#2D3F58}
+.vf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vf-b{border:1.5px solid #f1d9e5;background:#fff;border-radius:14px;padding:12px 8px;font:400 16px/1 Rubik,sans-serif;color:#2D3F58;cursor:pointer;transition:transform .15s,border-color .15s,background .2s}
+.vf-b:hover:not(:disabled){transform:translateY(-1px);border-color:#E71C7C}
+.vf-b:disabled{cursor:default}
+.vf-b.ok{background:linear-gradient(90deg,#E71C7C,#c8166d);border-color:#E71C7C;color:#fff;animation:qadPop .35s ease}
+.vf-b.ok::after{content:" ✓"}
+.vf-b.ko{background:#f3f4f6;border-color:#e3e6ec;color:#9aa3b2;text-decoration:line-through;animation:qadShake .4s ease}
+.vf-b:disabled:not(.ok):not(.ko){opacity:.5}
+.vf-res{margin-top:10px}
+.vf-sw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.vf-hint{font:400 12px/1.2 Rubik,sans-serif;color:#8a93a3}
+.vf-done .vf-hint{color:#c41568}
+.vf-arr{width:34px;height:34px;border-radius:50%;border:0;background:#2D3F58;color:#fff;font:400 16px/1 Rubik,sans-serif;cursor:pointer}
+.vf-arr:hover:not(:disabled){background:#E71C7C}
+.vf-arr:disabled{opacity:.25;cursor:default}
+.vf-done .vf-arr{animation:vfNudge 1.4s ease .6s 2}
+.vf-nope{animation:qadShake .4s ease}
+.vf-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.vf-dots i{width:7px;height:7px;border-radius:50%;background:#ecdbe4;transition:all .2s}
+.vf-dots i.on{width:18px;border-radius:4px;background:#2D3F58}
+.vf-dots i.y{background:#E71C7C}.vf-dots i.n{background:#b7bfcc}
+@keyframes vfIn{from{opacity:0;transform:translateX(40px) rotate(2deg)}}
+@keyframes vfInL{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}}
+@keyframes vfNudge{50%{transform:translateX(5px)}}
