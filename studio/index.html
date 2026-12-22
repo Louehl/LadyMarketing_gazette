@@ -190,7 +190,7 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
 .tile.wide small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
 .palh{font-size:13px;color:var(--soft);margin:18px 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .back{margin-bottom:10px}
-#lvModal{position:fixed;inset:0;z-index:55;background:#eef0f4}#lvModal[hidden]{display:none}#lvf{width:100%;height:100%;border:0;display:block}body.lvopen{overflow:hidden}.b.lvbtn{background:#E71C7C;border-color:#E71C7C;color:#fff;font-weight:600}.b.lvbtn.lvon::after{content:" · active";font-weight:400;opacity:.85}
+#lvModal{position:fixed;inset:0;z-index:55;background:#eef0f4}.lvonly .wrap.bld,.lvonly #bLv,.lvonly #bSave,.lvonly #bLoad,.lvonly #bExport{display:none!important}.lvonly #lvModal{bottom:0;left:0;right:0}body.lvonly{overflow:hidden}#lvModal[hidden]{display:none}#lvf{width:100%;height:100%;border:0;display:block}body.lvopen{overflow:hidden}.b.lvbtn{background:#E71C7C;border-color:#E71C7C;color:#fff;font-weight:600}.b.lvbtn.lvon::after{content:" · active";font-weight:400;opacity:.85}
 .modal{position:fixed;inset:0;background:rgba(20,26,40,.55);z-index:60;display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
 .mbox{background:#fff;border-radius:18px;width:min(1240px,96vw);height:min(900px,93vh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
@@ -2307,8 +2307,9 @@ const redo=()=>{const s=RU.pop();if(!s)return;U.push(JSON.stringify({L,cur}));re
 const act=fn=>{snap();fn();changed()};
 const changed=()=>{renderPage();renderCtx();thumb(cur);if(blocForm&&!SEL())closeBlocForm();save()};
 q("#lvUndo").onclick=undo;q("#lvRedo").onclick=redo;
-q("#lvOn").checked=!!L.actif;q("#lvOn").onchange=ev=>{act(()=>{L.actif=ev.target.checked});toast(L.actif?"Vos lecteurs verront ces pages dès que vous aurez cliqué sur « Publier »":"La gazette garde sa mise en page en blocs")};
-q("#lvBack").onclick=()=>{if(editing)endEdit();flush();send({t:"lvclose"})};
+if(CFG.only){L.actif=true;const lb=q(".lvAct");if(lb)lb.remove();const bk=q("#lvBack");if(bk)bk.remove()}
+if(q("#lvOn"))q("#lvOn").checked=!!L.actif;if(q("#lvOn"))q("#lvOn").onchange=ev=>{act(()=>{L.actif=ev.target.checked});toast(L.actif?"Vos lecteurs verront ces pages dès que vous aurez cliqué sur « Publier »":"La gazette garde sa mise en page en blocs")};
+if(q("#lvBack"))q("#lvBack").onclick=()=>{if(editing)endEdit();flush();send({t:"lvclose"})};
 q("#lvPv").onclick=()=>{if(editing)endEdit();flush();send({t:"lvpv",page:cur})};
 /* ---------- rendu de la page ---------- */
 const ws=q("#lvWs"),spread=q("#lvSpread");
@@ -2440,8 +2441,8 @@ addEventListener("paste",ev=>{if(editing)return;const it=[...(ev.clipboardData||
 const knownImgs=()=>{const s=new Set();const J=JSON.stringify([D.stories,L]);(J.match(/https:\/\/[^"\\]+?\.(?:jpe?g|png|webp|gif)/gi)||[]).forEach(u=>{if(!/\/picto\//.test(u))s.add(u)});return [...s].slice(0,40)};
 /* ---------- import de la gazette actuelle ---------- */
 function measureBloc(x){const m=document.createElement("div");m.className="lvMeas";m.innerHTML=`<div class="book single lvEdBook" style="--pw:500px;--ph:700px"><div class="pg pg-r"><div class="pc dark bg-blanc lv-pc"><div class="lv-pg">${lvEl(x)}</div></div></div></div>`;app.appendChild(m);lvFillBlocs(m,{els:[x]},false,true);const d=m.querySelector(".lv-e");const h=d?d.offsetHeight:200;m.remove();return h}
-function importAll(){const S=(D.stories||[]).filter(st=>MINE(st.type));if(!S.length)return;
- const keep=L.pages.some(p=>p.els.length)?confirm("Ajouter les pages de votre gazette actuelle après vos pages ?\n\n(OK = ajouter à la suite · Annuler = remplacer toutes les pages)"):false;
+function importAll(auto){const S=(D.stories||[]).filter(st=>MINE(st.type));if(!S.length)return;
+ const keep=auto?false:L.pages.some(p=>p.els.length)?confirm("Ajouter les pages de votre gazette actuelle après vos pages ?\n\n(OK = ajouter à la suite · Annuler = remplacer toutes les pages)"):false;
  snap();const fond=clone((P()&&P().fond)||{tex:"creme"});const out=[];let pgc=null,y=0;
  const np=()=>{pgc={id:uid(),fond:clone(fond),els:[]};out.push(pgc);y=44};
  S.forEach(st0=>{const st=clone(st0);delete st.colle;const full=st.type==="couverture"||st.type==="voeux"||st.type==="portraits";
@@ -2665,7 +2666,7 @@ document.addEventListener("keydown",ev=>{const mod=ev.ctrlKey||ev.metaKey,k=ev.k
  if(mv){ev.preventDefault();if(!ev.repeat)snap();x.x+=mv[0];x.y+=mv[1];live(x);drawSel();clearTimeout(thT.k);thT.k=setTimeout(()=>{thumb(cur);save()},300)}});
 /* ---------- démarrage ---------- */
 full();setTimeout(fit,60);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{renderPage();renderThumbs()});
-if(!D.livre||!D.livre.pages||!D.livre.pages.length)save();
+if(!D.livre||!D.livre.pages||!D.livre.pages.length){if(CFG.only&&(D.stories||[]).some(st=>MINE(st.type)))setTimeout(()=>importAll(true),300);else save()}
 window.__lv={get L(){return L},get cur(){return cur},get sel(){return selId},select,goPage,startEdit,endEdit}
 }
 if(D.__lvedit){lvEditor();return}
@@ -3107,7 +3108,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797928635";
+const STUDIO_V="1797928890";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
@@ -3124,13 +3125,15 @@ $("#pvModal").onclick=ev=>{if(ev.target===$("#pvModal"))$("#pvClose").click()};
   const ser=f=>(f||[]).map(x=>({k:x.k,l:x.l,t:x.t,o:x.t==="list"?{item:x.o&&x.o.item,fixed:x.o&&x.o.fixed,f:ser(x.o&&x.o.f),tpl:(x.o&&x.o.mk)?x.o.mk():(x.o&&x.o.fixed?Object.fromEntries((x.o.f||[]).map(z=>[z.k,""])):{})}:(x.t==="select"||x.t==="range"?x.o:undefined)}));
   const types={},defs={},samples={};Object.entries(T).forEach(([k,v])=>{types[k]={nom:v.nom,f:ser(v.f)};try{defs[k]=blank(k)}catch(err){}});
   try{SAMPLE.stories.forEach(st=>{if(!samples[st.type])samples[st.type]=JSON.parse(JSON.stringify(st))})}catch(err){}
-  $("#lvModal").hidden=false;document.body.classList.add("lvopen");lvf().srcdoc=build({...data,__lvedit:{page:page||0,names,defs,types,samples}})};
+  $("#lvModal").hidden=false;document.body.classList.add("lvopen");lvf().srcdoc=build({...data,__lvedit:{page:page||0,names,defs,types,samples,only:1}})};
  const lvClose=()=>{$("#lvModal").hidden=true;document.body.classList.remove("lvopen");lvf().srcdoc="";try{cvLoad()}catch(err){}lvBadge()};
  const lvBadge=()=>{const b=$("#bLv");if(b)b.classList.toggle("lvon",!!(data.livre&&data.livre.actif))};
- $("#bLv").onclick=()=>lvOpen(0);lvBadge();
+ const bl=$("#bLv");if(bl)bl.onclick=()=>lvOpen(0);lvBadge();
+ document.body.classList.add("lvonly");window.__lvOpen=()=>lvOpen(0);
+ const hdr=document.querySelector("header");const fitTop=()=>{$("#lvModal").style.top=(hdr?hdr.offsetHeight:0)+"px"};fitTop();try{new ResizeObserver(fitTop).observe(hdr)}catch(err){}addEventListener("resize",fitTop);
  addEventListener("message",async ev=>{const m=ev.data;if(!m||!m.gz||!lvf()||ev.source!==lvf().contentWindow)return;
-  if(m.t==="lv"){data.livre=m.livre;persist();lvBadge()}
-  else if(m.t==="lvclose")lvClose();
+  if(m.t==="lv"){data.livre=m.livre;data.livre.actif=true;persist();lvBadge()}
+  else if(m.t==="lvclose"){}
   else if(m.t==="lvpv"){$("#pvModal").hidden=false;$("#pv").srcdoc=build(data,{start:-1,lvp:m.page||0,lvforce:1});$("#pvClose").focus()}
   else if(m.t==="lvup"){try{const url=await upImg(m.file);lvf().contentWindow.postMessage({gz:1,t:"lvupok",id:m.id,url},"*")}catch(err){lvf().contentWindow.postMessage({gz:1,t:"lvupko",id:m.id,err:(err&&err.message)?fr(err.message):"Envoi impossible"},"*")}}});
 }
@@ -3222,7 +3225,7 @@ const lock=msg=>{document.body.classList.add("locked");$("#gErr").textContent=ms
 async function enter(u){
  const {data:ed,error}=await sb.from("gazette_editeurs").select("email").limit(1);
  if(error||!ed||!ed.length){await sb.auth.signOut();setUser(null);lock(error?fr(error.message):"Ce compte n'a pas accès au studio de la gazette.");return}
- setUser(u);document.body.classList.remove("locked");loadRemote(true)}
+ setUser(u);document.body.classList.remove("locked");Promise.resolve(loadRemote(true)).then(()=>{if(window.__lvOpen)window.__lvOpen()})}
 $("#gateForm").onsubmit=async ev=>{ev.preventDefault();if(!sb){$("#gErr").textContent="Connexion impossible. Vérifiez votre réseau.";return}
  const em=$("#gEmail").value.trim(),pw=$("#gPass").value;if(!em||!pw){$("#gErr").textContent="Renseignez l'e-mail et le mot de passe.";return}
  $("#gGo").disabled=true;$("#gGo").textContent="Connexion…";$("#gErr").textContent="";

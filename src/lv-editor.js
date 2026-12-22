@@ -54,8 +54,9 @@ const redo=()=>{const s=RU.pop();if(!s)return;U.push(JSON.stringify({L,cur}));re
 const act=fn=>{snap();fn();changed()};
 const changed=()=>{renderPage();renderCtx();thumb(cur);if(blocForm&&!SEL())closeBlocForm();save()};
 q("#lvUndo").onclick=undo;q("#lvRedo").onclick=redo;
-q("#lvOn").checked=!!L.actif;q("#lvOn").onchange=ev=>{act(()=>{L.actif=ev.target.checked});toast(L.actif?"Vos lecteurs verront ces pages dès que vous aurez cliqué sur « Publier »":"La gazette garde sa mise en page en blocs")};
-q("#lvBack").onclick=()=>{if(editing)endEdit();flush();send({t:"lvclose"})};
+if(CFG.only){L.actif=true;const lb=q(".lvAct");if(lb)lb.remove();const bk=q("#lvBack");if(bk)bk.remove()}
+if(q("#lvOn"))q("#lvOn").checked=!!L.actif;if(q("#lvOn"))q("#lvOn").onchange=ev=>{act(()=>{L.actif=ev.target.checked});toast(L.actif?"Vos lecteurs verront ces pages dès que vous aurez cliqué sur « Publier »":"La gazette garde sa mise en page en blocs")};
+if(q("#lvBack"))q("#lvBack").onclick=()=>{if(editing)endEdit();flush();send({t:"lvclose"})};
 q("#lvPv").onclick=()=>{if(editing)endEdit();flush();send({t:"lvpv",page:cur})};
 /* ---------- rendu de la page ---------- */
 const ws=q("#lvWs"),spread=q("#lvSpread");
@@ -187,8 +188,8 @@ addEventListener("paste",ev=>{if(editing)return;const it=[...(ev.clipboardData||
 const knownImgs=()=>{const s=new Set();const J=JSON.stringify([D.stories,L]);(J.match(/https:\/\/[^"\\]+?\.(?:jpe?g|png|webp|gif)/gi)||[]).forEach(u=>{if(!/\/picto\//.test(u))s.add(u)});return [...s].slice(0,40)};
 /* ---------- import de la gazette actuelle ---------- */
 function measureBloc(x){const m=document.createElement("div");m.className="lvMeas";m.innerHTML=`<div class="book single lvEdBook" style="--pw:500px;--ph:700px"><div class="pg pg-r"><div class="pc dark bg-blanc lv-pc"><div class="lv-pg">${lvEl(x)}</div></div></div></div>`;app.appendChild(m);lvFillBlocs(m,{els:[x]},false,true);const d=m.querySelector(".lv-e");const h=d?d.offsetHeight:200;m.remove();return h}
-function importAll(){const S=(D.stories||[]).filter(st=>MINE(st.type));if(!S.length)return;
- const keep=L.pages.some(p=>p.els.length)?confirm("Ajouter les pages de votre gazette actuelle après vos pages ?\n\n(OK = ajouter à la suite · Annuler = remplacer toutes les pages)"):false;
+function importAll(auto){const S=(D.stories||[]).filter(st=>MINE(st.type));if(!S.length)return;
+ const keep=auto?false:L.pages.some(p=>p.els.length)?confirm("Ajouter les pages de votre gazette actuelle après vos pages ?\n\n(OK = ajouter à la suite · Annuler = remplacer toutes les pages)"):false;
  snap();const fond=clone((P()&&P().fond)||{tex:"creme"});const out=[];let pgc=null,y=0;
  const np=()=>{pgc={id:uid(),fond:clone(fond),els:[]};out.push(pgc);y=44};
  S.forEach(st0=>{const st=clone(st0);delete st.colle;const full=st.type==="couverture"||st.type==="voeux"||st.type==="portraits";
@@ -412,6 +413,6 @@ document.addEventListener("keydown",ev=>{const mod=ev.ctrlKey||ev.metaKey,k=ev.k
  if(mv){ev.preventDefault();if(!ev.repeat)snap();x.x+=mv[0];x.y+=mv[1];live(x);drawSel();clearTimeout(thT.k);thT.k=setTimeout(()=>{thumb(cur);save()},300)}});
 /* ---------- démarrage ---------- */
 full();setTimeout(fit,60);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{renderPage();renderThumbs()});
-if(!D.livre||!D.livre.pages||!D.livre.pages.length)save();
+if(!D.livre||!D.livre.pages||!D.livre.pages.length){if(CFG.only&&(D.stories||[]).some(st=>MINE(st.type)))setTimeout(()=>importAll(true),300);else save()}
 window.__lv={get L(){return L},get cur(){return cur},get sel(){return selId},select,goPage,startEdit,endEdit}
 }
