@@ -479,3 +479,13 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lvPw .lv-cropping:active{cursor:grabbing!important}
 .lvPw .lv-cropping .lv-bloc-in *{pointer-events:auto}
 .lvSel.crop{outline-style:dashed}
+/* ===== Memes à la chaîne ===== */
+.mm-sd{display:none}
+.mm-sd.on{display:block;animation:mmIn .35s ease}
+.mm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px}
+.mm-nav button{border:0;border-radius:99px;font:400 13px/1 Rubik,sans-serif;padding:9px 16px;cursor:pointer;background:#2D3F58;color:#fff;transition:background .2s}
+.mm-nav button:hover:not(:disabled){background:#E71C7C}
+.mm-nav .mm-pv{background:#fff;color:#2D3F58;border:1.5px solid #f1d9e5;padding:8px 13px}
+.mm-nav .mm-pv:disabled{opacity:.35;cursor:default}
+.mm-ct{font:400 11px/1 Rubik,sans-serif;letter-spacing:.14em;color:#8a93a3}
+@keyframes mmIn{from{opacity:0;transform:translateX(14px)}}
