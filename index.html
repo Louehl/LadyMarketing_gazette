@@ -1479,6 +1479,9 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 @keyframes vfIn{from{opacity:0;transform:translateX(40px) rotate(2deg)}}
 @keyframes vfInL{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}}
 @keyframes vfNudge{50%{transform:translateX(5px)}}
+.vf-mot{margin:10px 4px 0;padding:10px 14px 8px;background:#fdf3f8;border-radius:12px;border-left:3px solid #E71C7C;text-align:left}
+.vf-mot p{margin:0;font:400 13.5px/1.5 Rubik,sans-serif;color:#2D3F58}
+.vf-sig{display:block;text-align:right;margin-top:2px;font:400 22px/1.1 "Great Vibes",cursive;color:#c41568}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1536,7 +1539,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797937755";
+const GZ_V="1797938020";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1701,7 +1704,8 @@ const R={
     const c=Q[qi],done=ans[qi]!==undefined,last=qi===Q.length-1;
     box.innerHTML=`<div class="qad-card vf-card ${RED?"":dir<0?"vf-inl":"vf-in"}"><p class="qad-lbl">Affirmation ${qi+1} / ${Q.length}</p><p class="vf-q">${e(c.affirmation)}</p><div class="vf-btns"><button class="vf-b vf-v" type="button" data-v="1">Vrai</button><button class="vf-b vf-f" type="button" data-v="0">Faux</button></div><div class="vf-res"></div><div class="vf-sw"><span class="vf-hint">${done?(last?"Glissez pour voir votre score":"Glissez pour la suivante"):"Répondez pour continuer"}</span><button class="vf-arr" type="button" aria-label="Suivante" ${done?"":"disabled"}>→</button></div></div>${dots()}`;
     const card=$(".vf-card",box),res=$(".vf-res",box),hint=$(".vf-hint",box),arr=$(".vf-arr",box);
-    const reveal=()=>{const okv=c.vrai!==false,ok=ans[qi];$$(".vf-b",box).forEach(b=>{b.disabled=true;const v=b.dataset.v==="1";if(v===okv)b.classList.add("ok");else if(ans[qi]===false)b.classList.add("ko")});res.innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${ok?"Bien vu !":"Raté…"} C'est <strong>${okv?"vrai":"faux"}</strong>.</p>${c.explication?`<p class="qad-anec">${e(c.explication)}</p>`:""}`;hint.textContent=last?"Glissez pour voir votre score":"Glissez pour la suivante";arr.disabled=false;card.classList.add("vf-done")};
+    const reveal=()=>{const okv=c.vrai!==false,ok=ans[qi];$$(".vf-b",box).forEach(b=>{b.disabled=true;const v=b.dataset.v==="1";if(v===okv)b.classList.add("ok");else if(ans[qi]===false)b.classList.add("ko")});const VY=["Bien vu, très cher lecteur !","Rien ne vous échappe.","Exact, votre Lady approuve.","Parfaitement juste !"],VN=["Raté, très cher lecteur…","Hélas, non !","Votre Lady est navrée…","Que nenni !"],vv=(ok?VY:VN)[qi%4];
+     res.innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${vv} C'est <strong>${okv?"vrai":"faux"}</strong>.</p>${c.explication?`<div class="vf-mot"><p>${e(c.explication)}</p><span class="vf-sig">Lady Marketing</span></div>`:""}`;hint.textContent=last?"Glissez pour voir votre score":"Glissez pour la suivante";arr.disabled=false;card.classList.add("vf-done")};
     if(done)reveal();
     $$(".vf-b",box).forEach(b=>b.onclick=()=>{if(ans[qi]!==undefined)return;const ok=(b.dataset.v==="1")===(c.vrai!==false);ans[qi]=ok;if(ok)sc++;reveal();box.querySelector(".vf-dots").outerHTML=dots();
      try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"vraifaux",q:String(c.affirmation).slice(0,120),ok}});T.flush()}}catch(err){}});

@@ -521,3 +521,6 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 @keyframes vfIn{from{opacity:0;transform:translateX(40px) rotate(2deg)}}
 @keyframes vfInL{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}}
 @keyframes vfNudge{50%{transform:translateX(5px)}}
+.vf-mot{margin:10px 4px 0;padding:10px 14px 8px;background:#fdf3f8;border-radius:12px;border-left:3px solid #E71C7C;text-align:left}
+.vf-mot p{margin:0;font:400 13.5px/1.5 Rubik,sans-serif;color:#2D3F58}
+.vf-sig{display:block;text-align:right;margin-top:2px;font:400 22px/1.1 "Great Vibes",cursive;color:#c41568}
