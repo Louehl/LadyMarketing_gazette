@@ -1536,7 +1536,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797937423";
+const GZ_V="1797937555";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1695,7 +1695,7 @@ const R={
   init:el=>{const box=$(".vf-box",el),Q=(s.questions||[]).filter(c=>String(c.affirmation||"").trim());let qi=0,sc=0,ans=[];
    ["pointerdown","touchstart","touchmove","touchend","mousedown"].forEach(t=>box.addEventListener(t,ev=>ev.stopPropagation()));
    const dots=()=>`<div class="vf-dots">${Q.map((_,i)=>`<i class="${i===qi?"on":ans[i]===true?"y":ans[i]===false?"n":""}"></i>`).join("")}</div>`;
-   const end=()=>{const r=sc/Q.length;box.innerHTML=`<div class="qad-card vf-card vf-in"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${Q.length}</span></div><p class="qad-msg">${e(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !"))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=()=>{qi=0;sc=0;ans=[];show(1)}};
+   const end=()=>{const N=Q.length,r=sc/N;box.innerHTML=`<div class="qad-card vf-card vf-in"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${Q.length}</span></div><p class="qad-msg">${e(gzBareme(s,sc,N)||(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !")))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=()=>{qi=0;sc=0;ans=[];show(1)}};
    const go=d=>{const c=$(".vf-card",box);if(!c)return;c.style.transition="transform .3s ease,opacity .3s";c.style.transform=`translateX(${d<0?-120:120}%) rotate(${d<0?-8:8}deg)`;c.style.opacity="0";setTimeout(()=>{qi+=d<0?1:-1;if(qi>=Q.length)end();else show(d<0?1:-1)},RED?0:260)};
    const show=dir=>{if(!Q.length){box.innerHTML=`<p class="qad-empty">Ajoutez une affirmation pour lancer le jeu.</p>`;return}
     const c=Q[qi],done=ans[qi]!==undefined,last=qi===Q.length-1;
@@ -1715,7 +1715,7 @@ const R={
   init:el=>{const box=$(".qad-box",el),Q=(s.citations||[]).filter(c=>String(c.phrase||"").trim()&&String(c.reponse||"").trim());let order=[],qi=0,sc=0;
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
    const show=()=>{if(!Q.length){box.innerHTML=`<p class="qad-empty">Ajoutez une phrase et sa réponse pour lancer le jeu.</p>`;return}
-    if(qi>=order.length){const r=sc/order.length;box.innerHTML=`<div class="qad-card qad-end"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${order.length}</span></div><p class="qad-msg">${e(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !"))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=start;return}
+    if(qi>=order.length){const N=order.length,r=sc/N;box.innerHTML=`<div class="qad-card qad-end"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${order.length}</span></div><p class="qad-msg">${e(gzBareme(s,sc,N)||(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !")))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=start;return}
     const c=Q[order[qi]],good=String(c.reponse).trim(),seen=new Set([good.toLowerCase()]),pick=[good],addN=n=>{n=String(n||"").trim();if(n&&!seen.has(n.toLowerCase())&&pick.length<5){seen.add(n.toLowerCase());pick.push(n)}};
     String(c.autres||"").split(",").forEach(addN);if(pick.length<4)shuffle(Q.map(x=>x.reponse)).forEach(n=>{if(pick.length<4)addN(n)});
     const opts=shuffle(pick);
@@ -1971,6 +1971,7 @@ if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||
 function lvBuild(){pages=[];starts.length=0;
  LV.pages.forEach((p,i)=>{const el=mk(lvPageHTML(p),"lv-pc");const inits=lvFillBlocs(el,p,true);pages.push({el,lv:1,init:inits.length?(()=>inits.forEach(f=>f())):null})})}
 /*/LV-CORE*/
+function gzBareme(s,sc,n){const B=(s.bareme||[]).filter(b=>b&&String(b.message||"").trim());if(!B.length||!n)return "";const M=Math.max(...B.map(b=>+b.a||0))||n;const v=Math.round(sc*M/n);const t=B.find(b=>v>=(+b.de||0)&&v<=(+b.a||0));return t?t.message:""}
 function build(){if(LV){lvBuild();return}const meas=$("#meas"),slot=meas.firstElementChild;let P_cur=null;
 function P_cont(first){let cur=first;const p=P_cur;
   for(let g=0;g<10;g++){slot.textContent="";slot.appendChild(cur.el);const fl=cur.el.querySelector(".flow");if(!fl)break;
