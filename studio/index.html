@@ -1823,6 +1823,10 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .vf-mot{margin:10px 4px 0;padding:10px 14px 8px;background:#fdf3f8;border-radius:12px;border-left:3px solid #E71C7C;text-align:left}
 .vf-mot p{margin:0;font:400 13.5px/1.5 Rubik,sans-serif;color:#2D3F58}
 .vf-sig{display:block;text-align:right;margin-top:2px;font:400 22px/1.1 "Great Vibes",cursive;color:#c41568}
+/* Fond romantique rose poudré derrière le livre */
+.lv-anc #stage{background:var(--tx-fond) center/cover no-repeat,#e8c4c0!important}
+.lv-anc #stage::before{display:none!important}
+@media (max-width:700px){.lv-anc #stage{background:var(--tx-fond) 50% 100%/auto 113% no-repeat,#e8c4c0!important}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2309,7 +2313,7 @@ document.body.style.setProperty("--fr-ovale",`url("${srcOf("visuels/cadres/cadre
 document.body.style.setProperty("--fr-noeud",`url("${srcOf("visuels/cadres/noeud.webp")}")`);document.body.style.setProperty("--fr-rose",`url("${srcOf("visuels/cadres/rose-medaillon.webp")}")`);
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
+const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-fond",`url("${srcOf("visuels/livre/fond-rose.webp")}")`);bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
 if(!LV&&!D.__canvas&&!D.__map&&!document.body.classList.contains("hb-gz")&&(((D.livre||{}).support)||"ancien")==="ancien"){document.body.classList.add("lv-on","lv-blk");lvAnc()}
 if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien")lvAnc();if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
@@ -3299,7 +3303,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797938151";
+const STUDIO_V="1797938554";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
