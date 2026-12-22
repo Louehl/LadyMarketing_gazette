@@ -1346,6 +1346,12 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .bd-conf i{animation-timing-function:cubic-bezier(.35,.15,.65,1)!important}
 @keyframes bdConf{0%{opacity:1;transform:translate(0,0) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(var(--x),280px) rotate(var(--r))}}
 .bd-conf{inset:-10px -10px -220px!important}
+/* anniversaires : animation sobre (fondu en cascade, sans confettis ni rebond) */
+.bd-conf{display:none!important}
+.reveal .bdw .bd,.lv-play .bdw .bd{animation:bdFade .7s ease calc(.3s + var(--i,0)*.18s) both!important}
+.reveal .bdw .bd-ic,.lv-play .bdw .bd-ic{animation:none!important}
+.bdw .bd:hover .bd-ic{animation:none}
+@keyframes bdFade{from{opacity:0;transform:translateY(6px)}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1403,7 +1409,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797928890";
+const GZ_V="1797928958";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1565,7 +1571,7 @@ const R={
  potin:s=>[{html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="sticker"><div class="blur">${paras(s.texte,"texte")}</div></div><div class="grow"></div><button class="btn w rev" type="button" style="align-self:center">${e(s.bouton||"Lire le potin")}</button>`,
   init:el=>{$(".rev",el).onclick=ev=>{el.classList.add("unblur");ev.target.style.visibility="hidden"}}}],
  anniversaires:s=>[{auto:1,html:`<div class="bdw">${kick(s)}${h2(s)}<div class="bdl">${(s.personnes||[]).map((b,i)=>`<div class="bd" style="--i:${i}"><span class="bd-ic" aria-hidden="true">${["🎈","🎂","🎁","🥂"][i%4]}</span><span class="bd-n">${e(b.nom)}</span><b class="bd-d">${e(b.date)}</b></div>`).join("")}</div>${paras(s.texte,"texte")}<div class="bd-conf" aria-hidden="true"></div></div>`,
-  init:el=>{if(RED)return;const box=el.querySelector(".bd-conf");if(!box)return;const C=["#E71C7C","#f6b6d1","#d9b25c","#2D3F58","#9ad0c2","#ffd27a"];let h="";for(let k=0;k<56;k++){const w=6+Math.random()*6;h+=`<i style="left:${Math.random()*100}%;width:${w}px;height:${w*1.6}px;background:${C[k%C.length]};animation-delay:${(.9+Math.random()*1.1).toFixed(2)}s;animation-duration:${(2.6+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*60-30)}px;border-radius:${k%3?1:50}px"></i>`}box.innerHTML=h;setTimeout(()=>{box.innerHTML=""},6500)}}],
+  init:el=>{return;const box=el.querySelector(".bd-conf");if(!box)return;const C=["#E71C7C","#f6b6d1","#d9b25c","#2D3F58","#9ad0c2","#ffd27a"];let h="";for(let k=0;k<56;k++){const w=6+Math.random()*6;h+=`<i style="left:${Math.random()*100}%;width:${w}px;height:${w*1.6}px;background:${C[k%C.length]};animation-delay:${(.9+Math.random()*1.1).toFixed(2)}s;animation-duration:${(2.6+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*60-30)}px;border-radius:${k%3?1:50}px"></i>`}box.innerHTML=h;setTimeout(()=>{box.innerHTML=""},6500)}}],
  voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y" aria-label="${e(s.annee||"")}">${yearMorph(String(s.annee||""))}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte,"texte")}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
   init:el=>{const c=el.querySelector(".fw");if(!c)return;fireworks(c,el)}}],
  fin:s=>[{html:`${kick(s)}<div class="grow"></div>${h2(s)}${paras(s.texte,"texte")}${s.signature?`<p class="sig">${e(s.signature)}</p>`:""}<div class="grow"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn again" type="button">Revoir la gazette</button><button class="btn w shut" type="button">Refermer l'enveloppe</button></div>`,

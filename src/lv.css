@@ -388,3 +388,9 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .bd-conf i{animation-timing-function:cubic-bezier(.35,.15,.65,1)!important}
 @keyframes bdConf{0%{opacity:1;transform:translate(0,0) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(var(--x),280px) rotate(var(--r))}}
 .bd-conf{inset:-10px -10px -220px!important}
+/* anniversaires : animation sobre (fondu en cascade, sans confettis ni rebond) */
+.bd-conf{display:none!important}
+.reveal .bdw .bd,.lv-play .bdw .bd{animation:bdFade .7s ease calc(.3s + var(--i,0)*.18s) both!important}
+.reveal .bdw .bd-ic,.lv-play .bdw .bd-ic{animation:none!important}
+.bdw .bd:hover .bd-ic{animation:none}
+@keyframes bdFade{from{opacity:0;transform:translateY(6px)}}
