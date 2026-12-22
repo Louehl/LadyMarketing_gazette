@@ -528,3 +528,24 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc #stage{background:var(--tx-fond) center/cover no-repeat,#e8c4c0!important}
 .lv-anc #stage::before{display:none!important}
 @media (max-width:700px){.lv-anc #stage{background:var(--tx-fond) 50% 100%/auto 113% no-repeat,#e8c4c0!important}}
+/* ===== Horoscope · DA Lady Marketing ===== */
+.hz{display:flex;flex-direction:column;gap:6px}
+.hz h2{font:400 42px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;letter-spacing:0!important;margin:0!important}
+.hz-c{margin:0 0 4px;font:400 13px/1.4 Rubik,sans-serif;color:#6b7484}
+.hz-st{position:relative}
+.hz-g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;transition:opacity .3s,transform .3s}
+.hz-g.hz-hide{opacity:0;transform:scale(.96);pointer-events:none}
+.hz-g button{border:0;background:none;padding:0;cursor:pointer;transition:transform .2s ease,filter .2s}
+.hz-g button img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(120,60,40,.18))}
+.hz-g button:hover{transform:translateY(-3px) scale(1.04)}
+.hz-g button:hover img{filter:drop-shadow(0 8px 12px rgba(231,28,124,.28))}
+.reveal .hz-g button,.lv-play .hz-g button{animation:hzIn .5s ease both;animation-delay:calc(var(--i)*45ms)}
+.hz-out{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hz-out[hidden]{display:none}
+.hz-card{width:100%;max-height:100%;overflow:auto;background:#fff;border:1.5px solid #f6cfe0;border-radius:18px;padding:12px 16px 12px;box-shadow:0 14px 28px -20px rgba(176,21,98,.5);text-align:center;animation:qadPop .35s ease}
+.hz-big{width:42%;max-width:150px;height:auto;display:block;margin:0 auto 6px}
+.hz-txt{margin:0;font:400 14px/1.55 Rubik,sans-serif;color:#2D3F58;text-align:left}
+.hz-card .vf-sig{margin:2px 0 4px}
+.hz-back{border:0;border-radius:99px;background:#2D3F58;color:#fff;font:400 12.5px/1 Rubik,sans-serif;padding:9px 16px;cursor:pointer}
+.hz-back:hover{background:#E71C7C}
+@keyframes hzIn{from{opacity:0;transform:translateY(8px) scale(.94)}}

@@ -1827,6 +1827,27 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc #stage{background:var(--tx-fond) center/cover no-repeat,#e8c4c0!important}
 .lv-anc #stage::before{display:none!important}
 @media (max-width:700px){.lv-anc #stage{background:var(--tx-fond) 50% 100%/auto 113% no-repeat,#e8c4c0!important}}
+/* ===== Horoscope · DA Lady Marketing ===== */
+.hz{display:flex;flex-direction:column;gap:6px}
+.hz h2{font:400 42px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;letter-spacing:0!important;margin:0!important}
+.hz-c{margin:0 0 4px;font:400 13px/1.4 Rubik,sans-serif;color:#6b7484}
+.hz-st{position:relative}
+.hz-g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;transition:opacity .3s,transform .3s}
+.hz-g.hz-hide{opacity:0;transform:scale(.96);pointer-events:none}
+.hz-g button{border:0;background:none;padding:0;cursor:pointer;transition:transform .2s ease,filter .2s}
+.hz-g button img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(120,60,40,.18))}
+.hz-g button:hover{transform:translateY(-3px) scale(1.04)}
+.hz-g button:hover img{filter:drop-shadow(0 8px 12px rgba(231,28,124,.28))}
+.reveal .hz-g button,.lv-play .hz-g button{animation:hzIn .5s ease both;animation-delay:calc(var(--i)*45ms)}
+.hz-out{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hz-out[hidden]{display:none}
+.hz-card{width:100%;max-height:100%;overflow:auto;background:#fff;border:1.5px solid #f6cfe0;border-radius:18px;padding:12px 16px 12px;box-shadow:0 14px 28px -20px rgba(176,21,98,.5);text-align:center;animation:qadPop .35s ease}
+.hz-big{width:42%;max-width:150px;height:auto;display:block;margin:0 auto 6px}
+.hz-txt{margin:0;font:400 14px/1.55 Rubik,sans-serif;color:#2D3F58;text-align:left}
+.hz-card .vf-sig{margin:2px 0 4px}
+.hz-back{border:0;border-radius:99px;background:#2D3F58;color:#fff;font:400 12.5px/1 Rubik,sans-serif;padding:9px 16px;cursor:pointer}
+.hz-back:hover{background:#E71C7C}
+@keyframes hzIn{from{opacity:0;transform:translateY(8px) scale(.94)}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2036,9 +2057,12 @@ const R={
     if(i>=Q.length){const k=t.indexOf(Math.max(...t)),p=P[k]||{};box.innerHTML=`<p class="small" style="text-align:center">Vous êtes…</p><div class="q" style="font-size:24px;color:#E71C7C">${e(p.nom)}</div><p style="text-align:center">${e(p.description)}</p><div style="text-align:center;margin-top:10px"><button class="btn" type="button">Refaire le test</button></div>`;$(".btn",box).onclick=()=>{i=0;t=[0,0,0,0];show()};return}
     const q=Q[i];box.innerHTML=`<div class="bar2"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${e(q.question)}</div>${[q.a,q.b,q.c,q.d].map((r,k)=>r?`<button class="opt" data-k="${k}" type="button">${e(r)}</button>`:"").join("")}`;
     $$(".opt",box).forEach(b=>b.onclick=()=>{t[+b.dataset.k]++;i++;show()})};show()}}],
- horoscope:s=>{const Z=[["♈","Bélier"],["♉","Taureau"],["♊","Gémeaux"],["♋","Cancer"],["♌","Lion"],["♍","Vierge"],["♎","Balance"],["♏","Scorpion"],["♐","Sagittaire"],["♑","Capricorne"],["♒","Verseau"],["♓","Poissons"]],T=s.signes||[];
-  return[{html:`${kick(s)}${h2(s)}${s.consigne?`<p class="small">${e(s.consigne)}</p>`:""}<div class="zod">${Z.map((z,i)=>`<button data-i="${i}" type="button"><b>${z[0]}</b>${z[1]}</button>`).join("")}</div><div class="out" style="min-height:96px"></div>`,
-  init:el=>$$(".zod button",el).forEach(b=>b.onclick=()=>{$$(".zod button",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i;$(".out",el).innerHTML=`<div class="sticker" style="animation:in .3s"><h3>${Z[i][0]} ${Z[i][1]}</h3><p>${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p></div>`})}]},
+ horoscope:s=>{const Z=[["belier","Bélier"],["taureau","Taureau"],["gemeaux","Gémeaux"],["cancer","Cancer"],["lion","Lion"],["vierge","Vierge"],["balance","Balance"],["scorpion","Scorpion"],["sagittaire","Sagittaire"],["capricorne","Capricorne"],["verseau","Verseau"],["poissons","Poissons"]],T=s.signes||[],im=k=>srcOf("visuels/zodiaque/"+k+".webp");
+  return[{html:`<div class="hz">${kick(s)}${h2(s)}${s.consigne?`<p class="hz-c">${e(s.consigne)}</p>`:""}<div class="hz-st"><div class="hz-g">${Z.map((z,i)=>`<button data-i="${i}" type="button" style="--i:${i}" aria-label="${z[1]}"><img src="${im(z[0])}" alt="" loading="lazy" draggable="false"></button>`).join("")}</div><div class="hz-out" hidden></div></div></div>`,
+  init:el=>{const g=$(".hz-g",el),o=$(".hz-out",el);["pointerdown","touchstart"].forEach(t=>el.querySelector(".hz-st").addEventListener(t,ev=>ev.stopPropagation()));
+   const close=()=>{o.hidden=true;g.classList.remove("hz-hide")};
+   $$(".hz-g button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,z=Z[i];o.innerHTML=`<div class="hz-card"><img class="hz-big" src="${im(z[0])}" alt="${z[1]}"><p class="hz-txt">${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p><span class="vf-sig">Lady Marketing</span><button class="hz-back" type="button">← Tous les signes</button></div>`;g.classList.add("hz-hide");o.hidden=false;$(".hz-back",o).onclick=close;
+    try{const Tt=window.__gzT;if(Tt){Tt.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"horoscope",q:z[1]}});Tt.flush()}}catch(err){}})}}]},
  vraifaux:s=>[{html:`<div class="vf">${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="vf-box"></div></div>`,
   init:el=>{const box=$(".vf-box",el),Q=(s.questions||[]).filter(c=>String(c.affirmation||"").trim());let qi=0,sc=0,ans=[];
    ["pointerdown","touchstart","touchmove","touchend","mousedown"].forEach(t=>box.addEventListener(t,ev=>ev.stopPropagation()));
@@ -3303,7 +3327,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797938554";
+const STUDIO_V="1797938956";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
