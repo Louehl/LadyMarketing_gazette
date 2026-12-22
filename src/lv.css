@@ -563,3 +563,4 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc .book.single .bk-camee{display:none!important}
 /* Contenu des pages recentré à l'intérieur de l'encadrement doré */
 .lv-anc .book:not(.lvEdBook) .lv-pg{scale:.82;transform-origin:50% 50%}
+.lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.82;transform-origin:50% 50%}
