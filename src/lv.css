@@ -429,3 +429,9 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .mm-sl .row{font-size:13.5px!important}
 .mm-sl .rx{font-size:14.5px!important}
 .mm-bub{font-size:26px}
+/* quand un bloc est réduit, ses textes compensent pour rester lisibles */
+.lv-bloc-in .mm-cap{font-size:calc(17px / max(var(--bz,1),.6))!important}
+.lv-bloc-in .mm-sl .row{font-size:calc(13.5px / max(var(--bz,1),.55))!important}
+.lv-bloc-in .mm-sl .rx{font-size:calc(14.5px / max(var(--bz,1),.55))!important}
+.lv-bloc-in .mmw .kick{font-size:calc(13px / max(var(--bz,1),.55))!important}
+.lv-bloc-in .mm-bub{font-size:calc(26px / max(var(--bz,1),.7))}
