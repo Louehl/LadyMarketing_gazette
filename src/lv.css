@@ -716,3 +716,9 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lvTesting #lvOv{display:none!important}
 .lvTesting .lvPw{cursor:default!important;outline:3px solid rgba(231,28,124,.35);outline-offset:4px}
 .lvb[data-a="test"].on{background:#E71C7C!important;color:#fff!important;border-color:#E71C7C!important}
+/* Meme dézoomé : image entière centrée, fond flouté de la même photo */
+.mmw .meme{position:relative}
+.mm-blur{position:absolute;inset:-12px;background:center/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.85}
+.mmw .meme img.mm-out{position:relative;object-fit:contain!important;object-position:50% 50%!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+@keyframes mysArrive{0%,100%{box-shadow:0 0 0 0 rgba(231,28,124,0)}40%{box-shadow:0 0 0 10px rgba(231,28,124,.25)}}
+.mys-arrive{animation:mysArrive 1.2s ease 2;border-radius:16px}
