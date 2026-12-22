@@ -561,3 +561,5 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .hb-gz .bk-camee,.hb-gz .bk-cachet,#meas .bk-camee,#meas .bk-cachet{display:none!important}
 @media (min-width:701px){.lv-anc #stage{background:var(--tx-fond2) center/cover no-repeat,#e8c4c0!important}}
 .lv-anc .book.single .bk-camee{display:none!important}
+/* Contenu des pages recentré à l'intérieur de l'encadrement doré */
+.lv-anc .book:not(.lvEdBook) .lv-pg{scale:.82;transform-origin:50% 50%}
