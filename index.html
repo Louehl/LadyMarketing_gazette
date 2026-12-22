@@ -1494,7 +1494,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797935337";
+const GZ_V="1797935825";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1654,7 +1654,9 @@ const R={
    const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
    const show=()=>{if(!Q.length){box.innerHTML=`<p class="qad-empty">Ajoutez une phrase et sa réponse pour lancer le jeu.</p>`;return}
     if(qi>=order.length){const r=sc/order.length;box.innerHTML=`<div class="qad-card qad-end"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${order.length}</span></div><p class="qad-msg">${e(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !"))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=start;return}
-    const c=Q[order[qi]],opts=shuffle([String(c.reponse).trim(),...String(c.autres||"").split(",").map(x=>x.trim()).filter(x=>x&&x.toLowerCase()!==String(c.reponse).trim().toLowerCase())].slice(0,5));
+    const c=Q[order[qi]],good=String(c.reponse).trim(),seen=new Set([good.toLowerCase()]),pick=[good],addN=n=>{n=String(n||"").trim();if(n&&!seen.has(n.toLowerCase())&&pick.length<5){seen.add(n.toLowerCase());pick.push(n)}};
+    String(c.autres||"").split(",").forEach(addN);if(pick.length<4)shuffle(Q.map(x=>x.reponse)).forEach(n=>{if(pick.length<4)addN(n)});
+    const opts=shuffle(pick);
     box.innerHTML=`<div class="qad-card"><p class="qad-lbl">Citation ${qi+1} / ${order.length}</p><blockquote class="qad-q"><span class="qad-m">“</span>${e(c.phrase)}<span class="qad-m">”</span></blockquote><p class="qad-ask">Qui a dit ça ?</p><div class="qad-opts">${opts.map((o,i)=>`<button class="qad-o" data-i="${i}" type="button">${e(o)}</button>`).join("")}</div><div class="qad-res"></div></div>`;
     $$(".qad-o",box).forEach(b=>b.onclick=()=>{const pick=opts[+b.dataset.i],ok=pick.toLowerCase()===String(c.reponse).trim().toLowerCase();if(ok)sc++;
      $$(".qad-o",box).forEach((x,i)=>{x.disabled=true;if(opts[i].toLowerCase()===String(c.reponse).trim().toLowerCase())x.classList.add("ok");else if(x===b)x.classList.add("ko")});
@@ -2122,7 +2124,7 @@ function bindCanvas(){const pw=q("#lvPw");if(!pw)return;
  pw.addEventListener("pointerdown",down);
  pw.addEventListener("dblclick",ev=>{const e=(document.elementsFromPoint(ev.clientX,ev.clientY).find(n=>n.closest&&n.closest("#lvPc .lv-e"))||{closest:()=>null}).closest(".lv-e");if(!e)return;const x=byId(e.dataset.id);if(!x)return;const pim=cropImg(x),pr=pim&&pim.getBoundingClientRect(),onPhoto=!!pr&&ev.clientX>=pr.left&&ev.clientX<=pr.right&&ev.clientY>=pr.top&&ev.clientY<=pr.bottom;if(canCrop(x)&&(x.t==="image"||onPhoto)){select(x.id);startCrop(x.id);return}if(x.t==="texte")startEdit(x.id,ev);else if(x.t==="bloc"){openBlocForm()}else if(x.t==="image"){pickImage(x.id)}else if(x.t==="picto"){pickFor=x.id;setTab("pictos")}})}
 function down(ev){if(ev.button!==0)return;closePop();const h=ev.target.closest("[data-h]");
- if(cropId&&!h){const cx=byId(cropId),cd=dom(cropId);if(cx&&cd&&cd.contains(ev.target)){ev.preventDefault();const o=cx.t==="bloc"?cx.story:cx;snap();op={k:"crop",p0:pt(ev),px0:o.px??50,py0:o.py??(cx.t==="bloc"?28:50),moved:false};if(cx.t==="bloc"&&(+o.iz||1)<1.3){o.iz=1.3;cropApply(cx)}capture(ev);return}endCrop()}
+ if(cropId&&!h){const cx=byId(cropId),cd=dom(cropId);if(cx&&cd&&cd.contains(ev.target)){ev.preventDefault();const o=cx.t==="bloc"?cx.story:cx;snap();op={k:"crop",p0:pt(ev),px0:o.px??50,py0:o.py??(cx.t==="bloc"?28:50),moved:false};capture(ev);return}endCrop()}
  if(editing){const ed=dom(editing);if(ed&&ed.contains(ev.target))return;endEdit()}
  const p0=pt(ev);
  if(h){const x=SEL();if(!x)return;ev.preventDefault();snap();op={k:h.dataset.h,x0:clone(x),p0,moved:false};
@@ -2308,7 +2310,7 @@ function blocFormHTML(){const x=SEL();if(!x||x.t!=="bloc")return"";const st=x.st
   if(t==="picto")return `<label class="lvF"><span>${e(l)}</span><select class="lvIn" data-p="${p}"><option value="">Automatique / aucun</option>${pictoKeys().map(a=>`<option value="${e(a)}"${v===a?" selected":""}>${e(NAMES[a]||a)}</option>`).join("")}</select></label>`;
   if(t==="image")return `<div class="lvF"><span>${e(l)}</span><div class="lvImgF">${v?`<img src="${e(lvUrl(v))}" alt="">`:""}<button type="button" class="lvb sm" data-img="${p}">⬆ ${v?"Changer":"Choisir"} la photo</button>${v?`<button type="button" class="lvb sm" data-imgx="${p}">Retirer</button>`:""}</div></div>`;
   if(t==="signs"){const arr=Array.isArray(v)?v:[];return `<div class="lvF"><span>${e(l)}</span>${SIGNS.map((n,i)=>`<label class="lvF"><span>${n}</span><textarea data-p="${p}.${i}" rows="2">${e(arr[i]||"")}</textarea></label>`).join("")}</div>`}
-  if(t==="list"){const arr=Array.isArray(v)?v:[],O=f.o||{};return `<div class="lvF"><span>${e(l)}</span>${arr.map((it,i)=>`<div class="lvLi"><div class="lvLiH"><b>${e(O.item||"Élément")} ${i+1}</b>${O.fixed?"":`<button type="button" class="lvb sm" data-del="${p}.${i}">Supprimer</button>`}</div>${(O.f||[]).map(sf=>fld(sf,it,`${p}.${i}.`)).join("")}</div>`).join("")}${O.fixed?"":`<button type="button" class="lvb sm" data-addl="${p}">＋ Ajouter</button>`}</div>`}
+  if(t==="list"){const arr=Array.isArray(v)?v:[],O=f.o||{};return `<div class="lvF"><span>${e(l)}</span>${arr.map((it,i)=>`<div class="lvLi"><div class="lvLiH"><b>${e(O.item||"Élément")} ${i+1}</b>${O.fixed?"":`<button type="button" class="lvb sm" data-del="${p}.${i}">Supprimer</button>`}</div>${(O.f||[]).map(sf=>fld(sf,it,`${p}.${i}.`)).join("")}</div>`).join("")}${O.fixed?"":`<button type="button" class="lvb sm" data-addl="${p}">＋ Ajouter ${O.item==="Citation"?"une citation":(O.item?"("+e(O.item)+")":"")}</button>`}</div>`}
   return `<label class="lvF"><span>${e(l)}</span><input class="lvIn" data-p="${p}" value="${e(v)}"></label>`};
  return `<button type="button" class="lvb sm" id="lvBfX">← Retour</button><h3>${BICO[st.type]||""} ${e(BNOM[st.type]||(BLOCS[st.type]||{}).n||"Bloc")}</h3><p class="lvHint">Les changements s’affichent tout de suite sur la page.</p>${F.map(f=>fld(f,st,"")).join("")}`}
 const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
@@ -2368,7 +2370,7 @@ function bindCtx(){const c=q("#lvCtx"),x=SEL();
  c.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>act(()=>{x.fit=b.dataset.fit}));
  c.querySelectorAll("[data-pop]").forEach(b=>b.onmousedown=ev=>{ev.preventDefault();colorPop(b,b.dataset.pop)});
  c.querySelectorAll("[data-anim]").forEach(b=>b.onclick=()=>animPop(b));
- c.querySelectorAll("[data-mm]").forEach(r=>{r.addEventListener("pointerdown",()=>snap(),{once:true});r.oninput=()=>{const k=r.dataset.mm,st=x.story;st[k]=k==="iz"?+r.value/100:+r.value;if(k!=="iz"&&(+st.iz||1)<1.3){st.iz=1.3;const zi=q('#lvCtx [data-mm="iz"]');if(zi)zi.value=130}const im=dom(x.id)&&dom(x.id).querySelector(".meme img");if(im){const px=st.px??50,py=st.py??28,iz=+st.iz||1;im.style.objectPosition=`${px}% ${py}%`;im.style.transform=iz>1?`scale(${iz})`:"";im.style.transformOrigin=`${px}% ${py}%`}};r.onchange=()=>changed()});
+ c.querySelectorAll("[data-mm]").forEach(r=>{r.addEventListener("pointerdown",()=>snap(),{once:true});r.oninput=()=>{const k=r.dataset.mm,st=x.story;st[k]=k==="iz"?+r.value/100:+r.value;const im=dom(x.id)&&dom(x.id).querySelector(".meme img");if(im){const px=st.px??50,py=st.py??28,iz=+st.iz||1;im.style.objectPosition=`${px}% ${py}%`;im.style.transform=iz>1?`scale(${iz})`:"";im.style.transformOrigin=`${px}% ${py}%`}};r.onchange=()=>changed()});
  c.querySelectorAll("[data-bz]").forEach(r=>{r.addEventListener("pointerdown",()=>snap(),{once:true});r.oninput=()=>{x.z=+r.value/100;const v=q("#lvBzV");if(v)v.textContent=r.value+" %";live(x);drawSel()};r.onchange=()=>changed()})}
 let playT;function playPage(){const pc=q("#lvPc");if(!pc)return;if(editing)endEdit();pc.classList.remove("lv-play");void pc.offsetWidth;pc.classList.add("lv-play");lvCount(pc);const mx=Math.max(1,...P().els.map(o=>(+o.ad||0)+(LVSPD[o.av]||.8)*2+(o.lp?3:0)));clearTimeout(playT);playT=setTimeout(()=>pc.classList.remove("lv-play"),mx*1000+400)}
 function animPop(btn){const x=SEL();if(!x)return;const pop=q("#lvPop");const r=btn.getBoundingClientRect();
