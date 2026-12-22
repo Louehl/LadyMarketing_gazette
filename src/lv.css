@@ -657,3 +657,6 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .vx-mo.vx-replay .vx-new{animation:yIn 1.2s cubic-bezier(.2,1.5,.35,1) .7s both!important}
 .vx-mo.vx-replay .vx-spk i{animation:spk 1.1s ease-out .75s both!important}
 .vx .vx-spk i{width:9px!important;height:9px!important;box-shadow:0 0 8px 2px rgba(246,216,140,.8)}
+/* Meme : cadre photo toujours identique (carré), quelle que soit l'image */
+.mmw .meme{aspect-ratio:1/1!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+.mmw .meme img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
