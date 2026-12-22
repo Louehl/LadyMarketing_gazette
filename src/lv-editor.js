@@ -135,7 +135,7 @@ function move(ev){if(!op)return;const x=SEL();if(!x)return;const p=pt(ev),dx=p.x
   const cx=o.x+o.w/2+sr.x,cy=o.y+(o.h||0)/2+sr.y;x.x=Math.round(cx-x.w/2);if(!AUTO(x.t))x.y=Math.round(cy-x.h/2);else x.y=Math.round(cy-(o.h||0)/2)}
  live(x);drawSel(G)}
 function live(x){const d=dom(x.id);if(!d)return;d.style.left=x.x+"px";d.style.top=x.y+"px";d.style.width=x.w+"px";if(!AUTO(x.t))d.style.height=x.h+"px";
- d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";const bi=d.querySelector(".lv-bloc-in");if(bi){bi.style.zoom=x.z||1;bi.style.setProperty("--bz",x.z||1)}if(AUTO(x.t))x.h=d.offsetHeight}
+ d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";const bi=d.querySelector(".lv-bloc-in");if(bi){bi.style.zoom=x.z||1;bi.style.setProperty("--bz",x.z||1);bi.classList.toggle("lv-sm",(x.z||1)<.8)}if(AUTO(x.t))x.h=d.offsetHeight}
 function end(){if(!op)return;const moved=op.moved;op=null;if(moved){q("#lvSave").textContent="";changed()}else{U.pop();btns();drawSel()}}
 /* ---------- édition du texte ---------- */
 function startEdit(id,ev){const x=byId(id);if(!x||x.t!=="texte")return;select(id);snap();editing=id;const d=dom(id);const tx=d.querySelector(".lv-tx");

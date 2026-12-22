@@ -1393,6 +1393,18 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-bloc-in .mm-sl .rx{font-size:calc(14.5px / max(var(--bz,1),.55))!important}
 .lv-bloc-in .mmw .kick{font-size:calc(13px / max(var(--bz,1),.55))!important}
 .lv-bloc-in .mm-bub{font-size:calc(26px / max(var(--bz,1),.7))}
+/* meme en petit format : la photo et la légende d'abord */
+.lv-sm .mmw{gap:8px}
+.lv-sm .mmw .kick{display:none!important}
+.lv-sm .mmw .meme{min-height:0!important;border-radius:12px}
+.lv-sm .mmw .meme img{height:auto!important;max-height:none}
+.lv-sm .mm-cap{margin:0!important}
+.lv-sm .mm-sl{padding:26px 12px 10px!important;border-radius:14px}
+.lv-sm .mm-sl .row{margin-top:8px}
+.lv-sm .mm-sl .rx{display:none}
+.lv-sm .mm-sl.on .rx{display:block}
+.lv-sm .mmw .meme{aspect-ratio:1/1;flex:none!important}
+.lv-sm .mmw .meme img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 28%}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1450,7 +1462,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797929532";
+const GZ_V="1797929623";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1819,7 +1831,7 @@ function lvInner(x,o){const t=x.t;
   return `<div class="lv-tx lv-sig al-${al}" style="font-size:${lvNum(x.s,18,4,200)}px;text-align:${al};color:${lvCss(x.c2||"#2D3F58")}">${fo.trim()?`<div class="lv-sig-f">${e(fo)}</div>`:""}<div class="lv-sig-n" style="color:${c};font-family:${F[1]}"><span>${e(x.nm||"Lady Marketing")}</span>${di}</div><svg class="lv-sig-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C40 2 70 13 100 7S160 1 196 6" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" pathLength="1"/></svg></div>`}
  if(t==="chiffre"){const F=LVFONTS[x.f]||LVFONTS.playfair,al=["left","right"].includes(x.al)?x.al:"center";const v=String(x.v??"0");
   return `<div class="lv-tx lv-ch" style="font-size:${lvNum(x.s,44,8,300)}px;text-align:${al}"><div class="lv-ch-n" style="font-family:${F[1]};color:${lvCss(x.c||"#E71C7C")}">${x.pre?`<span class="lv-ch-a">${e(x.pre)}</span>`:""}<span class="lv-ch-v" data-v="${e(v)}">${e(v)}</span>${x.suf?`<span class="lv-ch-a">${e(x.suf)}</span>`:""}</div>${String(x.lg||"").trim()?`<div class="lv-ch-l" style="color:${lvCss(x.c2||"#2D3F58")}">${e(x.lg)}</div>`:""}</div>`}
- if(t==="bloc"){const z=lvNum(x.z,1,.25,2);return `<div class="lv-bloc-in"${z!==1?` style="zoom:${z};--bz:${z}"`:""}></div>`}
+ if(t==="bloc"){const z=lvNum(x.z,1,.25,2);return `<div class="lv-bloc-in${z<.8?" lv-sm":""}"${z!==1?` style="zoom:${z};--bz:${z}"`:""}></div>`}
  return ""}
 function lvEl(x,o){const t=x.t,auto=t==="texte"||t==="bloc"||t==="signature"||t==="chiffre";const an=LVAN[x.an]?x.an:"",lp=LVLOOP[x.lp]?x.lp:"";const dur=LVSPD[x.av]||LVSPD.normal,del=lvNum(x.ad,0,0,30);
  return `<div class="lv-e lv-${t}${an?" lv-an lv-an-"+an:""}${lp?" lv-lp lv-lp-"+lp:""}" data-id="${String(x.id).replace(/[^\w-]/g,"")}" style="${an||lp?`--ad:${del}s;--av:${dur}s;`:""}left:${lvNum(x.x,0,-2000,2000)}px;top:${lvNum(x.y,0,-2000,2000)}px;width:${lvNum(x.w,100,4,3000)}px;${auto?"":`height:${lvNum(x.h,100,1,3000)}px;`}"><div class="lv-r" style="${x.r?`transform:rotate(${lvNum(x.r,0,-360,360)}deg);`:""}${x.o!==undefined&&x.o!==""&&+x.o<100?`opacity:${lvNum(x.o,100,0,100)/100};`:""}${lvShadow(x)}">${lvInner(x,o)}</div></div>`}
@@ -2094,7 +2106,7 @@ function move(ev){if(!op)return;const x=SEL();if(!x)return;const p=pt(ev),dx=p.x
   const cx=o.x+o.w/2+sr.x,cy=o.y+(o.h||0)/2+sr.y;x.x=Math.round(cx-x.w/2);if(!AUTO(x.t))x.y=Math.round(cy-x.h/2);else x.y=Math.round(cy-(o.h||0)/2)}
  live(x);drawSel(G)}
 function live(x){const d=dom(x.id);if(!d)return;d.style.left=x.x+"px";d.style.top=x.y+"px";d.style.width=x.w+"px";if(!AUTO(x.t))d.style.height=x.h+"px";
- d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";const bi=d.querySelector(".lv-bloc-in");if(bi){bi.style.zoom=x.z||1;bi.style.setProperty("--bz",x.z||1)}if(AUTO(x.t))x.h=d.offsetHeight}
+ d.firstElementChild.style.transform=x.r?`rotate(${x.r}deg)`:"";const tx=d.querySelector(".lv-tx");if(tx)tx.style.fontSize=x.s+"px";const bi=d.querySelector(".lv-bloc-in");if(bi){bi.style.zoom=x.z||1;bi.style.setProperty("--bz",x.z||1);bi.classList.toggle("lv-sm",(x.z||1)<.8)}if(AUTO(x.t))x.h=d.offsetHeight}
 function end(){if(!op)return;const moved=op.moved;op=null;if(moved){q("#lvSave").textContent="";changed()}else{U.pop();btns();drawSel()}}
 /* ---------- édition du texte ---------- */
 function startEdit(id,ev){const x=byId(id);if(!x||x.t!=="texte")return;select(id);snap();editing=id;const d=dom(id);const tx=d.querySelector(".lv-tx");

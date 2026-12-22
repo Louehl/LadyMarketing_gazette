@@ -435,3 +435,15 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-bloc-in .mm-sl .rx{font-size:calc(14.5px / max(var(--bz,1),.55))!important}
 .lv-bloc-in .mmw .kick{font-size:calc(13px / max(var(--bz,1),.55))!important}
 .lv-bloc-in .mm-bub{font-size:calc(26px / max(var(--bz,1),.7))}
+/* meme en petit format : la photo et la légende d'abord */
+.lv-sm .mmw{gap:8px}
+.lv-sm .mmw .kick{display:none!important}
+.lv-sm .mmw .meme{min-height:0!important;border-radius:12px}
+.lv-sm .mmw .meme img{height:auto!important;max-height:none}
+.lv-sm .mm-cap{margin:0!important}
+.lv-sm .mm-sl{padding:26px 12px 10px!important;border-radius:14px}
+.lv-sm .mm-sl .row{margin-top:8px}
+.lv-sm .mm-sl .rx{display:none}
+.lv-sm .mm-sl.on .rx{display:block}
+.lv-sm .mmw .meme{aspect-ratio:1/1;flex:none!important}
+.lv-sm .mmw .meme img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 28%}
