@@ -1536,7 +1536,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797937555";
+const GZ_V="1797937755";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1971,7 +1971,7 @@ if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||
 function lvBuild(){pages=[];starts.length=0;
  LV.pages.forEach((p,i)=>{const el=mk(lvPageHTML(p),"lv-pc");const inits=lvFillBlocs(el,p,true);pages.push({el,lv:1,init:inits.length?(()=>inits.forEach(f=>f())):null})})}
 /*/LV-CORE*/
-function gzBareme(s,sc,n){const B=(s.bareme||[]).filter(b=>b&&String(b.message||"").trim());if(!B.length||!n)return "";const M=Math.max(...B.map(b=>+b.a||0))||n;const v=Math.round(sc*M/n);const t=B.find(b=>v>=(+b.de||0)&&v<=(+b.a||0));return t?t.message:""}
+function gzBareme(s,sc,n){if(!n)return "";const r=sc/n,k=sc>=n?4:r>=.8?3:r>=.55?2:r>=.3?1:0;const m=String(s["b"+k]||"").trim();if(m)return m;const B=(s.bareme||[]).filter(b=>b&&String(b.message||"").trim());if(!B.length)return "";const M=Math.max(...B.map(b=>+b.a||0))||n,v=Math.round(sc*M/n),t=B.find(b=>v>=(+b.de||0)&&v<=(+b.a||0));return t?t.message:""}
 function build(){if(LV){lvBuild();return}const meas=$("#meas"),slot=meas.firstElementChild;let P_cur=null;
 function P_cont(first){let cur=first;const p=P_cur;
   for(let g=0;g<10;g++){slot.textContent="";slot.appendChild(cur.el);const fl=cur.el.querySelector(".flow");if(!fl)break;
