@@ -1863,13 +1863,6 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 /* Contenu des pages recentré à l'intérieur de l'encadrement doré */
 .lv-anc .book:not(.lvEdBook) .lv-pg{scale:.82;transform-origin:50% 50%}
 .lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.82;transform-origin:50% 50%}
-/* Éditeur : la page éditable = la zone intérieure du cadre ; le cadre doré est dessiné autour, comme dans le livre */
-.lv-anc .book.lvEdBook{margin:9% 0}
-.lv-anc .book.lvEdBook .pg.pg-r{overflow:visible!important;-webkit-mask:none!important;mask:none!important;box-shadow:none!important}
-.lv-anc .book.lvEdBook .pg.pg-r::before{content:""!important;display:block!important;position:absolute!important;inset:-11%!important;z-index:-1!important;border-radius:3px;background:radial-gradient(ellipse 85% 80% at 50% 48%,#fdf6ea 0,#f8eedd 60%,#efe0c6 100%)!important;box-shadow:0 18px 40px -18px rgba(60,30,40,.45),0 0 0 1px rgba(120,80,60,.12)!important;pointer-events:none!important}
-.lv-anc .book.lvEdBook .pg.pg-r::after{content:""!important;inset:-11%!important;background:var(--tx-cadre) center/100% 100% no-repeat!important;mix-blend-mode:normal!important;opacity:1!important;pointer-events:none!important;z-index:30!important}
-.lv-anc .book.lvEdBook .pg.pg-r>.pc{outline:1px dashed rgba(184,137,74,.35);outline-offset:0}
-.lv-anc .lvSpread{gap:7%!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2548,7 +2541,7 @@ function renderSpread(){const f=facing(cur),left=isLeft(cur);
  spread.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goPage(+b.dataset.go));
  spread.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addPage(cur+1));
  fit();bindCanvas()}
-let lastWH="";function fit(){const box=q("#lvPwBox");if(!box)return;ws.classList.toggle("zoomed",ZF>1);const W=ws.clientWidth-80,H=ws.clientHeight-90;const ANC=document.body.classList.contains("lv-anc"),base=Math.max(.2,ANC?Math.min(H/865,(W-24)/1180):Math.min(H/700,(W-24)/1000));Z=base*ZF;
+let lastWH="";function fit(){const box=q("#lvPwBox");if(!box)return;ws.classList.toggle("zoomed",ZF>1);const W=ws.clientWidth-80,H=ws.clientHeight-90;const base=Math.max(.2,Math.min(H/700,(W-24)/1000));Z=base*ZF;
  const pw=q("#lvPw");pw.style.transform=`scale(${Z})`;box.style.width=500*Z+"px";box.style.height=700*Z+"px";app.style.setProperty("--iz",1/Z);
  spread.querySelectorAll(".lvFace").forEach(f=>{f.style.width=500*Z+"px";f.style.height=700*Z+"px";const fi=f.querySelector(".lvFaceIn");if(fi)fi.style.transform=`scale(${Z})`});
  q("#lvZv").textContent=Math.round(ZF*100)+" %";drawSel()}
@@ -3349,7 +3342,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797946356";
+const STUDIO_V="1797945939";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};

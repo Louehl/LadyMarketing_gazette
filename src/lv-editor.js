@@ -71,7 +71,7 @@ function renderSpread(){const f=facing(cur),left=isLeft(cur);
  spread.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goPage(+b.dataset.go));
  spread.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addPage(cur+1));
  fit();bindCanvas()}
-let lastWH="";function fit(){const box=q("#lvPwBox");if(!box)return;ws.classList.toggle("zoomed",ZF>1);const W=ws.clientWidth-80,H=ws.clientHeight-90;const ANC=document.body.classList.contains("lv-anc"),base=Math.max(.2,ANC?Math.min(H/865,(W-24)/1180):Math.min(H/700,(W-24)/1000));Z=base*ZF;
+let lastWH="";function fit(){const box=q("#lvPwBox");if(!box)return;ws.classList.toggle("zoomed",ZF>1);const W=ws.clientWidth-80,H=ws.clientHeight-90;const base=Math.max(.2,Math.min(H/700,(W-24)/1000));Z=base*ZF;
  const pw=q("#lvPw");pw.style.transform=`scale(${Z})`;box.style.width=500*Z+"px";box.style.height=700*Z+"px";app.style.setProperty("--iz",1/Z);
  spread.querySelectorAll(".lvFace").forEach(f=>{f.style.width=500*Z+"px";f.style.height=700*Z+"px";const fi=f.querySelector(".lvFaceIn");if(fi)fi.style.transform=`scale(${Z})`});
  q("#lvZv").textContent=Math.round(ZF*100)+" %";drawSel()}
