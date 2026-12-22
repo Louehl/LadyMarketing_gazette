@@ -447,3 +447,35 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-sm .mm-sl.on .rx{display:block}
 .lv-sm .mmw .meme{aspect-ratio:1/1;flex:none!important}
 .lv-sm .mmw .meme img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 28%}
+/* ===== Jeu « Qui a dit ça ? » ===== */
+.qad{display:flex;flex-direction:column;gap:8px}
+.qad h2{font:400 40px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;letter-spacing:0!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;margin:0!important}
+.qad-card{background:#fff;border:1.5px solid #f6cfe0;border-radius:18px;padding:16px 16px 14px;box-shadow:0 14px 28px -20px rgba(176,21,98,.5);text-align:center;color:#2D3F58}
+.qad-lbl{margin:0 0 6px;font:400 11px/1 Rubik,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a93a3}
+.qad-q{margin:4px 6px 6px;font:400 19px/1.4 Rubik,sans-serif;color:#2D3F58}
+.qad-m{font:400 46px/0 "Great Vibes",cursive;color:#E71C7C;vertical-align:-.35em;margin:0 4px}
+.qad-ask{margin:8px 0 10px;font:400 26px/1.1 "Great Vibes",cursive;color:#c41568}
+.qad-opts{display:grid;gap:7px}
+.qad-o{border:1.5px solid #f1d9e5;background:#fff;border-radius:12px;padding:9px 12px;font:400 14px/1.3 Rubik,sans-serif;color:#2D3F58;cursor:pointer;transition:transform .15s,border-color .15s,background .2s}
+.qad-o:hover:not(:disabled){transform:translateY(-1px);border-color:#E71C7C}
+.qad-o:disabled{cursor:default}
+.qad-o.ok{background:linear-gradient(90deg,#E71C7C,#c8166d);border-color:#E71C7C;color:#fff;animation:qadPop .35s ease}
+.qad-o.ok::after{content:" ✓"}
+.qad-o.ko{background:#f3f4f6;border-color:#e3e6ec;color:#9aa3b2;text-decoration:line-through;animation:qadShake .4s ease}
+.qad-o:disabled:not(.ok):not(.ko){opacity:.55}
+.qad-res{margin-top:10px}
+.qad-verdict{margin:0;font:400 14.5px/1.4 Rubik,sans-serif}
+.qad-verdict strong{font-weight:500;color:#c41568}
+.qad-anec{margin:6px 0 0;font:400 13px/1.45 Rubik,sans-serif;color:#6b7484}
+.qad-next{margin-top:12px;border:0;border-radius:99px;background:#2D3F58;color:#fff;font:400 13px/1 Rubik,sans-serif;padding:10px 18px;cursor:pointer}
+.qad-next:hover{background:#E71C7C}
+.qad-score{font:300 58px/1 Rubik,sans-serif;color:#E71C7C;margin:4px 0}
+.qad-score span{font-size:.45em;color:#8a93a3}
+.qad-msg{margin:6px 0 0;font:400 14px/1.45 Rubik,sans-serif}
+.qad-empty{font:400 13px Rubik,sans-serif;color:#8a93a3;text-align:center}
+@keyframes qadPop{40%{transform:scale(1.04)}}
+@keyframes qadShake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.lvPw .lv-cropping{cursor:grab!important;outline:2px dashed #E71C7C;outline-offset:2px}
+.lvPw .lv-cropping:active{cursor:grabbing!important}
+.lvPw .lv-cropping .lv-bloc-in *{pointer-events:auto}
+.lvSel.crop{outline-style:dashed}

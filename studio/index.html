@@ -1746,6 +1746,38 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-sm .mm-sl.on .rx{display:block}
 .lv-sm .mmw .meme{aspect-ratio:1/1;flex:none!important}
 .lv-sm .mmw .meme img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 28%}
+/* ===== Jeu « Qui a dit ça ? » ===== */
+.qad{display:flex;flex-direction:column;gap:8px}
+.qad h2{font:400 40px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;letter-spacing:0!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;margin:0!important}
+.qad-card{background:#fff;border:1.5px solid #f6cfe0;border-radius:18px;padding:16px 16px 14px;box-shadow:0 14px 28px -20px rgba(176,21,98,.5);text-align:center;color:#2D3F58}
+.qad-lbl{margin:0 0 6px;font:400 11px/1 Rubik,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a93a3}
+.qad-q{margin:4px 6px 6px;font:400 19px/1.4 Rubik,sans-serif;color:#2D3F58}
+.qad-m{font:400 46px/0 "Great Vibes",cursive;color:#E71C7C;vertical-align:-.35em;margin:0 4px}
+.qad-ask{margin:8px 0 10px;font:400 26px/1.1 "Great Vibes",cursive;color:#c41568}
+.qad-opts{display:grid;gap:7px}
+.qad-o{border:1.5px solid #f1d9e5;background:#fff;border-radius:12px;padding:9px 12px;font:400 14px/1.3 Rubik,sans-serif;color:#2D3F58;cursor:pointer;transition:transform .15s,border-color .15s,background .2s}
+.qad-o:hover:not(:disabled){transform:translateY(-1px);border-color:#E71C7C}
+.qad-o:disabled{cursor:default}
+.qad-o.ok{background:linear-gradient(90deg,#E71C7C,#c8166d);border-color:#E71C7C;color:#fff;animation:qadPop .35s ease}
+.qad-o.ok::after{content:" ✓"}
+.qad-o.ko{background:#f3f4f6;border-color:#e3e6ec;color:#9aa3b2;text-decoration:line-through;animation:qadShake .4s ease}
+.qad-o:disabled:not(.ok):not(.ko){opacity:.55}
+.qad-res{margin-top:10px}
+.qad-verdict{margin:0;font:400 14.5px/1.4 Rubik,sans-serif}
+.qad-verdict strong{font-weight:500;color:#c41568}
+.qad-anec{margin:6px 0 0;font:400 13px/1.45 Rubik,sans-serif;color:#6b7484}
+.qad-next{margin-top:12px;border:0;border-radius:99px;background:#2D3F58;color:#fff;font:400 13px/1 Rubik,sans-serif;padding:10px 18px;cursor:pointer}
+.qad-next:hover{background:#E71C7C}
+.qad-score{font:300 58px/1 Rubik,sans-serif;color:#E71C7C;margin:4px 0}
+.qad-score span{font-size:.45em;color:#8a93a3}
+.qad-msg{margin:6px 0 0;font:400 14px/1.45 Rubik,sans-serif}
+.qad-empty{font:400 13px Rubik,sans-serif;color:#8a93a3;text-align:center}
+@keyframes qadPop{40%{transform:scale(1.04)}}
+@keyframes qadShake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.lvPw .lv-cropping{cursor:grab!important;outline:2px dashed #E71C7C;outline-offset:2px}
+.lvPw .lv-cropping:active{cursor:grabbing!important}
+.lvPw .lv-cropping .lv-bloc-in *{pointer-events:auto}
+.lvSel.crop{outline-style:dashed}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1958,6 +1990,19 @@ const R={
  horoscope:s=>{const Z=[["♈","Bélier"],["♉","Taureau"],["♊","Gémeaux"],["♋","Cancer"],["♌","Lion"],["♍","Vierge"],["♎","Balance"],["♏","Scorpion"],["♐","Sagittaire"],["♑","Capricorne"],["♒","Verseau"],["♓","Poissons"]],T=s.signes||[];
   return[{html:`${kick(s)}${h2(s)}${s.consigne?`<p class="small">${e(s.consigne)}</p>`:""}<div class="zod">${Z.map((z,i)=>`<button data-i="${i}" type="button"><b>${z[0]}</b>${z[1]}</button>`).join("")}</div><div class="out" style="min-height:96px"></div>`,
   init:el=>$$(".zod button",el).forEach(b=>b.onclick=()=>{$$(".zod button",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i;$(".out",el).innerHTML=`<div class="sticker" style="animation:in .3s"><h3>${Z[i][0]} ${Z[i][1]}</h3><p>${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p></div>`})}]},
+ quiadit:s=>[{html:`<div class="qad">${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="qad-box"></div></div>`,
+  init:el=>{const box=$(".qad-box",el),Q=(s.citations||[]).filter(c=>String(c.phrase||"").trim()&&String(c.reponse||"").trim());let order=[],qi=0,sc=0;
+   const start=()=>{order=s.melanger?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);qi=0;sc=0;show()};
+   const show=()=>{if(!Q.length){box.innerHTML=`<p class="qad-empty">Ajoutez une phrase et sa réponse pour lancer le jeu.</p>`;return}
+    if(qi>=order.length){const r=sc/order.length;box.innerHTML=`<div class="qad-card qad-end"><p class="qad-lbl">Votre score</p><div class="qad-score">${sc}<span>/${order.length}</span></div><p class="qad-msg">${e(r>=1?(s.bravo||"Bravo !"):r>=.5?(s.moyen||"Pas mal !"):(s.rate||"À retenter !"))}</p><button class="qad-next" type="button">Rejouer</button></div>`;$(".qad-next",box).onclick=start;return}
+    const c=Q[order[qi]],opts=shuffle([String(c.reponse).trim(),...String(c.autres||"").split(",").map(x=>x.trim()).filter(x=>x&&x.toLowerCase()!==String(c.reponse).trim().toLowerCase())].slice(0,5));
+    box.innerHTML=`<div class="qad-card"><p class="qad-lbl">Citation ${qi+1} / ${order.length}</p><blockquote class="qad-q"><span class="qad-m">“</span>${e(c.phrase)}<span class="qad-m">”</span></blockquote><p class="qad-ask">Qui a dit ça ?</p><div class="qad-opts">${opts.map((o,i)=>`<button class="qad-o" data-i="${i}" type="button">${e(o)}</button>`).join("")}</div><div class="qad-res"></div></div>`;
+    $$(".qad-o",box).forEach(b=>b.onclick=()=>{const pick=opts[+b.dataset.i],ok=pick.toLowerCase()===String(c.reponse).trim().toLowerCase();if(ok)sc++;
+     $$(".qad-o",box).forEach((x,i)=>{x.disabled=true;if(opts[i].toLowerCase()===String(c.reponse).trim().toLowerCase())x.classList.add("ok");else if(x===b)x.classList.add("ko")});
+     try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"quiadit",q:String(c.phrase).slice(0,120),ok}});T.flush()}}catch(err){}
+     $(".qad-res",box).innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${ok?"Bien vu !":"Raté…"} C'était <strong>${e(c.reponse)}</strong>.</p>${c.anecdote?`<p class="qad-anec">${e(c.anecdote)}</p>`:""}<button class="qad-next" type="button">${qi+1<order.length?"Citation suivante →":"Voir mon score"}</button>`;
+     $(".qad-res .qad-next",box).onclick=()=>{qi++;show()}})};
+   start()}}],
  meme:s=>[{html:`<div class="mmw">${kick(s)}<div class="meme">${s.image?`<img src="${e(s.image)}" alt="" style="object-position:${Math.max(0,Math.min(100,+s.px||50))}% ${Math.max(0,Math.min(100,s.py===undefined||s.py===""?28:+s.py))}%;${+s.iz>1?`transform:scale(${Math.min(3,+s.iz)});transform-origin:${Math.max(0,Math.min(100,+s.px||50))}% ${Math.max(0,Math.min(100,s.py===undefined||s.py===""?28:+s.py))}%`:""}">`:e(s.emoji||"😂")}</div>${s.legende?`<p class="cap mm-cap">${e(s.legende)}</p>`:""}${s.curseur!==false?`<div class="slider mm-sl" style="--v:50"><div class="mm-track"><div class="mm-fill"></div><span class="mm-bub" aria-hidden="true">🤔</span><input type="range" min="0" max="100" value="50" aria-label="Votre réaction"></div><div class="row"><span>${e(s.gauche||"Ce n'est pas moi")}</span><span>${e(s.droite||"C'est tellement moi")}</span></div><div class="rx">Glissez la jauge pour réagir</div></div>`:""}</div>`,
   init:el=>{const r=$("input",el),o=$(".rx",el),sl=$(".mm-sl",el),b=$(".mm-bub",el);if(r)r.oninput=()=>{const v=+r.value;sl.style.setProperty("--v",v);sl.classList.add("on");b.textContent=v<20?"😐":v<45?"🤔":v<70?"😏":v<90?"😂":"😭";o.textContent=v<20?"Hmm, personne ne vous croit. 👀":v<45?"Vraiment ? On a des doutes…":v<70?"Ça vous est déjà arrivé, avouez.":v<90?"Vous vous reconnaissez bien là.":"C'est littéralement vous."}}}],
  cartes:s=>[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="cards" style="display:grid;gap:10px">${(s.cartes||[]).map(c=>`<div class="sticker"><h3>${e(c.titre)}</h3><p>${e(c.texte)}</p></div>`).join("")}</div><div class="grow"></div>${paras(s.texte,"texte")}`}],
@@ -2391,17 +2436,23 @@ addEventListener("resize",()=>fit());try{let roT;new ResizeObserver(()=>{const k
 q("#lvZi").onclick=()=>{ZF=Math.min(3,ZF+.25);fit()};q("#lvZo").onclick=()=>{ZF=Math.max(.5,ZF-.25);fit()};q("#lvZf").onclick=()=>{ZF=1;fit()};
 function renderPage(){const pc=q("#lvPc");if(!pc)return;if(editing)return;pc.innerHTML=lvPageHTML(P(),{edit:1});lvFillBlocs(pc,P(),false,true);
  pc.querySelectorAll(".lv-bloc-in").forEach(b=>b.querySelectorAll("input,textarea,button,select").forEach(x=>{x.tabIndex=-1}));
- measure();drawSel();pc.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",()=>{measure();drawSel()},{once:true})})}
+ measure();if(cropId){const cd=dom(cropId);if(cd)cd.classList.add("lv-cropping")}drawSel();pc.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",()=>{measure();drawSel()},{once:true})})}
 function measure(){const pc=q("#lvPc");if(!pc)return;P().els.forEach(x=>{if(AUTO(x.t)){const d=pc.querySelector(`.lv-e[data-id="${x.id}"]`);if(d)x.h=Math.round(d.offsetHeight)}})}
 const dom=id=>q(`#lvPc .lv-e[data-id="${id}"]`);
 /* ---------- sélection ---------- */
 const HS=["nw","n","ne","e","se","s","sw","w"];const AUTO=t=>t==="texte"||t==="bloc"||t==="signature"||t==="chiffre",TXL=t=>t==="texte"||t==="signature"||t==="chiffre";
 function drawSel(guides){const ov=q("#lvOv");if(!ov)return;const x=SEL();let h="";
  if(x){const auto=AUTO(x.t);const hs=TXL(x.t)?(x.sty?["e","w"]:["nw","ne","se","sw","e","w"]):(x.t==="bloc"?["nw","ne","se","sw","e","w"]:(x.t==="forme"&&x.k==="ligne"?["e","w"]:HS));
-  h+=`<div class="lvSel${editing?" ed":""}" style="left:${x.x}px;top:${x.y}px;width:${x.w}px;height:${x.h||10}px;transform:rotate(${x.r||0}deg)">${editing?"":hs.map(k=>`<i class="lvH ${k}" data-h="${k}"></i>`).join("")+(x.t==="bloc"?"":`<i class="lvH rot" data-h="rot" title="Faire pivoter"></i>`)}</div>`}
+  h+=`<div class="lvSel${editing?" ed":""}${cropId===x.id?" crop":""}" style="left:${x.x}px;top:${x.y}px;width:${x.w}px;height:${x.h||10}px;transform:rotate(${x.r||0}deg)">${editing||cropId===x.id?"":hs.map(k=>`<i class="lvH ${k}" data-h="${k}"></i>`).join("")+(x.t==="bloc"?"":`<i class="lvH rot" data-h="rot" title="Faire pivoter"></i>`)}</div>`}
  (guides||[]).forEach(g=>{h+=g.v!==undefined?`<i class="lvG v" style="left:${g.v}px"></i>`:`<i class="lvG h" style="top:${g.h}px"></i>`});
  ov.innerHTML=h}
-function select(id){if(editing&&editing!==id)endEdit();selId=id;blocForm=false;drawSel();renderCtx();if(panTab==="bloc")renderPan()}
+let cropId=null;
+const cropImg=x=>{const d=dom(x.id);if(!d)return null;return x.t==="bloc"?d.querySelector(".meme img"):d.querySelector("img.lv-img")};
+const canCrop=x=>x&&((x.t==="bloc"&&(x.story||{}).type==="meme"&&(x.story||{}).image)||(x.t==="image"&&x.src&&x.fit!=="contain"));
+function cropApply(x){const im=cropImg(x);if(!im)return;const o=x.t==="bloc"?x.story:x;const px=o.px??50,py=o.py??(x.t==="bloc"?28:50),iz=+o.iz||1;im.style.objectPosition=`${px}% ${py}%`;if(x.t==="bloc"){im.style.transform=iz>1?`scale(${iz})`:"";im.style.transformOrigin=`${px}% ${py}%`}}
+function startCrop(id){const x=byId(id);if(!canCrop(x))return;cropId=id;const d=dom(id);if(d)d.classList.add("lv-cropping");toast(x.t==="bloc"?"Glissez la photo pour la recadrer · molette pour zoomer · Échap pour terminer":"Glissez la photo pour la recadrer · Échap pour terminer");drawSel()}
+function endCrop(){if(!cropId)return;const d=dom(cropId);if(d)d.classList.remove("lv-cropping");cropId=null;drawSel()}
+function select(id){if(cropId&&cropId!==id)endCrop();if(editing&&editing!==id)endEdit();selId=id;blocForm=false;drawSel();renderCtx();if(panTab==="bloc")renderPan()}
 /* ---------- géométrie ---------- */
 const pt=ev=>{const r=q("#lvPw").getBoundingClientRect();return{x:(ev.clientX-r.left)/Z,y:(ev.clientY-r.top)/Z}};
 const rot=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return{x:v.x*c-v.y*s,y:v.x*s+v.y*c}};
@@ -2410,8 +2461,9 @@ function snap1(vals,C,thr){let best=null;vals.forEach((v,i)=>C.forEach(c=>{const
 let op=null;
 function bindCanvas(){const pw=q("#lvPw");if(!pw)return;
  pw.addEventListener("pointerdown",down);
- pw.addEventListener("dblclick",ev=>{const e=(document.elementsFromPoint(ev.clientX,ev.clientY).find(n=>n.closest&&n.closest("#lvPc .lv-e"))||{closest:()=>null}).closest(".lv-e");if(!e)return;const x=byId(e.dataset.id);if(!x)return;if(x.t==="texte")startEdit(x.id,ev);else if(x.t==="bloc"){openBlocForm()}else if(x.t==="image"){pickImage(x.id)}else if(x.t==="picto"){pickFor=x.id;setTab("pictos")}})}
+ pw.addEventListener("dblclick",ev=>{const e=(document.elementsFromPoint(ev.clientX,ev.clientY).find(n=>n.closest&&n.closest("#lvPc .lv-e"))||{closest:()=>null}).closest(".lv-e");if(!e)return;const x=byId(e.dataset.id);if(!x)return;const pim=cropImg(x),pr=pim&&pim.getBoundingClientRect(),onPhoto=!!pr&&ev.clientX>=pr.left&&ev.clientX<=pr.right&&ev.clientY>=pr.top&&ev.clientY<=pr.bottom;if(canCrop(x)&&(x.t==="image"||onPhoto)){select(x.id);startCrop(x.id);return}if(x.t==="texte")startEdit(x.id,ev);else if(x.t==="bloc"){openBlocForm()}else if(x.t==="image"){pickImage(x.id)}else if(x.t==="picto"){pickFor=x.id;setTab("pictos")}})}
 function down(ev){if(ev.button!==0)return;closePop();const h=ev.target.closest("[data-h]");
+ if(cropId&&!h){const cx=byId(cropId),cd=dom(cropId);if(cx&&cd&&cd.contains(ev.target)){ev.preventDefault();const o=cx.t==="bloc"?cx.story:cx;snap();op={k:"crop",p0:pt(ev),px0:o.px??50,py0:o.py??(cx.t==="bloc"?28:50),moved:false};if(cx.t==="bloc"&&(+o.iz||1)<1.3){o.iz=1.3;cropApply(cx)}capture(ev);return}endCrop()}
  if(editing){const ed=dom(editing);if(ed&&ed.contains(ev.target))return;endEdit()}
  const p0=pt(ev);
  if(h){const x=SEL();if(!x)return;ev.preventDefault();snap();op={k:h.dataset.h,x0:clone(x),p0,moved:false};
@@ -2420,11 +2472,14 @@ function down(ev){if(ev.button!==0)return;closePop();const h=ev.target.closest("
  const e=ev.target.closest(".lv-e");if(!e){select(null);return}
  const id=e.dataset.id;if(id!==selId)select(id);const x=SEL();if(!x)return;ev.preventDefault();
  op={k:"move",x0:clone(x),p0,moved:false,snapped:false};capture(ev)}
+addEventListener("wheel",ev=>{if(!cropId)return;const x=byId(cropId);if(!x||x.t!=="bloc")return;const d=dom(cropId);if(!d||!d.contains(ev.target))return;ev.preventDefault();const o=x.story;if(!o._zs){snap();o._zs=1}o.iz=Math.round(Math.max(1,Math.min(3,(+o.iz||1)+(ev.deltaY<0?.06:-.06)))*100)/100;cropApply(x);clearTimeout(o._zt);o._zt=setTimeout(()=>{delete o._zs;delete o._zt;changed();startCropMark()},400)},{passive:false});
+const startCropMark=()=>{const d=cropId&&dom(cropId);if(d)d.classList.add("lv-cropping")};
 function capture(ev){const pw=q("#lvPw");try{pw.setPointerCapture(ev.pointerId)}catch(x){}
  const mv=e=>move(e),up=e=>{pw.removeEventListener("pointermove",mv);pw.removeEventListener("pointerup",up);pw.removeEventListener("pointercancel",up);end(e)};
  pw.addEventListener("pointermove",mv);pw.addEventListener("pointerup",up);pw.addEventListener("pointercancel",up)}
 function move(ev){if(!op)return;const x=SEL();if(!x)return;const p=pt(ev),dx=p.x-op.p0.x,dy=p.y-op.p0.y;
  if(!op.moved&&Math.hypot(dx,dy)*Z<3)return;if(!op.moved){op.moved=true;if(op.k==="move")snap()}
+ if(op.k==="crop"){const o=x.t==="bloc"?x.story:x;const k=150/Math.max(60,x.w);o.px=Math.round(Math.max(0,Math.min(100,op.px0-dx*k)));o.py=Math.round(Math.max(0,Math.min(100,op.py0-dy*k)));cropApply(x);return}
  const o=op.x0,thr=6/Z,G=[];
  if(op.k==="move"){let nx=o.x+dx,ny=o.y+dy;if(!ev.altKey){const C=cands(x.id),h=o.h||0;
    const sx=snap1([nx,nx+o.w/2,nx+o.w],C.V,thr);if(sx){nx+=sx.d;G.push({v:sx.c})}
@@ -2477,11 +2532,11 @@ const FORMES={rect:{n:"Rectangle",o:{t:"forme",k:"rect",bg:"#FCE7F0",w:220,h:140
 const TYPES=CFG.types||{};
 const BDESC={sondage:"Vos collègues votent, vous voyez leurs noms dans les statistiques",ragots:"Un message arrive directement dans le studio",chiffres:"Les chiffres montent tout seuls à l’ouverture",evolutions:"Qui évolue vers quel service",portraits:"Photos des nouveaux talents, qui s’ouvrent au clic",quiz:"Une question, la bonne réponse se révèle",enquete:"Qui est le coupable ? Les lecteurs votent",test:"Test de personnalité avec résultats",horoscope:"Les prédictions des 12 signes",meme:"Une image drôle et deux réactions",cartes:"Des cartes à retourner",agenda:"Les dates à retenir",potin:"Un potin flouté à révéler au clic",anniversaires:"Les anniversaires du mois",voeux:"Grand titre animé et feu d’artifice",texte:"Titre et paragraphes, comme dans l’ancien studio",citation:"Une citation mise en valeur",photo:"Une photo avec légende",picto:"Un picto avec légende",couverture:"La lettre de couverture",fin:"Le mot de la fin"};
 const BSKIP=new Set(["espace","chiffres","texte","citation","couverture","fin","photo","picto"]);const MINE=t=>!!TYPES[t]&&t!=="espace";
-const BNOM={chiffre:"Chiffre animé",chiffre3:"3 chiffres côte à côte",signature:"Signature de Lady Marketing",texte:"Texte / article",citation:"Citation",couverture:"Lettre de couverture",fin:"Mot de la fin",chiffres:"Chiffres clés",agenda:"Agenda",anniversaires:"Anniversaires",cartes:"Cartes d’annonces",portraits:"Portraits des nouveaux",evolutions:"Promotions",sondage:"Sondage",quiz:"Quiz",test:"Test de personnalité",enquete:"Enquête : qui est coupable ?",horoscope:"Horoscope",meme:"Meme",potin:"Potin flouté",ragots:"Boîte à ragots",voeux:"Vœux animés",photo:"Photo avec légende",picto:"Picto avec légende"};
-const BICO={chiffre:"🔢",chiffre3:"📈",signature:"✒️",texte:"📝",citation:"❝",couverture:"💌",fin:"🎀",chiffres:"📊",agenda:"📅",anniversaires:"🎂",cartes:"🃏",portraits:"🖼️",evolutions:"🎖️",sondage:"🗳️",quiz:"❓",test:"🎭",enquete:"🔍",horoscope:"✨",meme:"😂",potin:"🤫",ragots:"💬",voeux:"🎆",photo:"📷",picto:"🌸"};
-const BCATS=[{n:"Chiffres et infos",i:"📊",k:["chiffre","chiffre3","agenda","anniversaires","cartes"]},{n:"L’équipe",i:"👥",k:["portraits","evolutions"]},{n:"Jeux et votes",i:"🎲",k:["sondage","quiz","test","enquete","horoscope","meme","potin"]},{n:"Messages des lecteurs",i:"💬",k:["ragots"]},{n:"Fêtes",i:"🎉",k:["voeux"]}];
+const BNOM={quiadit:"Qui a dit ça ?",chiffre:"Chiffre animé",chiffre3:"3 chiffres côte à côte",signature:"Signature de Lady Marketing",texte:"Texte / article",citation:"Citation",couverture:"Lettre de couverture",fin:"Mot de la fin",chiffres:"Chiffres clés",agenda:"Agenda",anniversaires:"Anniversaires",cartes:"Cartes d’annonces",portraits:"Portraits des nouveaux",evolutions:"Promotions",sondage:"Sondage",quiz:"Quiz",test:"Test de personnalité",enquete:"Enquête : qui est coupable ?",horoscope:"Horoscope",meme:"Meme",potin:"Potin flouté",ragots:"Boîte à ragots",voeux:"Vœux animés",photo:"Photo avec légende",picto:"Picto avec légende"};
+const BICO={quiadit:"🗣️",chiffre:"🔢",chiffre3:"📈",signature:"✒️",texte:"📝",citation:"❝",couverture:"💌",fin:"🎀",chiffres:"📊",agenda:"📅",anniversaires:"🎂",cartes:"🃏",portraits:"🖼️",evolutions:"🎖️",sondage:"🗳️",quiz:"❓",test:"🎭",enquete:"🔍",horoscope:"✨",meme:"😂",potin:"🤫",ragots:"💬",voeux:"🎆",photo:"📷",picto:"🌸"};
+const BCATS=[{n:"Chiffres et infos",i:"📊",k:["chiffre","chiffre3","agenda","anniversaires","cartes"]},{n:"L’équipe",i:"👥",k:["portraits","evolutions"]},{n:"Jeux et votes",i:"🎲",k:["quiadit","sondage","quiz","test","enquete","horoscope","meme","potin"]},{n:"Messages des lecteurs",i:"💬",k:["ragots"]},{n:"Fêtes",i:"🎉",k:["voeux"]}];
 const BCATM=[{n:"Textes",i:"✍️",k:["texte","citation","couverture","fin"]},{n:"Photos et pictos",i:"📷",k:["photo","picto"]},...BCATS];
-BDESC.chiffre="Juste le chiffre qui monte et sa légende, sans cadre";BDESC.chiffre3="Trois chiffres animés alignés, prêts à modifier";BDESC.signature="Votre dévouée, Lady Marketing";BDESC.evolutions="Qui évolue vers quel service";
+BDESC.chiffre="Juste le chiffre qui monte et sa légende, sans cadre";BDESC.chiffre3="Trois chiffres animés alignés, prêts à modifier";BDESC.quiadit="Une phrase culte : trouvez qui l’a prononcée";BDESC.signature="Votre dévouée, Lady Marketing";BDESC.evolutions="Qui évolue vers quel service";
 
 const BLOCS=Object.fromEntries(Object.entries(TYPES).filter(([k])=>!BSKIP.has(k)).map(([k,v])=>[k,{n:v.nom,d:BDESC[k]||"",w:k==="portraits"||k==="voeux"||k==="couverture"?440:(k==="sondage"?340:420)}]));
 const BDEF=k=>{const s=(CFG.samples&&CFG.samples[k])||(CFG.defs&&CFG.defs[k])||{type:k};const o=clone(s);o.type=k;delete o.colle;delete o.duree;return o};
@@ -2634,11 +2689,11 @@ function renderCtx(){const c=q("#lvCtx"),x=SEL();let h="";
   <span class="lvNumI"><button type="button" class="lvb ic" data-s="-1">−</button><input type="number" min="8" max="300" value="${Math.round(x.s||44)}" data-k="s" title="Taille"><button type="button" class="lvb ic" data-s="1">+</button></span>
   <button type="button" class="lvb ic col" data-pop="c" title="Couleur du chiffre"><b style="color:${x.c||"#E71C7C"}">8</b><i style="background:${x.c||"#E71C7C"}"></i></button><button type="button" class="lvb ic col" data-pop="c2" title="Couleur de la légende"><b style="color:${x.c2||"#2D3F58"}">a</b><i style="background:${x.c2||"#2D3F58"}"></i></button>
   ${["left","center","right"].map(a=>`<button type="button" class="lvb ic ${(x.al||"center")===a?"on":""}" data-al="${a}">${{left:"⯇",center:"≡",right:"⯈"}[a]}</button>`).join("")}<button type="button" class="lvb" data-a="play" title="Voir le compteur">▶</button>${shd}${opa}${lay}`}
- else if(x.t==="image"){h=`<button type="button" class="lvb" data-a="rimg">⬆ ${x.src?"Remplacer":"Ajouter la photo"}</button><select class="lvSel2 sm" data-k="m" title="Forme de l’image">${Object.entries(LVMASKN).map(([k,n])=>`<option value="${k}"${(x.m||"")===k?" selected":""}>${n}</option>`).join("")}</select>${x.src&&x.fit!=="contain"?`<label class="lvMini" title="Cadrage horizontal">⇔<input type="range" min="0" max="100" value="${x.px??50}" data-k="px"></label><label class="lvMini" title="Cadrage vertical">⇕<input type="range" min="0" max="100" value="${x.py??50}" data-k="py"></label>`:""}<button type="button" class="lvb ${x.fit!=="contain"?"on":""}" data-fit="cover" title="L’image remplit le cadre">Remplir</button><button type="button" class="lvb ${x.fit==="contain"?"on":""}" data-fit="contain" title="On voit toute l’image">Entière</button>
+ else if(x.t==="image"){h=`<button type="button" class="lvb" data-a="rimg">⬆ ${x.src?"Remplacer":"Ajouter la photo"}</button>${x.src&&x.fit!=="contain"?`<button type="button" class="lvb ${cropId===x.id?"on":""}" data-a="crop" title="Recadrer directement sur la photo">✥ Recadrer</button>`:""}<select class="lvSel2 sm" data-k="m" title="Forme de l’image">${Object.entries(LVMASKN).map(([k,n])=>`<option value="${k}"${(x.m||"")===k?" selected":""}>${n}</option>`).join("")}</select>${x.src&&x.fit!=="contain"?`<label class="lvMini" title="Cadrage horizontal">⇔<input type="range" min="0" max="100" value="${x.px??50}" data-k="px"></label><label class="lvMini" title="Cadrage vertical">⇕<input type="range" min="0" max="100" value="${x.py??50}" data-k="py"></label>`:""}<button type="button" class="lvb ${x.fit!=="contain"?"on":""}" data-fit="cover" title="L’image remplit le cadre">Remplir</button><button type="button" class="lvb ${x.fit==="contain"?"on":""}" data-fit="contain" title="On voit toute l’image">Entière</button>
   <label class="lvMini" title="Arrondi des coins">◜<input type="range" min="0" max="250" value="${x.rad||0}" data-k="rad"></label><button type="button" class="lvb ic col" data-pop="bc" title="Bordure"><b>▢</b><i style="background:${x.bc||"#fff"}"></i></button><label class="lvMini" title="Épaisseur de la bordure">▭<input type="range" min="0" max="20" value="${x.bw||0}" data-k="bw"></label>${shd}${opa}${lay}`}
  else if(x.t==="picto"){h=`<button type="button" class="lvb" data-a="rpic">✿ Changer de picto</button>${shd}${opa}${lay}`}
  else if(x.t==="forme"){h=(x.k!=="ligne"?`<button type="button" class="lvb ic col" data-pop="bg" title="Couleur de remplissage"><b>■</b><i style="background:${x.bg||"transparent"}"></i></button>`:"")+`<button type="button" class="lvb ic col" data-pop="bc" title="Couleur du trait"><b>▢</b><i style="background:${x.bc||"#2D3F58"}"></i></button><label class="lvMini" title="Épaisseur du trait">▭<input type="range" min="0" max="30" value="${x.bw||0}" data-k="bw"></label>`+(x.k==="rect"?`<label class="lvMini" title="Arrondi">◜<input type="range" min="0" max="200" value="${x.rad||0}" data-k="rad"></label><button type="button" class="lvb ${x.pt?"on":""}" data-tg="pt">Pointillés</button>`:"")+`${shd}${opa}${lay}`}
- else if(x.t==="bloc"){h=`<button type="button" class="lvb main" data-a="bform">✎ Modifier le contenu du bloc</button>${(x.story||{}).type==="meme"&&(x.story||{}).image?`<span class="lvSep"></span><span class="lvMini" title="Déplacer la photo dans son cadre">📷</span><label class="lvMini" title="Déplacer la photo à gauche / à droite">⇔<input type="range" min="0" max="100" value="${x.story.px??50}" data-mm="px"></label><label class="lvMini" title="Déplacer la photo en haut / en bas">⇕<input type="range" min="0" max="100" value="${x.story.py??28}" data-mm="py"></label><label class="lvMini" title="Zoomer dans la photo">🔍<input type="range" min="100" max="250" step="5" value="${Math.round((+x.story.iz||1)*100)}" data-mm="iz"></label><span class="lvSep"></span>`:""}<label class="lvMini" title="Taille du contenu (les coins font la même chose)">Taille<input type="range" min="25" max="150" step="5" value="${Math.round((x.z||1)*100)}" data-bz="1"><b id="lvBzV">${Math.round((x.z||1)*100)} %</b></label><span class="lvHint2">${BICO[(x.story||{}).type]||""} ${e(BNOM[(x.story||{}).type]||"")} · tirez un coin pour le réduire</span>${opa}${lay}`}
+ else if(x.t==="bloc"){h=`<button type="button" class="lvb main" data-a="bform">✎ Modifier le contenu du bloc</button>${(x.story||{}).type==="meme"&&(x.story||{}).image?`<span class="lvSep"></span><button type="button" class="lvb ${cropId===x.id?"on":""}" data-a="crop" title="Recadrer directement sur la photo">✥ Recadrer</button><label class="lvMini" title="Déplacer la photo à gauche / à droite">⇔<input type="range" min="0" max="100" value="${x.story.px??50}" data-mm="px"></label><label class="lvMini" title="Déplacer la photo en haut / en bas">⇕<input type="range" min="0" max="100" value="${x.story.py??28}" data-mm="py"></label><label class="lvMini" title="Zoomer dans la photo">🔍<input type="range" min="100" max="250" step="5" value="${Math.round((+x.story.iz||1)*100)}" data-mm="iz"></label><span class="lvSep"></span>`:""}<label class="lvMini" title="Taille du contenu (les coins font la même chose)">Taille<input type="range" min="25" max="150" step="5" value="${Math.round((x.z||1)*100)}" data-bz="1"><b id="lvBzV">${Math.round((x.z||1)*100)} %</b></label><span class="lvHint2">${BICO[(x.story||{}).type]||""} ${e(BNOM[(x.story||{}).type]||"")} · tirez un coin pour le réduire</span>${opa}${lay}`}
  c.innerHTML=h;bindCtx()}
 function bindCtx(){const c=q("#lvCtx"),x=SEL();
  c.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>doAct(b.dataset.a));
@@ -2688,6 +2743,7 @@ function doAct(a){const x=SEL();
  else if(a==="fond")setTab("fond");
  else if(a==="padd")addPage(cur+1);
  else if(a==="play")playPage();
+ else if(a==="crop"&&x){if(cropId===x.id)endCrop();else startCrop(x.id);renderCtx()}
  else if(a==="animall"){act(()=>{const els=[...P().els].sort((p,q)=>(p.y-q.y)||(p.x-q.x));els.forEach((o,i)=>{o.an=o.t==="picto"?"rebond":(o.t==="forme"?"fondu":(o.t==="image"?"zoom":"monte"));o.ad=Math.round(i*.25*100)/100;o.av=o.av||"normal"})});playPage();toast("Les éléments apparaissent l’un après l’autre, de haut en bas")}
  else if(a==="animoff"){act(()=>{P().els.forEach(o=>{delete o.an;delete o.ad;delete o.av;delete o.lp})});toast("Animations retirées de cette page")}
  else if(a==="pdup")dupPage(cur);
@@ -2720,7 +2776,7 @@ document.addEventListener("keydown",ev=>{const mod=ev.ctrlKey||ev.metaKey,k=ev.k
  if(k==="PageDown"){goPage(cur+1);return}if(k==="PageUp"){goPage(cur-1);return}
  if(!x)return;
  if(k==="Delete"||k==="Backspace"){ev.preventDefault();doAct("del");return}
- if(k==="Escape"){select(null);return}
+ if(k==="Escape"){if(cropId){endCrop();return}select(null);return}
  if(k==="Enter"&&x.t==="texte"){ev.preventDefault();startEdit(x.id);return}
  const st=ev.shiftKey?10:1,mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[k];
  if(mv){ev.preventDefault();if(!ev.repeat)snap();x.x+=mv[0];x.y+=mv[1];live(x);drawSel();clearTimeout(thT.k);thT.k=setTimeout(()=>{thumb(cur);save()},300)}});
@@ -2773,6 +2829,7 @@ const T={
  enquete:{nom:"Enquête",f:[KICK,TIT,L("consigne","Consigne"),L("suspects","Suspects","list",{item:"Suspect",f:[L("emoji","Emoji"),L("service","Service"),L("surnom","Surnom"),L("temoignage","Témoignage","area")],mk:()=>({emoji:"🕵️",service:"",surnom:"",temoignage:""})}),L("coupable","Numéro du coupable (1 = premier suspect de la liste)","num"),L("bouton","Texte du bouton"),L("victoire","Message si on trouve le coupable","area"),L("echec","Message si on se trompe","area")]},
  test:{nom:"Test de personnalité",f:[KICK,TIT,L("profils","Les 4 profils (A, B, C, D)","list",{item:"Profil",fixed:4,f:[L("nom","Nom du profil"),L("description","Description","area")]}),L("questions","Questions (chaque réponse A, B, C, D donne un point au profil du même rang)","list",{item:"Question",f:[L("question","Question"),L("a","Réponse A"),L("b","Réponse B"),L("c","Réponse C"),L("d","Réponse D")],mk:()=>({question:"",a:"",b:"",c:"",d:""})})]},
  horoscope:{nom:"Horoscope",f:[KICK,TIT,L("consigne","Consigne"),L("signes","Prédictions","signs")]},
+ quiadit:{nom:"Qui a dit ça ?",f:[KICK,TIT,L("intro","Introduction","area"),L("melanger","Mélanger l'ordre des citations","bool"),L("citations","Citations","list",{item:"Citation",f:[L("phrase","La phrase culte"),L("reponse","Qui l'a dit (bonne réponse)"),L("autres","Autres propositions, séparées par des virgules"),L("anecdote","Petit mot de Lady après la réponse","area")],mk:()=>({phrase:"",reponse:"",autres:"",anecdote:""})}),L("bravo","Message si toutes les bonnes réponses"),L("moyen","Message si au moins la moitié"),L("rate","Message sinon")]},
  meme:{nom:"Meme",f:[KICK,L("image","Image du meme","image"),L("emoji","Emoji affiché s'il n'y a pas d'image"),L("legende","Légende","area"),L("curseur","Afficher le curseur de réaction","bool"),L("gauche","Texte à gauche du curseur"),L("droite","Texte à droite du curseur")]},
  cartes:{nom:"Cartes (évolutions, annonces…)",auto:1,f:[KICK,TIT,L("cartes","Cartes","list",{item:"Carte",f:[L("titre","Titre"),L("texte","Texte","area")],mk:()=>({titre:"",texte:""})}),L("texte","Texte en bas","area")]},
  agenda:{nom:"Agenda",auto:1,f:[KICK,TIT,L("evenements","Événements","list",{item:"Événement",f:[L("jour","Jour (chiffre)"),L("jourSem","Jour de la semaine abrégé"),L("titre","Titre"),L("texte","Texte","area")],mk:()=>({jour:"",jourSem:"",titre:"",texte:""})})]},
@@ -2812,7 +2869,8 @@ const SAMPLE={accueil:{ambiance:"blanc",mots:"",mois:"octobre",nom:"La Gazette d
  {type:"anniversaires",fond:"gris",duree:9,kicker:"Gazette des anniversaires 🎂",titre:"Des bougies vont être soufflées",personnes:[{nom:"Elodie F. & Camille G.",date:"13 oct."},{nom:"Jalan",date:"16 oct."},{nom:"Benjamin",date:"17 oct."},{nom:"Johann",date:"20 oct."},{nom:"Joao",date:"26 oct."},{nom:"Lucie",date:"31 oct."}],texte:"Gâteaux et cadeaux bienvenus. Quant à l'âge… certains secrets restent bien gardés. 🥂"},
  {type:"fin",fond:"blanc",kicker:"Ainsi s'achève votre gazette…",titre:"Les murs ont des oreilles… et moi, j'ai les noms. 🪶",texte:"Votre Lady retourne rôder près de la machine à café. D'ici la prochaine édition, soyez sages et évitez de lui donner de la matière. 👀",signature:"Lady Marketing"}
 ]};
-const blank=type=>{const o={type,fond:"blanc"};if(T[type].auto)o.duree=8;T[type].f.forEach(f=>{if(f.t==="list")o[f.k]=f.o.fixed?Array.from({length:f.o.fixed},()=>Object.fromEntries(f.o.f.map(x=>[x.k,""]))):[f.o.mk()];else if(f.t==="bool")o[f.k]=true;else if(f.t==="signs")o[f.k]=Array(12).fill("");else if(f.t==="select")o[f.k]=Object.keys(f.o)[0];else o[f.k]=""});if(type==="couverture")o.titre="La Gazette";if(type==="enquete"){o.coupable=1;o.bouton="J'accuse !"}if(type==="potin")o.bouton="Lire le potin";if(type==="meme"){o.emoji="😂";o.gauche="Ce n'est pas moi";o.droite="C'est tellement moi"}return o};
+const blank=type=>{const o={type,fond:"blanc"};if(T[type].auto)o.duree=8;T[type].f.forEach(f=>{if(f.t==="list")o[f.k]=f.o.fixed?Array.from({length:f.o.fixed},()=>Object.fromEntries(f.o.f.map(x=>[x.k,""]))):[f.o.mk()];else if(f.t==="bool")o[f.k]=true;else if(f.t==="signs")o[f.k]=Array(12).fill("");else if(f.t==="select")o[f.k]=Object.keys(f.o)[0];else o[f.k]=""});if(type==="couverture")o.titre="La Gazette";if(type==="enquete"){o.coupable=1;o.bouton="J'accuse !"}if(type==="potin")o.bouton="Lire le potin";if(type==="quiadit"){o.titre="Les phrases cultes";o.intro="Ces phrases ont résonné dans nos couloirs. Saurez-vous retrouver leur auteur ?";o.melanger=false;o.citations=[{phrase:"Vendredi, c'est boucherie !",reponse:"Andy Canali",autres:"Emmanuel Poyatos, Julien Maubon, Lucas Martinez",anecdote:"Notre Directeur Opérationnel ne plaisante jamais avec le menu du vendredi."},{phrase:"Votre deuxième phrase culte",reponse:"Prénom Nom",autres:"Prénom Nom, Prénom Nom, Prénom Nom",anecdote:""}];o.bravo="Rien ne vous échappe : Lady Marketing pourrait vous embaucher.";o.moyen="Pas mal ! Vous tendez l'oreille dans les couloirs.";o.rate="Il va falloir écouter un peu plus aux portes…"}
+ if(type==="meme"){o.emoji="😂";o.gauche="Ce n'est pas moi";o.droite="C'est tellement moi"}return o};
 
 /* ---------- État ---------- */
 let data,sel=-1,saveT,pvT;
@@ -3168,7 +3226,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797934744";
+const STUDIO_V="1797935337";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
