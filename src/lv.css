@@ -424,3 +424,8 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .mm-sl .rx{margin-top:8px;min-height:16px;text-align:center;font:400 12.5px/1.3 Rubik,sans-serif;color:#c41568}
 .reveal .mm-sl .mm-bub,.lv-play .mm-sl .mm-bub{animation:mmNudge 1.6s ease 1s 2}
 @keyframes mmNudge{0%,100%{margin-left:0}30%{margin-left:-10px}60%{margin-left:10px}}
+/* meme : textes plus lisibles même quand le bloc est petit */
+.mm-cap,.pc .mm-cap{font-size:19px!important;line-height:1.3!important}
+.mm-sl .row{font-size:13.5px!important}
+.mm-sl .rx{font-size:14.5px!important}
+.mm-bub{font-size:26px}
