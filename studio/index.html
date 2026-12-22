@@ -1705,6 +1705,24 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 @keyframes bdFlick{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.06,.94) rotate(-4deg)}50%{transform:scale(.95,1.07) rotate(3deg)}75%{transform:scale(1.04,.96) rotate(-2deg)}}
 @keyframes bdShine{0%{opacity:0;left:-40%}20%{opacity:1}100%{opacity:0;left:110%}}
 @media (prefers-reduced-motion:reduce){.reveal .bdw .bd-fl,.lv-play .bdw .bd-fl,.reveal .bdw .bd::after,.lv-play .bdw .bd::after{animation:none}}
+/* ===== Meme dans la DA : jauge bien visible ===== */
+.mmw{display:flex;flex-direction:column;gap:10px}
+.mmw .meme{border-radius:16px;box-shadow:0 10px 22px -14px rgba(45,63,88,.45);background:#fff!important}
+.mm-cap,.pc .mm-cap{margin:2px 0 0!important;text-align:center;font:400 16px/1.35 Rubik,sans-serif!important;color:#2D3F58!important}
+.mm-sl,.bg-blanc .mm-sl,.bg-blanc.pc .mm-sl,.dark .mm-sl{background:#fff!important;border:1.5px solid #f6cfe0;border-radius:18px;padding:30px 16px 12px!important;box-shadow:0 14px 28px -20px rgba(176,21,98,.5)}
+.mm-track{position:relative;height:14px;border-radius:99px;background:#f7e1eb;margin:0 6px}
+.mm-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v)*1%);border-radius:99px;background:linear-gradient(90deg,#f7b6d2,#E71C7C);transition:width .08s}
+.mm-track input[type=range]{position:absolute;left:-6px;right:-6px;top:50%;width:calc(100% + 12px)!important;height:34px!important;margin:0;transform:translateY(-50%);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.mm-track input::-webkit-slider-runnable-track{height:34px;background:transparent}
+.mm-track input::-moz-range-track{height:34px;background:transparent}
+.mm-track input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:2px;border-radius:50%;background:#fff;border:3px solid #E71C7C;box-shadow:0 4px 10px rgba(176,21,98,.4)}
+.mm-track input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #E71C7C;box-shadow:0 4px 10px rgba(176,21,98,.4)}
+.mm-bub{position:absolute;bottom:22px;left:calc(var(--v)*1%);transform:translateX(-50%);font-size:22px;line-height:1;pointer-events:none;transition:transform .15s}
+.mm-sl.on .mm-bub{transform:translateX(-50%) scale(1.15)}
+.mm-sl .row{margin-top:10px;font:400 11.5px/1.2 Rubik,sans-serif!important;color:#8a93a3!important}
+.mm-sl .rx{margin-top:8px;min-height:16px;text-align:center;font:400 12.5px/1.3 Rubik,sans-serif;color:#c41568}
+.reveal .mm-sl .mm-bub,.lv-play .mm-sl .mm-bub{animation:mmNudge 1.6s ease 1s 2}
+@keyframes mmNudge{0%,100%{margin-left:0}30%{margin-left:-10px}60%{margin-left:10px}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1917,8 +1935,8 @@ const R={
  horoscope:s=>{const Z=[["♈","Bélier"],["♉","Taureau"],["♊","Gémeaux"],["♋","Cancer"],["♌","Lion"],["♍","Vierge"],["♎","Balance"],["♏","Scorpion"],["♐","Sagittaire"],["♑","Capricorne"],["♒","Verseau"],["♓","Poissons"]],T=s.signes||[];
   return[{html:`${kick(s)}${h2(s)}${s.consigne?`<p class="small">${e(s.consigne)}</p>`:""}<div class="zod">${Z.map((z,i)=>`<button data-i="${i}" type="button"><b>${z[0]}</b>${z[1]}</button>`).join("")}</div><div class="out" style="min-height:96px"></div>`,
   init:el=>$$(".zod button",el).forEach(b=>b.onclick=()=>{$$(".zod button",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i;$(".out",el).innerHTML=`<div class="sticker" style="animation:in .3s"><h3>${Z[i][0]} ${Z[i][1]}</h3><p>${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p></div>`})}]},
- meme:s=>[{html:`${kick(s)}<div class="meme">${s.image?`<img src="${e(s.image)}" alt="">`:e(s.emoji||"😂")}</div><p class="cap">${e(s.legende)}</p>${s.curseur!==false?`<div class="slider"><div class="row"><span>${e(s.gauche||"Ce n'est pas moi")}</span><span>${e(s.droite||"C'est tellement moi")}</span></div><input type="range" min="0" max="100" value="0" aria-label="Votre réaction"><div class="small rx" style="text-align:center;min-height:18px">Glissez pour réagir 😂</div></div>`:""}`,
-  init:el=>{const r=$("input",el),o=$(".rx",el);if(r)r.oninput=()=>{const v=+r.value;o.textContent=v<25?"Hmm, personne ne vous croit. 👀":v<60?"Ça vous est déjà arrivé, avouez. 😏":v<90?"Vous vous reconnaissez bien là. 😂":"C'est littéralement vous. 😭"}}}],
+ meme:s=>[{html:`<div class="mmw">${kick(s)}<div class="meme">${s.image?`<img src="${e(s.image)}" alt="">`:e(s.emoji||"😂")}</div>${s.legende?`<p class="cap mm-cap">${e(s.legende)}</p>`:""}${s.curseur!==false?`<div class="slider mm-sl" style="--v:50"><div class="mm-track"><div class="mm-fill"></div><span class="mm-bub" aria-hidden="true">🤔</span><input type="range" min="0" max="100" value="50" aria-label="Votre réaction"></div><div class="row"><span>${e(s.gauche||"Ce n'est pas moi")}</span><span>${e(s.droite||"C'est tellement moi")}</span></div><div class="rx">Glissez la jauge pour réagir</div></div>`:""}</div>`,
+  init:el=>{const r=$("input",el),o=$(".rx",el),sl=$(".mm-sl",el),b=$(".mm-bub",el);if(r)r.oninput=()=>{const v=+r.value;sl.style.setProperty("--v",v);sl.classList.add("on");b.textContent=v<20?"😐":v<45?"🤔":v<70?"😏":v<90?"😂":"😭";o.textContent=v<20?"Hmm, personne ne vous croit. 👀":v<45?"Vraiment ? On a des doutes…":v<70?"Ça vous est déjà arrivé, avouez.":v<90?"Vous vous reconnaissez bien là.":"C'est littéralement vous."}}}],
  cartes:s=>[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="cards" style="display:grid;gap:10px">${(s.cartes||[]).map(c=>`<div class="sticker"><h3>${e(c.titre)}</h3><p>${e(c.texte)}</p></div>`).join("")}</div><div class="grow"></div>${paras(s.texte,"texte")}`}],
  agenda:s=>[{auto:1,html:`<div class="agw">${kick(s)}${h2(s)}<div class="ag">${(s.evenements||[]).map(v=>`<div class="ev agi"><span class="d">${e(v.jour)}<small>${e(v.jourSem)}</small></span><div class="agt"><h3>${e(v.titre)}</h3>${v.texte?`<p>${e(v.texte)}</p>`:""}</div></div>`).join("")}</div></div>`}],
  potin:s=>[{html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="sticker"><div class="blur">${paras(s.texte,"texte")}</div></div><div class="grow"></div><button class="btn w rev" type="button" style="align-self:center">${e(s.bouton||"Lire le potin")}</button>`,
@@ -3126,7 +3144,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797929093";
+const STUDIO_V="1797929304";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
