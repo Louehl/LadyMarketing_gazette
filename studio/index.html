@@ -2021,6 +2021,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .mmw .meme img.mm-out{position:relative;object-fit:contain!important;object-position:50% 50%!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
 @keyframes mysArrive{0%,100%{box-shadow:0 0 0 0 rgba(231,28,124,0)}40%{box-shadow:0 0 0 10px rgba(231,28,124,.25)}}
 .mys-arrive{animation:mysArrive 1.2s ease 2;border-radius:16px}
+.mmw .meme img.mm-out{position:absolute!important;inset:0!important;margin:auto}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -3528,7 +3529,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797956739";
+const STUDIO_V="1797956899";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
