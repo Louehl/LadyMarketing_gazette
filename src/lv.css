@@ -564,3 +564,10 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 /* Contenu des pages recentré à l'intérieur de l'encadrement doré */
 .lv-anc .book:not(.lvEdBook) .lv-pg{scale:.82;transform-origin:50% 50%}
 .lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.82;transform-origin:50% 50%}
+/* Éditeur : la page éditable = la zone intérieure du cadre ; le cadre doré est dessiné autour, comme dans le livre */
+.lv-anc .book.lvEdBook{margin:9% 0}
+.lv-anc .book.lvEdBook .pg.pg-r{overflow:visible!important;-webkit-mask:none!important;mask:none!important;box-shadow:none!important}
+.lv-anc .book.lvEdBook .pg.pg-r::before{content:""!important;display:block!important;position:absolute!important;inset:-11%!important;z-index:-1!important;border-radius:3px;background:radial-gradient(ellipse 85% 80% at 50% 48%,#fdf6ea 0,#f8eedd 60%,#efe0c6 100%)!important;box-shadow:0 18px 40px -18px rgba(60,30,40,.45),0 0 0 1px rgba(120,80,60,.12)!important;pointer-events:none!important}
+.lv-anc .book.lvEdBook .pg.pg-r::after{content:""!important;inset:-11%!important;background:var(--tx-cadre) center/100% 100% no-repeat!important;mix-blend-mode:normal!important;opacity:1!important;pointer-events:none!important;z-index:30!important}
+.lv-anc .book.lvEdBook .pg.pg-r>.pc{outline:1px dashed rgba(184,137,74,.35);outline-offset:0}
+.lv-anc .lvSpread{gap:7%!important}
