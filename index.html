@@ -1738,7 +1738,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1797956899";
+const GZ_V="1797958615";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -2476,7 +2476,7 @@ const STX={titre:["Votre titre","center",420],soustitre:["Un sous-titre élégan
 const usesOf=k=>L.pages.reduce((n,p)=>n+p.els.filter(x=>x.t==="texte"&&x.sty===k).length,0);
 const stPrev=(st,txt,max)=>`<span style="font-family:${(LVFONTS[st.f]||LVFONTS.rubik)[1]};font-size:${Math.min(max||26,Math.max(11,st.s*.6))}px;font-weight:${st.b?700:400};font-style:${st.i?"italic":"normal"};${st.u?"text-decoration:underline;":""}${st.up?"text-transform:uppercase;":""}letter-spacing:${(st.ls||0)/100}em;color:${st.bg&&st.c==="#ffffff"?"#fff":st.c};${st.bg?`background:${st.bg};padding:3px 10px;border-radius:${Math.min(99,st.rad||0)}px;`:""}">${e(txt)}</span>`;
 const detach=x=>{if(!x||!x.sty)return;const st=lvStyle(x.sty)||{};const nm=st.n||"";LVTP.forEach(p=>{if(st[p]!==undefined)x[p]=st[p];else delete x[p]});delete x.sty;toast(`Ce texte n’utilise plus le style « ${nm} »`)};
-const DECOS={baroque:{n:"Cadre baroque doré",src:"visuels/cadres/cadre-baroque.webp",w:420,h:526},ovale:{n:"Cadre ovale fleuri",src:"visuels/cadres/cadre-ovale.webp",w:220,h:283}};
+const DECOS={baroque:{n:"Cadre baroque doré",src:"visuels/cadres/cadre-baroque.webp",w:420,h:526},ovale:{n:"Cadre ovale fleuri",src:"visuels/cadres/cadre-ovale.webp",w:220,h:283},bandeau:{n:"Bandeau ruban bordeaux",src:"visuels/cadres/bandeau.svg",w:420,h:85}};
 const FORMES={rect:{n:"Rectangle",o:{t:"forme",k:"rect",bg:"#FCE7F0",w:220,h:140}},arr:{n:"Carte arrondie",o:{t:"forme",k:"rect",bg:"#ffffff",rad:18,sh:1,w:220,h:150}},
  rond:{n:"Rond",o:{t:"forme",k:"rond",bg:"#E71C7C",w:140,h:140}},ligne:{n:"Ligne",o:{t:"forme",k:"ligne",bc:"#2D3F58",bw:2,w:220,h:12}},
  cadre:{n:"Cadre",o:{t:"forme",k:"rect",bc:"#c9a24e",bw:2,w:260,h:180}},pill:{n:"Pastille",o:{t:"forme",k:"rect",bg:"#2D3F58",rad:99,w:200,h:44}},
