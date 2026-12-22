@@ -1848,6 +1848,18 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .hz-back{border:0;border-radius:99px;background:#2D3F58;color:#fff;font:400 12.5px/1 Rubik,sans-serif;padding:9px 16px;cursor:pointer}
 .hz-back:hover{background:#E71C7C}
 @keyframes hzIn{from{opacity:0;transform:translateY(8px) scale(.94)}}
+/* ===== Livre façon « élégance florale » : papier crème, cadre doré, camée, cachet ===== */
+.bk-camee,.bk-cachet{display:none}
+.lv-anc .book .pg::after,.lv-anc .book.single .pg-r::after{background:linear-gradient(to right,rgba(90,60,40,.16),rgba(90,60,40,0) 5%),var(--tx-cadre) center/100% 100% no-repeat,radial-gradient(ellipse 85% 80% at 50% 48%,#fdf6ea 0,#f8eedd 60%,#efe0c6 100%)!important;mix-blend-mode:multiply!important;opacity:1!important}
+.lv-anc .book:not(.single) .pg-l::after{background:linear-gradient(to left,rgba(90,60,40,.28),rgba(90,60,40,.07) 3%,rgba(255,255,255,0) 12%),var(--tx-cadre) center/100% 100% no-repeat,radial-gradient(ellipse 90% 80% at 40% 48%,#fdf6ea 0,#f8eedd 60%,#efe0c6 100%)!important}
+.lv-anc .book:not(.single) .pg-r::after{background:linear-gradient(to right,rgba(90,60,40,.28),rgba(90,60,40,.07) 3%,rgba(255,255,255,0) 12%),var(--tx-cadre) center/100% 100% no-repeat,radial-gradient(ellipse 90% 80% at 60% 48%,#fdf6ea 0,#f8eedd 60%,#efe0c6 100%)!important}
+.lv-anc .bk-camee{display:block;position:absolute;z-index:45;pointer-events:none;left:50%;top:0;width:clamp(44px,7.5%,78px);height:auto;transform:translate(-50%,-34%);filter:drop-shadow(0 4px 5px rgba(60,20,20,.3))}
+.lv-anc .book.single .bk-camee{width:clamp(40px,13%,70px)}
+.lv-anc .bk-cachet{display:block;position:absolute;z-index:45;pointer-events:none;right:4.5%;bottom:3.5%;width:clamp(40px,7%,74px);height:auto;transform:rotate(-8deg);filter:drop-shadow(0 4px 5px rgba(60,10,20,.35))}
+.lv-anc .book.single .bk-cachet{width:clamp(38px,12%,66px);right:5%}
+.hb-gz .bk-camee,.hb-gz .bk-cachet,#meas .bk-camee,#meas .bk-cachet{display:none!important}
+@media (min-width:701px){.lv-anc #stage{background:var(--tx-fond2) center/cover no-repeat,#e8c4c0!important}}
+.lv-anc .book.single .bk-camee{display:none!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1898,7 +1910,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 </section>
 <section id="stage" aria-label="La gazette">
   <div class="bk-top"><span class="av" id="hIni"></span><span><span id="hName"></span> <small id="hMois"></small></span><span class="sp"></span><span id="folio"></span><button id="vwT" type="button" title="Changer l’affichage : une page ou deux pages"></button><button id="close" type="button" aria-label="Refermer la gazette">✕</button></div>
-  <div class="book" id="book"><div class="pg pg-l" id="pl"></div><div class="pg pg-r" id="pr"></div><i class="bk-rib" aria-hidden="true"></i><span class="bk-deco" aria-hidden="true"><img class="bk-rose a" src="picto/rose.webp" alt=""><img class="bk-rose b" src="picto/rose2.webp" alt=""></span></div>
+  <div class="book" id="book"><div class="pg pg-l" id="pl"></div><div class="pg pg-r" id="pr"></div><i class="bk-rib" aria-hidden="true"></i><img class="bk-camee" src="visuels/livre/camee.webp" alt="" aria-hidden="true"><img class="bk-cachet" src="visuels/livre/cachet.webp" alt="" aria-hidden="true"><span class="bk-deco" aria-hidden="true"><img class="bk-rose a" src="picto/rose.webp" alt=""><img class="bk-rose b" src="picto/rose2.webp" alt=""></span></div>
   <div class="book" id="meas" aria-hidden="true" style="position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none"><div class="pg pg-r"></div></div>
   <div class="bk-nav"><button id="prev" type="button">‹ Page précédente</button><button id="next" type="button">Page suivante ›</button></div>
 </section>
@@ -2337,7 +2349,7 @@ document.body.style.setProperty("--fr-ovale",`url("${srcOf("visuels/cadres/cadre
 document.body.style.setProperty("--fr-noeud",`url("${srcOf("visuels/cadres/noeud.webp")}")`);document.body.style.setProperty("--fr-rose",`url("${srcOf("visuels/cadres/rose-medaillon.webp")}")`);
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-fond",`url("${srcOf("visuels/livre/fond-rose.webp")}")`);bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
+const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cadre",`url("${srcOf("visuels/livre/cadre-page.webp")}")`);document.querySelectorAll(".bk-camee,.bk-cachet").forEach(i=>{const f=i.classList.contains("bk-camee")?"camee":"cachet";i.src=srcOf("visuels/livre/"+f+".webp")});bs.setProperty("--tx-fond2",`url("${srcOf("visuels/livre/fond-rose-large.webp")}")`);bs.setProperty("--tx-fond",`url("${srcOf("visuels/livre/fond-rose.webp")}")`);bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
 if(!LV&&!D.__canvas&&!D.__map&&!document.body.classList.contains("hb-gz")&&(((D.livre||{}).support)||"ancien")==="ancien"){document.body.classList.add("lv-on","lv-blk");lvAnc()}
 if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien")lvAnc();if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
@@ -3327,7 +3339,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797938956";
+const STUDIO_V="1797939227";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
