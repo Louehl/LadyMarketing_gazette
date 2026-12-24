@@ -1046,3 +1046,15 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
  .lv-anc .bk-nav button{font-size:15px!important;padding:11px 18px!important}
 }
 .bk-cachet,.lv-anc .bk-cachet{display:none!important}
+/* Horoscope : dates sous les signes, prédiction en fenêtre */
+.hz-g{gap:2px 6px!important}
+.hz-g button{display:flex;flex-direction:column;align-items:center}
+.hz-d{display:block;margin-top:1px;font:400 8.5px/1.15 Rubik,sans-serif;color:#8a7f78;white-space:nowrap;letter-spacing:.01em}
+.hz-win{width:min(520px,94vw)!important}
+.hz-win .hz-big{width:46%;max-width:190px;height:auto;display:block;margin:0 auto 4px}
+.hz-dd{margin:0 0 10px;font:400 12px/1 Rubik,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a7824a}
+.hz-win .hz-txt{margin:0;font:400 18px/1.6 Rubik,sans-serif;color:#2D3F58;text-align:left}
+.hz-win .vf-sig{display:block;text-align:right;font-size:28px!important;margin:4px 0 0}
+.hz-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.hz-nav .hz-p,.hz-nav .hz-n{width:40px;height:40px;border-radius:50%;border:1px solid #e6d0a6;background:#fff;color:#2D3F58;font:400 24px/1 Rubik,sans-serif;cursor:pointer}
+.hz-nav .vf-mnext{margin-top:0}

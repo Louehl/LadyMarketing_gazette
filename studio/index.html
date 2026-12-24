@@ -2345,6 +2345,18 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
  .lv-anc .bk-nav button{font-size:15px!important;padding:11px 18px!important}
 }
 .bk-cachet,.lv-anc .bk-cachet{display:none!important}
+/* Horoscope : dates sous les signes, prédiction en fenêtre */
+.hz-g{gap:2px 6px!important}
+.hz-g button{display:flex;flex-direction:column;align-items:center}
+.hz-d{display:block;margin-top:1px;font:400 8.5px/1.15 Rubik,sans-serif;color:#8a7f78;white-space:nowrap;letter-spacing:.01em}
+.hz-win{width:min(520px,94vw)!important}
+.hz-win .hz-big{width:46%;max-width:190px;height:auto;display:block;margin:0 auto 4px}
+.hz-dd{margin:0 0 10px;font:400 12px/1 Rubik,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a7824a}
+.hz-win .hz-txt{margin:0;font:400 18px/1.6 Rubik,sans-serif;color:#2D3F58;text-align:left}
+.hz-win .vf-sig{display:block;text-align:right;font-size:28px!important;margin:4px 0 0}
+.hz-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.hz-nav .hz-p,.hz-nav .hz-n{width:40px;height:40px;border-radius:50%;border:1px solid #e6d0a6;background:#fff;color:#2D3F58;font:400 24px/1 Rubik,sans-serif;cursor:pointer}
+.hz-nav .vf-mnext{margin-top:0}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2564,12 +2576,13 @@ const R={
     if(i>=Q.length){const k=t.indexOf(Math.max(...t)),p=P[k]||{};box.innerHTML=`<p class="small" style="text-align:center">Vous êtes…</p><div class="q" style="font-size:24px;color:#E71C7C">${e(p.nom)}</div><p style="text-align:center">${e(p.description)}</p><div style="text-align:center;margin-top:10px"><button class="btn" type="button">Refaire le test</button></div>`;$(".btn",box).onclick=()=>{i=0;t=[0,0,0,0];show()};return}
     const q=Q[i];box.innerHTML=`<div class="bar2"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${e(q.question)}</div>${[q.a,q.b,q.c,q.d].map((r,k)=>r?`<button class="opt" data-k="${k}" type="button">${e(r)}</button>`:"").join("")}`;
     $$(".opt",box).forEach(b=>b.onclick=()=>{t[+b.dataset.k]++;i++;show()})};show()}}],
- horoscope:s=>{const Z=[["belier","Bélier"],["taureau","Taureau"],["gemeaux","Gémeaux"],["cancer","Cancer"],["lion","Lion"],["vierge","Vierge"],["balance","Balance"],["scorpion","Scorpion"],["sagittaire","Sagittaire"],["capricorne","Capricorne"],["verseau","Verseau"],["poissons","Poissons"]],T=s.signes||[],im=k=>srcOf("visuels/zodiaque/"+k+".webp");
-  return[{html:`<div class="hz">${kick(s)}${h2(s)}${s.consigne?`<p class="hz-c">${e(s.consigne)}</p>`:""}<div class="hz-st"><div class="hz-g">${Z.map((z,i)=>`<button data-i="${i}" type="button" style="--i:${i}" aria-label="${z[1]}"><img src="${im(z[0])}" alt="" loading="lazy" draggable="false"></button>`).join("")}</div><div class="hz-out" hidden></div></div></div>`,
-  init:el=>{const g=$(".hz-g",el),o=$(".hz-out",el);["pointerdown","touchstart"].forEach(t=>el.querySelector(".hz-st").addEventListener(t,ev=>ev.stopPropagation()));
-   const close=()=>{o.hidden=true;g.classList.remove("hz-hide")};
-   $$(".hz-g button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,z=Z[i];o.innerHTML=`<div class="hz-card"><img class="hz-big" src="${im(z[0])}" alt="${z[1]}"><p class="hz-txt">${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p><span class="vf-sig">Lady Marketing</span><button class="hz-back" type="button">← Tous les signes</button></div>`;g.classList.add("hz-hide");o.hidden=false;$(".hz-back",o).onclick=close;
-    try{const Tt=window.__gzT;if(Tt){Tt.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"horoscope",q:z[1]}});Tt.flush()}}catch(err){}})}}]},
+ horoscope:s=>{const Z=[["belier","Bélier","21 mars – 19 avril"],["taureau","Taureau","20 avril – 20 mai"],["gemeaux","Gémeaux","21 mai – 20 juin"],["cancer","Cancer","21 juin – 22 juillet"],["lion","Lion","23 juillet – 22 août"],["vierge","Vierge","23 août – 22 sept."],["balance","Balance","23 sept. – 22 oct."],["scorpion","Scorpion","23 oct. – 21 nov."],["sagittaire","Sagittaire","22 nov. – 21 déc."],["capricorne","Capricorne","22 déc. – 19 janv."],["verseau","Verseau","20 janv. – 18 févr."],["poissons","Poissons","19 févr. – 20 mars"]],T=s.signes||[],im=k=>srcOf("visuels/zodiaque/"+k+".webp");
+  return[{html:`<div class="hz">${kick(s)}${h2(s)}${s.consigne?`<p class="hz-c">${e(s.consigne)}</p>`:""}<div class="hz-st"><div class="hz-g">${Z.map((z,i)=>`<button data-i="${i}" type="button" style="--i:${i}" aria-label="${z[1]}, ${z[2]}"><img src="${im(z[0])}" alt="" loading="lazy" draggable="false"><span class="hz-d">${z[2]}</span></button>`).join("")}</div></div></div>`,
+  init:el=>{["pointerdown","touchstart"].forEach(t=>el.querySelector(".hz-st").addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
+   const pop=i=>{const z=Z[i];const md=document.createElement("div");md.className="vf-mod";md.innerHTML=`<div class="vf-win y hz-win"><button class="vf-x" type="button" aria-label="Fermer">×</button><img class="hz-big" src="${im(z[0])}" alt="${z[1]}"><p class="hz-dd">${z[2]}</p><p class="hz-txt">${e(T[i]||"Les astres sont restés muets ce mois-ci.")}</p><span class="vf-sig">Lady Marketing</span><div class="hz-nav"><button class="hz-p" type="button" aria-label="Signe précédent">‹</button><button class="vf-mnext hz-ok" type="button">Merci, votre Lady ✦</button><button class="hz-n" type="button" aria-label="Signe suivant">›</button></div></div>`;
+    const cl=()=>{md.classList.add("out");setTimeout(()=>md.remove(),250)};md.querySelector(".vf-x").onclick=cl;md.querySelector(".hz-ok").onclick=cl;md.querySelector(".hz-p").onclick=()=>{md.remove();pop((i+11)%12)};md.querySelector(".hz-n").onclick=()=>{md.remove();pop((i+1)%12)};md.addEventListener("click",ev=>{if(ev.target===md)cl()});["pointerdown","touchstart","keydown"].forEach(t=>md.addEventListener(t,ev=>ev.stopPropagation()));document.body.appendChild(md);
+    try{const Tt=window.__gzT;if(Tt){Tt.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"horoscope",q:z[1]}});Tt.flush()}}catch(err){}};
+   $$(".hz-g button",el).forEach(b=>b.onclick=()=>pop(+b.dataset.i))}}]},
  mystere:s=>[{html:`<div class="mys">${kick(s)}<div class="mys-env"><div class="mys-wh" aria-hidden="true">${["chut…","psst…","tu savais ?","entre nous…","ne le répète pas","on dit que…"].map((w,i)=>`<i style="--i:${i}">${w}</i>`).join("")}</div><div class="mys-back"></div><div class="mys-letter"><div class="mys-in">${h2(s)}<div class="mys-sc" tabindex="0">${paras(s.texte,"texte")}<p class="mys-fin"><button class="mys-turn" type="button">${e(s.fin||"Tournez donc la page…")} <span>→</span></button></p></div><div class="mys-fade"></div></div></div><div class="mys-front"></div><div class="mys-flap"></div><button class="mys-open" type="button" aria-label="${e(s.bouton||"Briser le sceau")}"><img src="${srcOf("visuels/livre/cachet.webp")}" alt=""><span class="mys-shard a"></span><span class="mys-shard b"></span></button></div><p class="mys-acc">${e(s.accroche||"")}</p><button class="mys-btn" type="button">${e(s.bouton||"Briser le sceau")} <span>🔓</span></button></div>`,
   init:el=>{const w=$(".mys",el),sc=$(".mys-sc",el);["pointerdown","touchstart","touchmove","wheel"].forEach(t=>sc.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
    const upd=()=>{const left=sc.scrollHeight-sc.clientHeight-sc.scrollTop;$(".mys-fade",el).style.opacity=left>6?1:0};sc.addEventListener("scroll",upd,{passive:true});
@@ -3885,7 +3898,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798122045";
+const STUDIO_V="1798122114";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
