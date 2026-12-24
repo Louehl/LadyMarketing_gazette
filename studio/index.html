@@ -2130,6 +2130,21 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .pt-nav button:hover:not(:disabled){background:#8c1d3a}
 .pt-nav .pt-pp{background:#fff;color:#2D3F58;border:1.5px solid #ead7b4;padding:9px 14px}
 .pt-nav .pt-pp:disabled{opacity:.35;cursor:default}
+/* Potin : plusieurs photos ensemble (collage) */
+.pt-col{display:grid;gap:12px;padding:4px 6px;grid-template-columns:repeat(3,1fr)}
+.pt-col.n2,.pt-col.n4{grid-template-columns:repeat(2,1fr)}
+.pt-cp{margin:0;background:#fff;padding:5px 5px 7px;border-radius:2px;box-shadow:0 10px 18px -12px rgba(60,30,20,.6),0 0 0 1px rgba(201,161,95,.25);cursor:zoom-in;transform:rotate(calc((var(--q) % 3 - 1) * 2.5deg));transition:transform .25s ease;animation:ptDrop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.25s + var(--q) * .09s)}
+.pt-cp:hover{transform:rotate(0) scale(1.05);z-index:2;position:relative}
+.pt-cp img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pt-cp figcaption{margin-top:4px;font:400 15px/1.1 "Great Vibes",cursive;color:#8c1d3a}
+.pt-colh{margin:-4px 0 0;font:400 10.5px/1 Rubik,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a7824a}
+.pt-zoom{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(30,10,18,.82);animation:ptLb .2s ease}
+.pt-zoom figure{margin:0;background:#fff;padding:8px 8px 12px;border-radius:3px;max-width:min(88vw,620px)}
+.pt-zoom img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+.pt-zoom figcaption{margin-top:6px;text-align:center;font:400 24px/1.1 "Great Vibes",cursive;color:#8c1d3a}
+.pt-zoom button{position:absolute;border:0;background:rgba(255,250,240,.94);color:#2D3F58;border-radius:50%;width:44px;height:44px;font:400 26px/1 Rubik,sans-serif;cursor:pointer}
+.pt-zx{top:16px;right:16px}.pt-zp{left:16px;top:50%;margin-top:-22px}.pt-zn{right:16px;top:50%;margin-top:-22px}
+.pt-zc{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:400 12px Rubik,sans-serif;letter-spacing:.2em;color:#f6e2b3}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2417,10 +2432,11 @@ const R={
    const modal=()=>{const lb=document.createElement("div");lb.className="pt-mod";let pi=0,k=0,P=[];
     const body=()=>{const it=ITEMS[pi];P=(it.photos||[]).filter(x=>x&&x.image);k=0;let w=0;
      const words=String(it.texte||"").split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${p.split(/(\s+)/).map(x=>/^\s+$/.test(x)?x:`<span class="pt-w" style="--w:${Math.min(w++,70)}">${e(x)}</span>`).join("")}</p>`).join("");
-     lb.innerHTML=`<div class="pt-win"><button class="pt-x" type="button" aria-label="Fermer">×</button><canvas class="pt-cv"></canvas>${(it.kicker||s.kicker)?`<p class="pt-mk">${e(it.kicker||s.kicker)}</p>`:""}${it.titre?`<h3 class="pt-mt">${e(it.titre)}</h3>`:""}<div class="pt-mbody">${P.length?`<div class="pt-gal"><figure class="pt-big"><img alt=""><figcaption></figcaption></figure>${P.length>1?`<button class="pt-gp" type="button" aria-label="Photo précédente">‹</button><button class="pt-gn" type="button" aria-label="Photo suivante">›</button><div class="pt-dots">${P.map((_,q)=>`<i data-q="${q}"></i>`).join("")}</div>`:""}</div>`:""}<div class="pt-mtxt">${words}</div></div><p class="pt-sig">Lady Marketing</p>${ITEMS.length>1?`<div class="pt-nav"><button class="pt-pp" type="button" ${pi?"":"disabled"}>←</button><span>Potin ${pi+1} / ${ITEMS.length}</span><button class="pt-pn" type="button">${pi<ITEMS.length-1?"Potin suivant →":"↺ Revoir le premier"}</button></div>`:""}</div>`;
+     lb.innerHTML=`<div class="pt-win"><button class="pt-x" type="button" aria-label="Fermer">×</button><canvas class="pt-cv"></canvas>${(it.kicker||s.kicker)?`<p class="pt-mk">${e(it.kicker||s.kicker)}</p>`:""}${it.titre?`<h3 class="pt-mt">${e(it.titre)}</h3>`:""}<div class="pt-mbody">${P.length===1?`<div class="pt-gal"><figure class="pt-big"><img alt=""><figcaption></figcaption></figure></div>`:P.length>1?`<div class="pt-col n${Math.min(P.length,6)}">${P.map((x,q)=>`<figure class="pt-cp" style="--q:${q}" data-q="${q}"><img src="${e(x.image)}" alt="" loading="lazy">${x.legende?`<figcaption>${e(x.legende)}</figcaption>`:""}</figure>`).join("")}</div><p class="pt-colh">Cliquez sur une photo pour l'agrandir</p>`:""}<div class="pt-mtxt">${words}</div></div><p class="pt-sig">Lady Marketing</p>${ITEMS.length>1?`<div class="pt-nav"><button class="pt-pp" type="button" ${pi?"":"disabled"}>←</button><span>Potin ${pi+1} / ${ITEMS.length}</span><button class="pt-pn" type="button">${pi<ITEMS.length-1?"Potin suivant →":"↺ Revoir le premier"}</button></div>`:""}</div>`;
      lb.querySelector(".pt-x").onclick=close;const gp=lb.querySelector(".pt-gp"),gn=lb.querySelector(".pt-gn");if(gp)gp.onclick=()=>{k=(k-1+P.length)%P.length;show()};if(gn)gn.onclick=()=>{k=(k+1)%P.length;show()};lb.querySelectorAll(".pt-dots i").forEach(d=>d.onclick=()=>{k=+d.dataset.q;show()});
      const pp=lb.querySelector(".pt-pp"),pn=lb.querySelector(".pt-pn");if(pp)pp.onclick=()=>{if(pi>0){pi--;body()}};if(pn)pn.onclick=()=>{pi=pi<ITEMS.length-1?pi+1:0;body()};show();burst()};
-    const show=()=>{if(!P.length)return;const im=lb.querySelector(".pt-big img"),fc=lb.querySelector(".pt-big figcaption");im.src=P[k].image;fc.textContent=P[k].legende||"";fc.hidden=!P[k].legende;lb.querySelectorAll(".pt-dots i").forEach((d,q)=>d.classList.toggle("on",q===k));const f=lb.querySelector(".pt-big");f.classList.remove("in");void f.offsetWidth;f.classList.add("in")};
+    const zoom=q=>{let z=q;const o=document.createElement("div");o.className="pt-zoom";const rz=()=>{o.innerHTML=`<figure><img src="${e(P[z].image)}" alt="">${P[z].legende?`<figcaption>${e(P[z].legende)}</figcaption>`:""}</figure><button class="pt-zp" type="button" aria-label="Précédente">‹</button><button class="pt-zn" type="button" aria-label="Suivante">›</button><button class="pt-zx" type="button" aria-label="Fermer">×</button><span class="pt-zc">${z+1} / ${P.length}</span>`;o.querySelector(".pt-zp").onclick=ev=>{ev.stopPropagation();z=(z-1+P.length)%P.length;rz()};o.querySelector(".pt-zn").onclick=ev=>{ev.stopPropagation();z=(z+1)%P.length;rz()};o.querySelector(".pt-zx").onclick=ev=>{ev.stopPropagation();o.remove()}};rz();o.addEventListener("click",ev=>{if(ev.target===o)o.remove()});lb.appendChild(o)};
+    const show=()=>{lb.querySelectorAll(".pt-cp").forEach(f=>f.onclick=()=>zoom(+f.dataset.q));if(P.length!==1)return;const im=lb.querySelector(".pt-big img"),fc=lb.querySelector(".pt-big figcaption");im.src=P[k].image;fc.textContent=P[k].legende||"";fc.hidden=!P[k].legende;lb.querySelectorAll(".pt-dots i").forEach((d,q)=>d.classList.toggle("on",q===k));const f=lb.querySelector(".pt-big");f.classList.remove("in");void f.offsetWidth;f.classList.add("in")};
     const close=()=>{lb.classList.add("out");setTimeout(()=>lb.remove(),300);document.removeEventListener("keydown",kd,true)};
     const kd=ev=>{ev.stopPropagation();if(ev.key==="Escape")close();if(P.length>1&&ev.key==="ArrowRight"){k=(k+1)%P.length;show()}if(P.length>1&&ev.key==="ArrowLeft"){k=(k-1+P.length)%P.length;show()}};
     const burst=()=>{if(RED)return;const cv=lb.querySelector(".pt-cv"),win=lb.querySelector(".pt-win");setTimeout(()=>{if(!cv.isConnected)return;const W=win.offsetWidth,H=win.offsetHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);const Q=[],C=["#f6d88c","#e3b860","#fff3cf","#E71C7C","#f4a9c8"];for(let q=0;q<120;q++){const a=-Math.PI*Math.random(),v=2+Math.random()*6;Q.push({x:W/2,y:40,vx:Math.cos(a)*v*1.5,vy:Math.sin(a)*v,s:1+Math.random()*2.5,c:C[q%5],l:1})}let t0=performance.now();const fr=t=>{const z=Math.min(1.5,(t-t0)/16.7);t0=t;c.clearRect(0,0,W,H);let al=0;Q.forEach(p=>{if(p.l<=0)return;al++;p.vy+=.13*z;p.x+=p.vx*z;p.y+=p.vy*z;p.l-=.011*z;c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.s,0,7);c.fill()});if(al&&cv.isConnected)requestAnimationFrame(fr);else c.clearRect(0,0,W,H)};requestAnimationFrame(fr)},250)};
@@ -3659,7 +3675,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798105154";
+const STUDIO_V="1798106249";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};

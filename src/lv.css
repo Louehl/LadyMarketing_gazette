@@ -831,3 +831,18 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .pt-nav button:hover:not(:disabled){background:#8c1d3a}
 .pt-nav .pt-pp{background:#fff;color:#2D3F58;border:1.5px solid #ead7b4;padding:9px 14px}
 .pt-nav .pt-pp:disabled{opacity:.35;cursor:default}
+/* Potin : plusieurs photos ensemble (collage) */
+.pt-col{display:grid;gap:12px;padding:4px 6px;grid-template-columns:repeat(3,1fr)}
+.pt-col.n2,.pt-col.n4{grid-template-columns:repeat(2,1fr)}
+.pt-cp{margin:0;background:#fff;padding:5px 5px 7px;border-radius:2px;box-shadow:0 10px 18px -12px rgba(60,30,20,.6),0 0 0 1px rgba(201,161,95,.25);cursor:zoom-in;transform:rotate(calc((var(--q) % 3 - 1) * 2.5deg));transition:transform .25s ease;animation:ptDrop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.25s + var(--q) * .09s)}
+.pt-cp:hover{transform:rotate(0) scale(1.05);z-index:2;position:relative}
+.pt-cp img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pt-cp figcaption{margin-top:4px;font:400 15px/1.1 "Great Vibes",cursive;color:#8c1d3a}
+.pt-colh{margin:-4px 0 0;font:400 10.5px/1 Rubik,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a7824a}
+.pt-zoom{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(30,10,18,.82);animation:ptLb .2s ease}
+.pt-zoom figure{margin:0;background:#fff;padding:8px 8px 12px;border-radius:3px;max-width:min(88vw,620px)}
+.pt-zoom img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+.pt-zoom figcaption{margin-top:6px;text-align:center;font:400 24px/1.1 "Great Vibes",cursive;color:#8c1d3a}
+.pt-zoom button{position:absolute;border:0;background:rgba(255,250,240,.94);color:#2D3F58;border-radius:50%;width:44px;height:44px;font:400 26px/1 Rubik,sans-serif;cursor:pointer}
+.pt-zx{top:16px;right:16px}.pt-zp{left:16px;top:50%;margin-top:-22px}.pt-zn{right:16px;top:50%;margin-top:-22px}
+.pt-zc{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:400 12px Rubik,sans-serif;letter-spacing:.2em;color:#f6e2b3}
