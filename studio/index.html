@@ -2266,6 +2266,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .vf-win .vf-mot p{font-size:14.5px}
 .vf-mnext{margin-top:14px;border:0;border-radius:99px;padding:12px 22px;font:400 15px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 10px 20px -10px rgba(122,22,49,.8);cursor:pointer;animation:finPulse 1.6s ease-in-out infinite}
 .vf-mnext span{display:inline-block;animation:vfNudge 1s ease-in-out infinite}
+.sdg .q{font:400 21px/1.35 Rubik,sans-serif!important;color:#2D3F58!important;letter-spacing:0!important;margin:6px 0 12px!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -3800,7 +3801,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798117480";
+const STUDIO_V="1798118913";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
