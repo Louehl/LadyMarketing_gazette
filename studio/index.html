@@ -2237,6 +2237,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc #close{color:#2D3F58!important;background:#fff!important;border:1px solid rgba(201,161,95,.6)!important;border-radius:50%;width:32px;height:32px}
 @media (max-width:819px){.lv-anc #vwT{display:none!important}}
 .lv-anc #vwT,#vwT{display:none!important}
+.lv-anc .bk-top,.bk-top{display:none!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -3769,7 +3770,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798110528";
+const STUDIO_V="1798110778";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
