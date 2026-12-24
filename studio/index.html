@@ -2286,6 +2286,48 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .pt-nav span{font-size:13px!important}.pt-nav button{font-size:16px!important;padding:12px 20px!important}
 .pt-sig{font-size:32px!important}
 .sdg-win .vf-vv{font-size:40px!important}.sdg-win .vf-rep strong{font-size:22px}
+/* Boîte à ragots : texte plus grand, une seule lettre, fermeture animée */
+.rg-intro p{font-size:16px!important}
+.rg-intro p:first-child{font-size:34px!important}
+.rg-intro p em,.rg-intro p i,.rg-intro p strong,.rg-intro p b{font-size:26px!important}
+.rg-to{font-size:36px!important}
+.rg-letter textarea{font-size:16px!important}
+.rg-letter textarea::placeholder{font-size:16px!important}
+.rg-from,.rg-from span{font-size:26px!important}
+.rg-mode button{font-size:14.5px!important}
+.rg-go{font-size:16px!important}
+.rg-out{min-height:0!important}
+.rg-out:empty{display:none}
+.rg.rg-fold{animation:rgFold 1.3s cubic-bezier(.6,0,.4,1) forwards;transform-origin:50% 0;pointer-events:none}
+@keyframes rgFold{0%{transform:none;opacity:1}35%{transform:perspective(700px) rotateX(55deg) scale(.92);opacity:1}70%{transform:perspective(700px) rotateX(85deg) scale(.6) translateY(40px);opacity:.7}100%{transform:perspective(700px) rotateX(90deg) scale(.3) translateY(120px);opacity:0}}
+.rg-closed{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px 6px}
+.rg-cenv{position:relative;width:210px;height:136px;border-radius:8px;background:linear-gradient(160deg,#8e1f3b,#a52a4a 60%,#7c1733);box-shadow:0 18px 30px -16px rgba(80,10,30,.7),inset 0 0 0 1px rgba(246,216,140,.4)}
+.rg-cenv::before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(to top right,transparent 49.4%,rgba(246,216,140,.45) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.4%,rgba(246,216,140,.45) 50%,transparent 50.6%)}
+.rg-cenv-flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#a52a4a,#861c38);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;filter:drop-shadow(0 3px 3px rgba(60,0,20,.3))}
+.rg-cenv img{position:absolute;left:50%;top:58%;width:70px;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 5px 6px rgba(60,10,20,.45))}
+.rg-closed.anim .rg-cenv{animation:rgEnvIn .6s cubic-bezier(.3,1.4,.5,1) both}
+.rg-closed.anim .rg-cenv-flap{animation:rgFlap .7s ease .35s both}
+.rg-closed.anim .rg-cenv img{animation:rgStamp .6s cubic-bezier(.3,1.5,.5,1) .9s both}
+.rg-c1{margin:10px 0 0;font:400 32px/1.15 "Great Vibes",cursive;color:#8c1d3a}
+.rg-c2{margin:0;max-width:340px;font:400 14.5px/1.5 Rubik,sans-serif;color:#6b6460}
+.rg-closed.anim .rg-c1,.rg-closed.anim .rg-c2{animation:finFade .7s ease 1.3s both}
+.rg-reopen{margin-top:8px;border:1px dashed #c9a15f;background:#fffaf0;color:#8c1d3a;border-radius:99px;padding:8px 16px;font:400 13px/1 Rubik,sans-serif;cursor:pointer}
+@keyframes rgEnvIn{from{opacity:0;transform:translateY(-30px) scale(.8)}}
+@keyframes rgFlap{from{transform:rotateX(180deg)}to{transform:none}}
+@keyframes rgStamp{0%{opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-30deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(.9) rotate(-6deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-8deg)}}
+.rg-isclosed .rg-intro,.rg-isclosed .rg-orn{display:none!important}
+.rg-intro p{font-size:15px!important;margin-bottom:4px!important}
+.rg-intro p:first-child{font-size:30px!important;margin-bottom:4px!important}
+.rg-intro p em,.rg-intro p i,.rg-intro p strong,.rg-intro p b{font-size:23px!important}
+.rg-letter textarea{height:110px!important;min-height:0!important;max-height:110px!important}
+.rg-stage{min-height:0!important;height:auto!important}
+.rg-ps{display:none!important}
+.rg{gap:8px!important}
+.rg-letter textarea{height:84px!important;max-height:84px!important}
+.rg-intro p{line-height:1.45!important}
+.rg-intro::before,.rg-intro::after{margin:2px auto!important}
+.rg-intro p{margin-bottom:2px!important}.court-k{margin-bottom:2px!important}
+.rg-isclosed{justify-content:flex-start!important}.rg-isclosed .grow{display:none!important}.rg-closed{margin-top:18px}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2473,13 +2515,18 @@ const R={
    $$(".rg-mode button",f).forEach(b=>b.onclick=()=>{SIG=b.dataset.m==="sig";$$(".rg-mode button",f).forEach(x=>x.classList.toggle("on",x===b));nm.hidden=!SIG;if(SIG){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}upd()});
    nm.addEventListener("input",upd);
    ["keydown","keyup","pointerdown","touchstart"].forEach(t=>f.addEventListener(t,ev=>ev.stopPropagation()));
+   const RK="gz-ragot:"+(typeof GZ_ED==="string"?GZ_ED:"");const isT=()=>D.__preview||!/^https?:$/.test(location.protocol)||String(typeof gzNom==="function"?gzNom():"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()==="lou ehleringer";
+   const closed=(anim)=>{el.classList.add("rg-isclosed");try{const sc=el.closest(".pc");if(sc)sc.scrollTop=0}catch(x){}const z=document.createElement("div");z.className="rg-closed"+(anim?" anim":"");z.innerHTML=`<div class="rg-cenv"><span class="rg-cenv-flap"></span><img src="${srcOf("visuels/livre/cachet.webp")}" alt=""></div><p class="rg-c1">Votre secret est entre de bonnes mains</p><p class="rg-c2">Une seule lettre par édition. La boîte rouvrira avec la prochaine Gazette…</p>${isT()?`<button class="rg-reopen" type="button">↺ Rouvrir la boîte (test)</button>`:""}`;f.after(z);f.hidden=true;const ro=z.querySelector(".rg-reopen");if(ro)ro.onclick=ev=>{ev.stopPropagation();try{localStorage.removeItem(RK)}catch(x){}z.remove();el.classList.remove("rg-isclosed");f.hidden=false;f.classList.remove("rg-fold");ta.value="";out.textContent=""}};
+   try{if(!isT()&&localStorage.getItem(RK))closed(false)}catch(x){}
+   const pop=()=>{const md=document.createElement("div");md.className="vf-mod";md.innerHTML=`<div class="vf-win y"><button class="vf-x" type="button" aria-label="Fermer">×</button><img src="${srcOf("visuels/livre/cachet.webp")}" alt="" style="width:84px;display:block;margin:0 auto 6px;animation:finStamp .65s cubic-bezier(.3,1.4,.5,1) both"><p class="vf-vv">Lettre scellée !</p><p class="vf-rep">Votre secret est bien arrivé chez votre Lady.</p><div class="vf-mot"><p>Soyez assuré(e) que j'en ferai… bon usage. 🤫</p><span class="vf-sig">Lady Marketing</span></div><button class="vf-mnext" type="button">Refermer la boîte ✦</button></div>`;const cl=()=>{md.classList.add("out");setTimeout(()=>md.remove(),250)};md.querySelector(".vf-x").onclick=cl;md.querySelector(".vf-mnext").onclick=cl;md.addEventListener("click",ev=>{if(ev.target===md)cl()});["pointerdown","touchstart","keydown"].forEach(t=>md.addEventListener(t,ev=>ev.stopPropagation()));document.body.appendChild(md)};
+   const sealDone=()=>{try{if(!isT())localStorage.setItem(RK,"1")}catch(x){}out.textContent="";f.classList.add("rg-fold");setTimeout(()=>{closed(true);pop()},RED?0:1300)};
    f.onsubmit=async ev=>{ev.preventDefault();if(busyR)return;const msg=ta.value.trim();if(!msg){out.textContent="Votre Lady attend au moins quelques mots…";ta.focus();return}
     const nom=SIG?nm.value.replace(/\s+/g," ").trim().slice(0,80):"";if(SIG&&!nom){out.textContent="Indiquez votre nom, ou choisissez de rester anonyme.";nm.focus();return}
-    if(D.__preview||!/^https?:$/.test(location.protocol)){out.textContent="Aperçu : rien n’est envoyé depuis le studio.";return}
+    if(D.__preview||!/^https?:$/.test(location.protocol)){sealDone();return}
     busyR=true;go.disabled=true;out.textContent="Envoi de votre lettre…";
     let vid=null;try{vid=localStorage.getItem("gz-vid")}catch(x){}
     try{const r=await fetch(SB_URL+"/rest/v1/gazette_ragots",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({edition:typeof GZ_ED==="string"?GZ_ED:null,visitor:vid,nom:nom||null,message:msg})});
-     if(!r.ok)throw new Error(r.status);if(nom&&typeof gzSetNom==="function")gzSetNom(nom);f.classList.add("sent");f.classList.add("done");out.innerHTML=`<b>Lettre scellée et bien reçue.</b> Votre Lady en fera… bon usage. 🤫`;setTimeout(()=>{ta.value="";f.classList.remove("sent");f.classList.add("back");setTimeout(()=>f.classList.remove("back"),700)},2600)}
+     if(!r.ok)throw new Error(r.status);if(nom&&typeof gzSetNom==="function")gzSetNom(nom);sealDone()}
     catch(err){out.textContent="Oups, la lettre s’est égarée. Réessayez dans un instant."}
     busyR=false;go.disabled=false}}}]},
  quiz:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker quiz"></div>`,
@@ -3821,7 +3868,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798120900";
+const STUDIO_V="1798121416";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
