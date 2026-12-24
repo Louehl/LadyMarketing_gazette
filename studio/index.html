@@ -2033,24 +2033,38 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .rg-veil.rg-on .rg-cover{opacity:0;transform:scale(.96);pointer-events:none}
 @keyframes rgPeek{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.rg-cv-i{animation:none}}
-/* ===== Potin : carte à gratter dorée ===== */
+/* ===== Potin : l'éventail qui se déploie ===== */
 .pt{display:flex;flex-direction:column;gap:6px}
 .pt .kick{font:400 10.5px/1 Rubik,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:#a7824a!important;-webkit-text-fill-color:#a7824a!important;font-style:normal!important;border:0!important;background:none!important;padding:0!important}
 .pt h2{font:400 40px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important;-webkit-text-fill-color:#2D3F58!important;background:none!important;letter-spacing:0!important;margin:0 0 6px!important}
-.pt-card{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#fffaf0,#fbf1df);border:1px solid #e6d0a6;box-shadow:0 12px 24px -18px rgba(120,70,40,.55);min-height:120px;touch-action:none;user-select:none;-webkit-user-select:none}
+.fan-st{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.pt-card{position:relative;border-radius:14px;background:linear-gradient(180deg,#fffaf0,#fbf1df);border:1px solid #e6d0a6;box-shadow:0 12px 24px -18px rgba(120,70,40,.55);opacity:0;transform:scale(.94);transition:opacity .7s ease,transform .7s cubic-bezier(.3,1.4,.5,1)}
 .pt-txt{padding:16px 18px}
 .pt-txt p{margin:0 0 8px;font:400 14px/1.6 Rubik,sans-serif;color:#2D3F58}
 .pt-txt p:last-child{margin-bottom:0}
-.pt-cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .8s ease}
-.pt-cv:active{cursor:grabbing}
-.pt-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(255,250,236,.92);box-shadow:0 6px 14px -8px rgba(90,50,10,.6);font:400 12.5px/1.2 Rubik,sans-serif;color:#7a4e14;white-space:nowrap;pointer-events:none;transition:opacity .4s}
-.pt-hint.off{opacity:0}
-.pt-coin{display:inline-block;font-size:17px;animation:ptCoin 1.6s ease-in-out infinite}
-.pt-done .pt-cv{opacity:0;pointer-events:none}
-.pt-done .pt-hint{opacity:0}
-.pt-done .pt-txt{animation:ptGlow 1.2s ease}
-@keyframes ptCoin{0%,100%{transform:translateX(-4px) rotate(-15deg)}50%{transform:translateX(5px) rotate(20deg)}}
-@keyframes ptGlow{0%{box-shadow:inset 0 0 0 0 rgba(246,216,140,.0)}40%{box-shadow:inset 0 0 40px 6px rgba(246,216,140,.55)}100%{box-shadow:inset 0 0 0 0 rgba(246,216,140,0)}}
+.pt-w{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(3px)}
+.pt-cv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fan{position:absolute;left:50%;bottom:22px;width:0;height:0;padding:0;margin:0;border:0;background:none;cursor:pointer;z-index:3;transition:transform 1s cubic-bezier(.6,-.2,.4,1),opacity .8s ease}
+.fan-s{position:absolute;left:-13px;bottom:0;width:26px;height:170px;transform-origin:50% 100%;border-radius:13px 13px 3px 3px;background:linear-gradient(180deg,#a8294b 0,#8c1d3a 55%,#5e0f25 100%);box-shadow:inset 0 0 0 1.5px rgba(246,216,140,.55),-2px 0 6px rgba(60,0,20,.25);transform:rotate(calc((var(--i) - 6) * 1.2deg));transition:transform .9s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i) * 35ms)}
+.fan-s::before{content:"";position:absolute;left:4px;right:4px;top:10px;height:62%;border-radius:10px 10px 2px 2px;background:radial-gradient(circle at 50% 8px,#f6d88c 0 2.5px,transparent 3px) 0 0/100% 18px,linear-gradient(180deg,rgba(246,216,140,.35),rgba(246,216,140,0))}
+.fan-s:nth-child(even){background:linear-gradient(180deg,#f7e6ea 0,#e9c9d2 60%,#caa1ad 100%);box-shadow:inset 0 0 0 1.5px rgba(201,150,63,.7),-2px 0 6px rgba(60,0,20,.2)}
+.fan-s:nth-child(even)::before{background:radial-gradient(circle at 50% 8px,#c9963f 0 2.5px,transparent 3px) 0 0/100% 18px}
+.fan-pin{position:absolute;left:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3cf,#c9963f 60%,#8a5a1c);box-shadow:0 2px 4px rgba(0,0,0,.35);z-index:2}
+.fan:hover .fan-s{transform:rotate(calc((var(--i) - 6) * 2.2deg))}
+.fan-hint{position:absolute;left:0;right:0;bottom:-4px;margin:0;text-align:center;font:400 22px/1 "Great Vibes",cursive;color:#8c1d3a;cursor:pointer;animation:fanHint 2s ease-in-out infinite;transition:opacity .4s}
+.fan-st.open .fan-s{transform:rotate(calc((var(--i) - 6) * 13deg))}
+.fan-st.open .fan-hint{opacity:0;pointer-events:none}
+.fan-st.flutter .fan{animation:fanFlutter .8s ease-in-out}
+.fan-st.away .fan{transform:translate(160%,-70%) rotate(35deg) scale(.55);opacity:0;pointer-events:none}
+.fan-st.away .pt-card{opacity:1;transform:none}
+.fan-st.away .pt-w{animation:ptWord .5s ease forwards;animation-delay:calc(.35s + var(--w) * 45ms)}
+@keyframes fanFlutter{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+@keyframes fanHint{50%{transform:translateY(-3px)}}
+@keyframes ptWord{to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.pt-w{opacity:1;transform:none;filter:none}.fan-st.away .pt-w{animation:none}}
+.fan-st{padding-bottom:26px}
+.fan{bottom:44px}
+.fan-hint{bottom:0}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2331,22 +2345,16 @@ const R={
   if(r)r.oninput=()=>{const v=+r.value;sl.style.setProperty("--v",v);sl.classList.add("on");b.textContent=v<20?"😐":v<45?"🤔":v<70?"😏":v<90?"😂":"😭";o.textContent=v<20?"Hmm, personne ne vous croit. 👀":v<45?"Vraiment ? On a des doutes…":v<70?"Ça vous est déjà arrivé, avouez.":v<90?"Vous vous reconnaissez bien là.":"C'est littéralement vous."}}}]},
  cartes:s=>[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="cards" style="display:grid;gap:10px">${(s.cartes||[]).map(c=>`<div class="sticker"><h3>${e(c.titre)}</h3><p>${e(c.texte)}</p></div>`).join("")}</div><div class="grow"></div>${paras(s.texte,"texte")}`}],
  agenda:s=>[{auto:1,html:`<div class="agw">${kick(s)}${h2(s)}<div class="ag">${(s.evenements||[]).map(v=>`<div class="ev agi"><span class="d">${e(v.jour)}<small>${e(v.jourSem)}</small></span><div class="agt"><h3>${e(v.titre)}</h3>${v.texte?`<p>${e(v.texte)}</p>`:""}</div></div>`).join("")}</div></div>`}],
- potin:s=>[{html:`<div class="pt">${kick(s)}${h2(s)}<div class="pt-card"><div class="pt-txt">${paras(s.texte,"texte")}</div><canvas class="pt-cv" aria-hidden="true"></canvas><div class="pt-hint"><span class="pt-coin">🪙</span>${e(s.bouton&&s.bouton!=="Lire le potin"?s.bouton:"Grattez pour découvrir le potin")}</div></div></div>`,
-  init:el=>{const card=$(".pt-card",el),cv=$(".pt-cv",el),hint=$(".pt-hint",el);if(!card||!cv)return;let ctx,W,H,done=false,draw=false,last=null,n=0;
-   ["pointerdown","touchstart","touchmove","mousedown"].forEach(t=>card.addEventListener(t,ev=>ev.stopPropagation(),{passive:t!=="touchmove"}));
-   const reveal=()=>{if(done)return;done=true;card.classList.add("pt-done");try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"potin",q:"gratte"}});T.flush()}}catch(err){}};
-   const paint=()=>{const r=card.getBoundingClientRect();const z=r.width/card.offsetWidth||1;W=card.offsetWidth;H=card.offsetHeight;if(!W||!H)return false;const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
-    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#c9963f");g.addColorStop(.3,"#f6d88c");g.addColorStop(.5,"#e3b860");g.addColorStop(.72,"#fbe7b0");g.addColorStop(1,"#b8863a");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    ctx.globalAlpha=.16;ctx.fillStyle="#fff";for(let k=0;k<220;k++){ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,Math.random()*1.6,0,7);ctx.fill()}ctx.globalAlpha=.22;ctx.strokeStyle="#8a5a1c";ctx.lineWidth=1;for(let x=-H;x<W;x+=9){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+H,H);ctx.stroke()}ctx.globalAlpha=1;
-    ctx.strokeStyle="rgba(255,248,225,.75)";ctx.lineWidth=1.5;ctx.strokeRect(7,7,W-14,H-14);ctx.globalCompositeOperation="destination-out";return true};
-   if(!paint()){setTimeout(paint,400)}
-   const pos=ev=>{const r=cv.getBoundingClientRect(),z=r.width/W;return{x:(ev.clientX-r.left)/z,y:(ev.clientY-r.top)/z}};
-   const scratch=p=>{if(!ctx)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=Math.max(26,W*.09);ctx.beginPath();if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y)}else{ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y)}ctx.stroke();last=p;hint.classList.add("off");if(++n%12===0)check()};
-   const check=()=>{try{const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let k=3;k<d.length;k+=64){t++;if(d[k]<40)c++}if(c/t>.42)reveal()}catch(err){reveal()}};
-   cv.addEventListener("pointerdown",ev=>{if(done)return;draw=true;last=null;try{cv.setPointerCapture(ev.pointerId)}catch(err){}scratch(pos(ev))});
-   cv.addEventListener("pointermove",ev=>{if(draw&&!done)scratch(pos(ev))});
-   const up=()=>{draw=false;last=null;if(!done&&ctx)check()};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-   hint.addEventListener("click",()=>hint.classList.add("off"))}}],
+ potin:s=>[{html:`<div class="pt">${kick(s)}${h2(s)}<div class="fan-st"><div class="pt-card"><div class="pt-txt">${paras(s.texte,"texte")}</div><canvas class="pt-cv" aria-hidden="true"></canvas></div><button class="fan" type="button" aria-label="Ouvrir l'éventail">${Array.from({length:13},(_,k)=>`<i class="fan-s" style="--i:${k}"></i>`).join("")}<b class="fan-pin"></b></button><p class="fan-hint">${e(s.bouton&&s.bouton!=="Lire le potin"?s.bouton:"Ouvrez l'éventail…")}</p></div></div>`,
+  init:el=>{const st=$(".fan-st",el),fan=$(".fan",el),cv=$(".pt-cv",el),card=$(".pt-card",el);if(!st||!fan)return;let done=false;
+   ["pointerdown","touchstart"].forEach(t=>st.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
+   let w=0;const tw=document.createTreeWalker($(".pt-txt",el),NodeFilter.SHOW_TEXT),tn=[];while(tw.nextNode())tn.push(tw.currentNode);tn.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(x=>{if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}const sp=document.createElement("span");sp.className="pt-w";sp.style.setProperty("--w",Math.min(w++,60));sp.textContent=x;f.appendChild(sp)});n.parentNode.replaceChild(f,n)});$$(".pt-txt img",el).forEach(im=>{im.classList.add("pt-w");im.style.setProperty("--w",Math.min(w++,60))});
+   const sparks=()=>{if(RED||!cv)return;const W=card.offsetWidth,H=card.offsetHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);const P=[],C=["#f6d88c","#e3b860","#fff3cf","#E71C7C","#f4a9c8"];for(let k=0;k<110;k++){const a=-Math.PI*Math.random(),v=2+Math.random()*5;P.push({x:W/2,y:H*.15,vx:Math.cos(a)*v*1.4,vy:Math.sin(a)*v,s:1+Math.random()*2.5,c:C[k%5],l:1})}
+    let t0=performance.now();const fr=t=>{const k=Math.min(1.5,(t-t0)/16.7);t0=t;c.clearRect(0,0,W,H);let al=0;P.forEach(p=>{if(p.l<=0)return;al++;p.vy+=.12*k;p.x+=p.vx*k;p.y+=p.vy*k;p.l-=.012*k;c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.s,0,7);c.fill()});if(al)requestAnimationFrame(fr);else c.clearRect(0,0,W,H)};requestAnimationFrame(fr)};
+   const open=ev=>{if(ev)ev.stopPropagation();if(done)return;done=true;st.classList.add("open");
+    setTimeout(()=>st.classList.add("flutter"),RED?0:1050);setTimeout(()=>{st.classList.add("away");sparks()},RED?0:1900);
+    try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"potin",q:"eventail"}});T.flush()}}catch(err){}};
+   fan.onclick=open;$(".fan-hint",el).onclick=open}}],
  anniversaires:s=>[{auto:1,html:`<div class="bdw">${kick(s)}${h2(s)}<div class="bdl">${(s.personnes||[]).map((b,i)=>`<div class="bd" style="--i:${i}"><span class="bd-ic" aria-hidden="true"><svg class="bd-cd" viewBox="0 0 24 40" aria-hidden="true"><g class="bd-fl"><path d="M12 2C9 7 8.5 10 12 13c3.5-3 3-6 0-11z" fill="#ffb84d"/><path d="M12 6c-1.4 2.6-1.6 4 0 5.4 1.6-1.4 1.4-2.8 0-5.4z" fill="#fff3c4"/></g><line x1="12" y1="13" x2="12" y2="16" stroke="#5b4a3c" stroke-width="1.2"/><rect x="8" y="16" width="8" height="20" rx="2" fill="#fce7f0"/><path d="M8 20l8-3M8 25l8-3M8 30l8-3M8 35l8-3" stroke="#E71C7C" stroke-width="1.6" opacity=".55"/><ellipse cx="12" cy="37" rx="6" ry="1.6" fill="#e9d6c4"/></svg></span><span class="bd-n">${e(b.nom)}</span><i class="bd-dots" aria-hidden="true"></i><b class="bd-d">${e(b.date)}</b></div>`).join("")}</div>${paras(s.texte,"texte")}<div class="bd-conf" aria-hidden="true"></div></div>`,
   init:el=>{return;const box=el.querySelector(".bd-conf");if(!box)return;const C=["#E71C7C","#f6b6d1","#d9b25c","#2D3F58","#9ad0c2","#ffd27a"];let h="";for(let k=0;k<56;k++){const w=6+Math.random()*6;h+=`<i style="left:${Math.random()*100}%;width:${w}px;height:${w*1.6}px;background:${C[k%C.length]};animation-delay:${(.9+Math.random()*1.1).toFixed(2)}s;animation-duration:${(2.6+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*60-30)}px;border-radius:${k%3?1:50}px"></i>`}box.innerHTML=h;setTimeout(()=>{box.innerHTML=""},6500)}}],
  voeux:s=>[{html:`<canvas class="fw" aria-hidden="true"></canvas><div class="vx">${s.kicker?`<span class="kick">${e(s.kicker)}</span>`:""}<p class="vx-t">${e(s.titre||"Belle année")}</p><p class="vx-y" aria-label="${e(s.annee||"")}">${yearMorph(String(s.annee||""))}</p><svg class="flour ink" viewBox="0 0 240 26" aria-hidden="true"><g fill="none" stroke="#3a3550" stroke-width="1.4" stroke-linecap="round" filter="url(#skt)"><path d="M8 14 C40 4 76 22 104 13 C112 10 116 6 120 3 C124 6 128 10 136 13 C164 22 200 4 232 14"/><path d="M112 16 C116 22 124 22 128 16"/></g></svg><div class="vx-txt">${paras(s.texte,"texte")}</div><p class="hint vx-hint">${matchMedia("(hover: hover)").matches?"Passez la souris sur la page…":"Touchez la page…"}</p></div>`,
@@ -3576,7 +3584,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798102885";
+const STUDIO_V="1798103075";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
