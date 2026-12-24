@@ -2236,6 +2236,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc #vwT:hover{background:#8c1d3a!important;color:#fff!important}
 .lv-anc #close{color:#2D3F58!important;background:#fff!important;border:1px solid rgba(201,161,95,.6)!important;border-radius:50%;width:32px;height:32px}
 @media (max-width:819px){.lv-anc #vwT{display:none!important}}
+.lv-anc #vwT,#vwT{display:none!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2828,7 +2829,7 @@ function status(){$("#prev").disabled=pos===0;$("#next").disabled=pos>=lastPos()
  if(window.__gzT){const vis=single?(NUM(pos)?[NUM(pos)]:[]):(pos===0?[1]:[2*pos,2*pos+1].filter(x=>x<=tot));window.__gzT.view(vis,tot)}}
 const NUM=i=>pages[i]===GARDE?0:(single&&!LV?i:i+1);
 function render(){if(single)put(pr,pages[pos],NUM(pos));else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
-const PW=500,PH=700;let VW1=false;try{VW1=localStorage.getItem("gz-vue2")==="1"}catch(x){}
+const PW=500,PH=700;let VW1=false;
 function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=VW1||W<820||W<H*1.05;{const vb=document.getElementById("vwT");if(vb)vb.textContent=VW1?"📖 Voir en double page":"📄 Voir page par page"}book.classList.toggle("single",single);$("#meas").classList.remove("single");
  const avH=Math.max(300,H-118),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),LVA=document.body.classList.contains("lv-anc"),MX=GZB?18:(LVA?62:46),MY=GZB?14:(LVA?66:58),z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
  book.style.zoom=z;const tp=$(".bk-top");if(tp)tp.style.width=Math.round(PW*(single?1:2)*z)+"px";
@@ -3768,7 +3769,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798110393";
+const STUDIO_V="1798110528";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
