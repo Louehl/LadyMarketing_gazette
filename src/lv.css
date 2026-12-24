@@ -870,3 +870,11 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .cards.cw .cw-i p{margin-top:1px!important;font-size:10px!important}
 .cards.cw .cw-sep{display:block;margin:3px 0;font-size:8px}
 .cards.cw .cw-sep{display:none!important}.cards.cw .cw-i{padding:5px 0!important}
+/* Vrai ou faux : bouton « suivante » bien visible */
+.vf-done .vf-sw{display:inline-flex;margin:14px auto 0;padding:6px 6px 6px 20px;gap:12px;border-radius:99px;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 10px 20px -10px rgba(122,22,49,.8),inset 0 0 0 1px rgba(255,220,170,.35);cursor:pointer;animation:finPulse 1.6s ease-in-out infinite}
+.vf-done .vf-hint{color:#fff!important;font:400 14px/1 Rubik,sans-serif!important}
+.vf-done .vf-arr{background:#fff;color:#8c1d3a;width:34px;height:34px;animation:vfNudge 1s ease-in-out infinite}
+.vf-done .vf-sw:hover{background:linear-gradient(135deg,#E71C7C,#b0155f)}
+.vf-card.vf-done{padding-bottom:16px}
+.vf-done .vf-sw::after{content:none}
+.vf-card{text-align:center}

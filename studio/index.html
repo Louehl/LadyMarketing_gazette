@@ -2169,6 +2169,14 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .cards.cw .cw-i p{margin-top:1px!important;font-size:10px!important}
 .cards.cw .cw-sep{display:block;margin:3px 0;font-size:8px}
 .cards.cw .cw-sep{display:none!important}.cards.cw .cw-i{padding:5px 0!important}
+/* Vrai ou faux : bouton « suivante » bien visible */
+.vf-done .vf-sw{display:inline-flex;margin:14px auto 0;padding:6px 6px 6px 20px;gap:12px;border-radius:99px;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 10px 20px -10px rgba(122,22,49,.8),inset 0 0 0 1px rgba(255,220,170,.35);cursor:pointer;animation:finPulse 1.6s ease-in-out infinite}
+.vf-done .vf-hint{color:#fff!important;font:400 14px/1 Rubik,sans-serif!important}
+.vf-done .vf-arr{background:#fff;color:#8c1d3a;width:34px;height:34px;animation:vfNudge 1s ease-in-out infinite}
+.vf-done .vf-sw:hover{background:linear-gradient(135deg,#E71C7C,#b0155f)}
+.vf-card.vf-done{padding-bottom:16px}
+.vf-done .vf-sw::after{content:none}
+.vf-card{text-align:center}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2416,14 +2424,14 @@ const R={
    const go=d=>{const c=$(".vf-card",box);if(!c)return;c.style.transition="transform .3s ease,opacity .3s";c.style.transform=`translateX(${d<0?-120:120}%) rotate(${d<0?-8:8}deg)`;c.style.opacity="0";setTimeout(()=>{qi+=d<0?1:-1;if(qi>=Q.length)end();else show(d<0?1:-1)},RED?0:260)};
    const show=dir=>{if(!Q.length){box.innerHTML=`<p class="qad-empty">Ajoutez une affirmation pour lancer le jeu.</p>`;return}
     const c=Q[qi],done=ans[qi]!==undefined,last=qi===Q.length-1;
-    box.innerHTML=`<div class="qad-card vf-card ${RED?"":dir<0?"vf-inl":"vf-in"}"><p class="qad-lbl">Affirmation ${qi+1} / ${Q.length}</p><p class="vf-q">${e(c.affirmation)}</p><div class="vf-btns"><button class="vf-b vf-v" type="button" data-v="1">Vrai</button><button class="vf-b vf-f" type="button" data-v="0">Faux</button></div><div class="vf-res"></div><div class="vf-sw"><span class="vf-hint">${done?(last?"Glissez pour voir votre score":"Glissez pour la suivante"):"Répondez pour continuer"}</span><button class="vf-arr" type="button" aria-label="Suivante" ${done?"":"disabled"}>→</button></div></div>${dots()}`;
+    box.innerHTML=`<div class="qad-card vf-card ${RED?"":dir<0?"vf-inl":"vf-in"}"><p class="qad-lbl">Affirmation ${qi+1} / ${Q.length}</p><p class="vf-q">${e(c.affirmation)}</p><div class="vf-btns"><button class="vf-b vf-v" type="button" data-v="1">Vrai</button><button class="vf-b vf-f" type="button" data-v="0">Faux</button></div><div class="vf-res"></div><div class="vf-sw"><span class="vf-hint">${done?(last?"Voir mon score":"Affirmation suivante"):"Répondez pour continuer"}</span><button class="vf-arr" type="button" aria-label="Suivante" ${done?"":"disabled"}>→</button></div></div>${dots()}`;
     const card=$(".vf-card",box),res=$(".vf-res",box),hint=$(".vf-hint",box),arr=$(".vf-arr",box);
     const reveal=()=>{const okv=c.vrai!==false,ok=ans[qi];$$(".vf-b",box).forEach(b=>{b.disabled=true;const v=b.dataset.v==="1";if(v===okv)b.classList.add("ok");else if(ans[qi]===false)b.classList.add("ko")});const VY=["Bien vu, très cher lecteur !","Rien ne vous échappe.","Exact, votre Lady approuve.","Parfaitement juste !"],VN=["Raté, très cher lecteur…","Hélas, non !","Votre Lady est navrée…","Que nenni !"],vv=(ok?VY:VN)[qi%4];
-     res.innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${vv} C'est <strong>${okv?"vrai":"faux"}</strong>.</p>${(()=>{const m=String((ok?c.motBon:c.motRate)||"").trim()||String(c.explication||"").trim();return m?`<div class="vf-mot${ok?"":" ko"}"><p>${e(m)}</p><span class="vf-sig">Lady Marketing</span></div>`:""})()}`;hint.textContent=last?"Glissez pour voir votre score":"Glissez pour la suivante";arr.disabled=false;card.classList.add("vf-done")};
+     res.innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${vv} C'est <strong>${okv?"vrai":"faux"}</strong>.</p>${(()=>{const m=String((ok?c.motBon:c.motRate)||"").trim()||String(c.explication||"").trim();return m?`<div class="vf-mot${ok?"":" ko"}"><p>${e(m)}</p><span class="vf-sig">Lady Marketing</span></div>`:""})()}`;hint.textContent=last?"Voir mon score":"Affirmation suivante";arr.disabled=false;card.classList.add("vf-done")};
     if(done)reveal();
     $$(".vf-b",box).forEach(b=>b.onclick=()=>{if(ans[qi]!==undefined)return;const ok=(b.dataset.v==="1")===(c.vrai!==false);ans[qi]=ok;if(ok)sc++;reveal();box.querySelector(".vf-dots").outerHTML=dots();
      try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"vraifaux",q:String(c.affirmation).slice(0,120),ok}});T.flush()}}catch(err){}});
-    arr.onclick=()=>go(-1);
+    arr.onclick=ev=>{ev.stopPropagation();go(-1)};$(".vf-sw",box).onclick=()=>{if(ans[qi]!==undefined)go(-1)};
     let x0=null,dx=0;card.addEventListener("pointerdown",ev=>{if(ev.target.closest("button"))return;x0=ev.clientX;dx=0;card.style.transition="none";try{card.setPointerCapture(ev.pointerId)}catch(err){}});
     card.addEventListener("pointermove",ev=>{if(x0===null)return;dx=ev.clientX-x0;if(ans[qi]===undefined&&dx<0)dx*=.25;if(qi===0&&dx>0)dx*=.25;card.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`});
     const up=()=>{if(x0===null)return;x0=null;if(dx<-60&&ans[qi]!==undefined)go(-1);else if(dx>60&&qi>0)go(1);else{card.style.transition="transform .25s ease";card.style.transform="";if(dx<-30&&ans[qi]===undefined){hint.textContent="Répondez d'abord 😉";card.classList.add("vf-nope");setTimeout(()=>card.classList.remove("vf-nope"),400)}}};
@@ -3699,7 +3707,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798107714";
+const STUDIO_V="1798108028";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
