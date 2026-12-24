@@ -3182,7 +3182,7 @@ if(!data||!data.stories)data=JSON.parse(JSON.stringify(SAMPLE));
 const toast=t=>{const m=$("#msg");m.textContent=t;m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("on"),2200)};
 let autoT,autoBusy=false;
 const setDirty=v=>{try{localStorage.setItem(KEY+":dirty",v?"1":"0")}catch(err){}const b=$("#bPublish");if(b)b.classList.toggle("dirty",!!v);const s=$("#saveState");if(s&&!v)s.textContent=""};
-const autoSave=()=>{clearTimeout(autoT);if(!sb||!user)return;const s=$("#saveState");if(s)s.textContent="Enregistrement…";autoT=setTimeout(async()=>{if(autoBusy){autoSave();return}autoBusy=true;const {error}=await sb.from("gazette").upsert({id:"brouillon",data:{...data,pictos:picMap()}});autoBusy=false;if(s)s.textContent=error?"⚠ Brouillon non enregistré":"✓ Brouillon enregistré · pas encore publié"},1500)};
+const autoSave=()=>{clearTimeout(autoT);if(!sb||!user)return;const s=$("#saveState");if(s)s.textContent="Enregistrement…";autoT=setTimeout(async()=>{if(autoBusy){autoSave();return}autoBusy=true;const ok=await save("brouillon");autoBusy=false;if(s)s.textContent=ok?"✓ Brouillon enregistré · pas encore publié":"⚠ Brouillon non enregistré"},1500)};
 const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$("#warn").style.display="none"}catch(err){$("#warn").style.display="block"}},400);setDirty(true);autoSave()};
 const changed=(rebuildList)=>{if(typeof mapLoad==="function")mapLoad();persist();if(rebuildList)renderList();else updateRowLabel();schedulePv()};
 
@@ -3529,7 +3529,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1797958615";
+const STUDIO_V="1798101441";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
@@ -3659,9 +3659,9 @@ async function loadRemote(replace){
  if(error){toast(fr(error.message));return}
  const pub=rows.find(r=>r.id==="en_ligne"),dr=rows.find(r=>r.id==="brouillon");
  $("#last").textContent=pub?"En ligne : publiée le "+new Date(pub.updated_at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Rien n'est encore publié";
- const src=dr||pub;if(replace&&src&&src.data&&src.data.stories&&localStorage.getItem(KEY)&&localStorage.getItem(KEY+":dirty")!=="0"&&data&&data.stories&&JSON.stringify(data)!==JSON.stringify(src.data)){sel=-1;renderList();renderForm();changed(true);toast("Tes dernières modifications ont été conservées");return}
+ const src=dr||pub;const remoteNewer=!!(dr&&dr.updated_at&&new Date(dr.updated_at).getTime()>(+localStorage.getItem(KEY+":st")||0)+3000);if(replace&&src&&src.data&&src.data.stories&&!remoteNewer&&localStorage.getItem(KEY)&&localStorage.getItem(KEY+":dirty")!=="0"&&data&&data.stories&&JSON.stringify(data)!==JSON.stringify(src.data)){sel=-1;renderList();renderForm();changed(true);toast("Tes dernières modifications ont été conservées");return}
  if(replace&&src&&src.data&&src.data.stories){data=src.data;data.accueil=data.accueil||{};sel=-1;renderList();renderForm();changed(true);clearTimeout(autoT);setDirty(false);toast(dr?"Brouillon chargé":"Édition en ligne chargée")}}
-async function save(id){const {error}=await sb.from("gazette").upsert({id,data:{...data,pictos:picMap()}});if(error){toast("Erreur : "+fr(error.message));return false}return true}
+async function save(id){if(id==="brouillon"){try{const {data:r}=await sb.from("gazette").select("updated_at").eq("id","brouillon").maybeSingle();const st=+localStorage.getItem(KEY+":st")||0;if(r&&r.updated_at&&st&&new Date(r.updated_at).getTime()>st+3000){toast("Une version plus récente du brouillon existe : rechargement…");setTimeout(()=>{localStorage.setItem(KEY+":dirty","0");location.reload()},1200);return false}}catch(err){}}const {error}=await sb.from("gazette").upsert({id,data:{...data,pictos:picMap()}});if(error){toast("Erreur : "+fr(error.message));return false}if(id==="brouillon")localStorage.setItem(KEY+":st",String(Date.now()));return true}
 $("#bDraft").onclick=async()=>{if(await save("brouillon")){toast("Brouillon enregistré (pas encore publié)");loadRemote(false)}};
 $("#bPublish").onclick=async()=>{const b=$("#bPublish");
  if(!confirm("Mettre cette version de la gazette en ligne ?\n\nTout le monde verra immédiatement les modifications."))return;
