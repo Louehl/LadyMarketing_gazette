@@ -2195,6 +2195,31 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .rg-go:hover{background:linear-gradient(135deg,#E71C7C,#b0155f)!important}
 .rg-ps{font:400 11px/1.5 Rubik,sans-serif!important;color:#8a7f78!important}
 .rg-letter::after{background:linear-gradient(90deg,#c9963f,#f6d88c 50%,#c9963f)!important;height:3px!important;opacity:.85!important}
+/* ===== Écran d'ouverture · DA Lady Marketing ===== */
+.lv-anc #mail{background:var(--tx-fond2) center/cover no-repeat,#e8c4c0!important}
+@media (max-width:700px){.lv-anc #mail{background:var(--tx-fond) 50% 100%/auto 113% no-repeat,#e8c4c0!important}}
+.lv-anc #mail .mcard{background:rgba(255,250,240,.82)!important;border:1px solid rgba(201,161,95,.55)!important;box-shadow:inset 0 0 0 6px rgba(255,250,240,.6),inset 0 0 0 7px rgba(201,161,95,.4),0 30px 60px -30px rgba(80,20,40,.55)!important;border-radius:22px!important;padding:34px 40px 26px!important}
+.lv-anc .env .back{background:#6e122b!important;box-shadow:0 26px 44px -22px rgba(70,10,30,.6)!important}
+.lv-anc .env .front{background:linear-gradient(160deg,#8e1f3b,#a52a4a 60%,#7c1733)!important}
+.lv-anc .env .front::after{background:linear-gradient(to top right,transparent 49.6%,rgba(246,216,140,.35) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(246,216,140,.35) 50%,transparent 50.6%)!important}
+.lv-anc .env .flap{background:linear-gradient(180deg,#a52a4a,#861c38)!important;filter:drop-shadow(0 4px 4px rgba(60,0,20,.3))}
+.lv-anc .env .letter{background:linear-gradient(180deg,#fffaf0,#fbf1df)!important;box-shadow:inset 0 0 0 1px rgba(201,161,95,.4)}
+.lv-anc .env .letter span{color:#a7824a!important;font:400 11px/1.2 Rubik,sans-serif!important;letter-spacing:.16em;text-transform:uppercase}
+.lv-anc .env .letter b{font:400 30px/1.1 "Great Vibes",cursive!important;color:#2D3F58!important}
+.lv-anc .env .seal{width:96px!important;height:auto!important;margin:-48px 0 0 -48px!important;filter:drop-shadow(0 6px 8px rgba(60,10,20,.45))!important}
+.lv-anc #mail h1{font:400 clamp(44px,9vw,66px)/1.15 "Great Vibes",cursive!important;color:#2D3F58!important;text-shadow:0 2px 12px rgba(255,250,240,.9)!important}
+.lv-anc #mail h1 .blot{background:#8c1d3a!important}
+.lv-anc #mail .sig{color:#8c1d3a!important;font:400 11px/1.2 Rubik,sans-serif!important;letter-spacing:.22em;text-transform:uppercase}
+.lv-anc .gz-nom>span:first-child{font:400 10.5px/1 Rubik,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:#a7824a!important;font-style:normal!important}
+.lv-anc .gz-in{background:#fffaf0!important;border:1px solid #d9bf8c!important;box-shadow:inset 0 1px 3px rgba(120,70,40,.12)!important}
+.lv-anc .gz-in input{font:400 15px/1.2 Rubik,sans-serif!important;font-style:normal!important;color:#2D3F58!important}
+.lv-anc .gz-in input::placeholder{color:#b39a6a!important;font-style:italic}
+.lv-anc .gz-in svg path:first-child{fill:#fbf1df;stroke:#8c1d3a}
+.lv-anc #mail .cta{background:linear-gradient(110deg,#8c1d3a 40%,#c0475f 50%,#8c1d3a 60%) 0 0/250% 100%!important;border-radius:99px!important;box-shadow:0 12px 24px -12px rgba(122,22,49,.85),inset 0 0 0 1px rgba(255,220,170,.45)!important;font:400 15px/1 Rubik,sans-serif!important;letter-spacing:.04em;padding:15px 34px!important}
+.lv-anc #mail .small,.lv-anc #mail p{color:#6b6460!important}
+.lv-anc .gz-in{background:none!important;border:0!important;box-shadow:none!important}
+.lv-anc .gz-nom input{background:#fffaf0!important;border:1px solid #d9bf8c!important;border-radius:12px!important;animation:none!important;box-shadow:inset 0 1px 3px rgba(120,70,40,.1)!important}
+.lv-anc .gz-nom input:focus{border-color:#8c1d3a!important;box-shadow:0 0 0 3px rgba(140,29,58,.15)!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2727,7 +2752,7 @@ document.body.style.setProperty("--fr-ovale",`url("${srcOf("visuels/cadres/cadre
 document.body.style.setProperty("--fr-noeud",`url("${srcOf("visuels/cadres/noeud.webp")}")`);document.body.style.setProperty("--fr-rose",`url("${srcOf("visuels/cadres/rose-medaillon.webp")}")`);
 /* ===== Mise en page libre : construction des pages du livre ===== */
 const LV=D.livre&&(D.livre.actif||(D.__preview&&D.__preview.lvforce))&&Array.isArray(D.livre.pages)&&D.livre.pages.length&&!D.__canvas&&!D.__map?D.livre:null;
-const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cadre",`url("${srcOf("visuels/livre/cadre-page.webp")}")`);document.querySelectorAll(".bk-camee,.bk-cachet").forEach(i=>{const f=i.classList.contains("bk-camee")?"camee":"cachet";i.src=srcOf("visuels/livre/"+f+".webp")});bs.setProperty("--tx-fond2",`url("${srcOf("visuels/livre/fond-rose-large.webp")}")`);bs.setProperty("--tx-fond",`url("${srcOf("visuels/livre/fond-rose.webp")}")`);bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
+const lvAnc=()=>{document.body.classList.add("lv-anc");const bs=document.body.style;bs.setProperty("--tx-cadre",`url("${srcOf("visuels/livre/cadre-page.webp")}")`);{const sl=document.querySelector("#mail .env .seal");if(sl)sl.src=srcOf("visuels/livre/cachet.webp")}document.querySelectorAll(".bk-camee,.bk-cachet").forEach(i=>{const f=i.classList.contains("bk-camee")?"camee":"cachet";i.src=srcOf("visuels/livre/"+f+".webp")});bs.setProperty("--tx-fond2",`url("${srcOf("visuels/livre/fond-rose-large.webp")}")`);bs.setProperty("--tx-fond",`url("${srcOf("visuels/livre/fond-rose.webp")}")`);bs.setProperty("--tx-cuir",`url("${srcOf("visuels/livre/cuir.jpg")}")`);bs.setProperty("--tx-bois",`url("${srcOf("visuels/livre/bois.jpg")}")`);bs.setProperty("--tx-pap",`url("${srcOf("visuels/livre/papier.png")}")`)};
 if(!LV&&!D.__canvas&&!D.__map&&!document.body.classList.contains("hb-gz")&&(((D.livre||{}).support)||"ancien")==="ancien"){document.body.classList.add("lv-on","lv-blk");lvAnc()}
 if(LV){LVS=LV.styles||null;document.body.classList.add("lv-on");if((LV.support||"ancien")==="ancien")lvAnc();if(LV.numeros===false)document.body.classList.add("lv-nonum");
  GARDE.el=mk('<div class="lv-endp"></div>',"lv-pc");FINP.el=mk('<div class="lv-endp"><p>Fin</p></div>',"lv-pc")}
@@ -3725,7 +3750,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798109243";
+const STUDIO_V="1798109469";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
