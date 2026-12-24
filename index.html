@@ -2060,6 +2060,18 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 @keyframes lvSigW{from{clip-path:inset(-60% 100% -60% -30%)}to{clip-path:inset(-60% -30% -60% -30%)}}
 .lv-sig-n>span{padding:0 .12em}
 .lv-sig,.lv-el:has(.lv-sig){overflow:visible!important}
+/* Portraits : fiche en vraie fenêtre sur tout l'écran */
+.pg3-ov.pg3-pop{position:fixed!important;inset:0!important;z-index:9000!important;padding:20px!important;background:rgba(45,20,30,.5)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.pg3-pop .pg3-card{width:min(580px,94vw)!important;max-height:88vh!important;padding:30px 34px 20px!important;background:radial-gradient(ellipse at top,#fffaf0,#fbf1df)!important;border-radius:22px!important;box-shadow:inset 0 0 0 1px #e6d0a6,inset 0 0 0 6px #fffaf0,inset 0 0 0 7px #d4b47c,0 30px 60px rgba(40,10,20,.45)!important}
+.pg3-pop .pg3-shp{width:min(42%,210px)!important}
+.pg3-pop .pg3-sn{margin:12px 0 10px!important}
+.pg3-pop .pg3-sn strong{font-size:34px!important}
+.pg3-pop .pg3-sn span{font-size:13px!important}
+.pg3-pop .pg3-st{font:400 17.5px/1.6 Rubik,sans-serif!important;padding:0 6px!important;text-align:left}
+.pg3-pop .pg3-st p{margin:0 0 10px!important}
+.pg3-pop .pg3-x{width:40px!important;height:40px!important;font-size:18px!important;top:14px!important;right:14px!important}
+.pg3-pop .pg3-nav{margin-top:12px!important}
+.pg3-pop .pg3-nav button{width:48px!important;height:42px!important;font-size:24px!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2117,7 +2129,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798126864";
+const GZ_V="1798127004";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -2221,6 +2233,7 @@ const R={
    const card=$(".pg3-card",ov);let hT=0;
    const show=(k,from)=>{clearTimeout(hT);const was=!ov.hidden&&ov.classList.contains("on");cur=(k+N)%N;SH.forEach((x,j)=>x.hidden=j!==cur);const st=$(".pg3-st",SH[cur]);if(st)st.scrollTop=0;
     if(was){card.classList.remove("sw");void card.offsetWidth;card.classList.add("sw");return}
+    if(!document.body.classList.contains("cvmode")&&!el.closest(".lvEdBook")&&ov.parentNode!==document.body){document.body.appendChild(ov);ov.classList.add("pg3-pop")}
     ov.hidden=false;ov.classList.remove("on");
     if(from){const fr=from.getBoundingClientRect(),cr=card.getBoundingClientRect(),z=card.offsetWidth/(cr.width||1);const dx=(fr.left+fr.width/2-(cr.left+cr.width/2))*z,dy=(fr.top+fr.height/2-(cr.top+cr.height/2))*z,sc=Math.max(.15,Math.min(.6,fr.width/(cr.width||1)));card.style.setProperty("--fx",dx+"px");card.style.setProperty("--fy",dy+"px");card.style.setProperty("--fs",sc)}
     else{card.style.setProperty("--fx","0px");card.style.setProperty("--fy","14px");card.style.setProperty("--fs",.94)}
