@@ -1070,3 +1070,31 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .rg-intro p{margin-bottom:0!important}
 .rg-intro p em,.rg-intro p i,.rg-intro p strong,.rg-intro p b{font-size:23px!important;line-height:1.15!important}
 .rg-letter textarea{height:66px!important;min-height:0!important}
+/* Grand final : parchemin roulé -> fenêtre déroulée */
+.fin-scroll .fin-let,.fin-scroll .fin-btn{display:none!important}
+.fin-scroll.sealed .fin-roll{display:none!important}
+.fin-roll{position:relative;display:flex;flex-direction:column;align-items:center;margin:26px auto 0;padding:0;border:0;background:none;cursor:pointer;width:min(330px,88%);animation:frFloat 3.6s ease-in-out infinite}
+.fin-roll svg{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(90,50,20,.22));transition:transform .35s ease}
+.fin-roll:hover svg{transform:scale(1.05) rotate(-1.5deg)}
+.fin-rseal{position:absolute;left:50%;top:34%;width:21%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.fin-rtxt{margin-top:18px;font:400 15px/1.3 Rubik,sans-serif;color:#8c1d3a;letter-spacing:.02em;animation:frPulse 2.2s ease-in-out infinite}
+@keyframes frFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes frPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.fin-mod{display:flex;align-items:center;justify-content:center}
+.fin-parch{position:relative;width:min(600px,94vw);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 24px 40px rgba(40,10,20,.45))}
+.fin-rod{position:relative;z-index:2;width:104%;height:30px;border-radius:15px;background:linear-gradient(180deg,#f6e3b6 0%,#d9b77c 35%,#a77d44 75%,#7d5a2e 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.6)}
+.fin-rod::before,.fin-rod::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3cf,#c9a15f 55%,#8e6a3a)}
+.fin-rod::before{left:-10px}.fin-rod::after{right:-10px}
+.fin-paper{width:96%;max-height:0;overflow:hidden;background:radial-gradient(ellipse at center,#fffaf0 0%,#fbf1df 60%,#efd9b0 100%);box-shadow:inset 14px 0 18px -12px rgba(140,100,50,.45),inset -14px 0 18px -12px rgba(140,100,50,.45);transition:max-height 1.1s cubic-bezier(.4,.1,.2,1)}
+.fin-mod.open .fin-paper{max-height:min(74vh,720px)}
+.fin-pin{max-height:min(74vh,720px);overflow-y:auto;padding:26px 38px 26px;box-sizing:border-box;text-align:left;opacity:0;transition:opacity .5s .7s}
+.fin-mod.open .fin-pin{opacity:1}
+.fin-pt{margin:0 0 12px;text-align:center;font:400 44px/1.1 "Great Vibes",cursive;color:#2D3F58}
+.fin-pin p:not(.fin-pt):not(.fin-psig){margin:0 0 12px;font:400 17px/1.6 Rubik,sans-serif;color:#2D3F58;font-style:normal}
+.fin-pin p:not(.fin-pt):not(.fin-psig) :is(em,i,strong,b){font-weight:400;font-style:normal;color:#8c1d3a}
+.fin-psig{margin:6px 0 14px;text-align:right;font:400 34px/1 "Great Vibes",cursive;color:#E71C7C}
+.fin-pbtn{display:block;margin:0 auto 4px;padding:13px 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#a3264a,#7a1631);color:#fff;font:400 17px/1 Rubik,sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(140,29,58,.35)}
+.fin-pbtn span{color:#f6d88c}
+.fin-parch .vf-x{position:absolute;top:-14px;right:-6px;z-index:3}
+@media (prefers-reduced-motion:reduce){.fin-roll,.fin-rtxt{animation:none}.fin-paper,.fin-pin{transition:none}}
+.fin-roll{width:min(400px,96%)!important;margin-top:90px!important}.fin-rtxt{font-size:17px!important}
