@@ -2056,6 +2056,10 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .fin-parch .vf-x{position:absolute;top:-14px;right:-6px;z-index:3}
 @media (prefers-reduced-motion:reduce){.fin-roll,.fin-rtxt{animation:none}.fin-paper,.fin-pin{transition:none}}
 .fin-roll{width:min(400px,96%)!important;margin-top:90px!important}.fin-rtxt{font-size:17px!important}
+/* Signature : ne plus couper les boucles de la calligraphie */
+@keyframes lvSigW{from{clip-path:inset(-60% 100% -60% -30%)}to{clip-path:inset(-60% -30% -60% -30%)}}
+.lv-sig-n>span{padding:0 .12em}
+.lv-sig,.lv-el:has(.lv-sig){overflow:visible!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2113,7 +2117,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798126180";
+const GZ_V="1798126864";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};

@@ -1098,3 +1098,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .fin-parch .vf-x{position:absolute;top:-14px;right:-6px;z-index:3}
 @media (prefers-reduced-motion:reduce){.fin-roll,.fin-rtxt{animation:none}.fin-paper,.fin-pin{transition:none}}
 .fin-roll{width:min(400px,96%)!important;margin-top:90px!important}.fin-rtxt{font-size:17px!important}
+/* Signature : ne plus couper les boucles de la calligraphie */
+@keyframes lvSigW{from{clip-path:inset(-60% 100% -60% -30%)}to{clip-path:inset(-60% -30% -60% -30%)}}
+.lv-sig-n>span{padding:0 .12em}
+.lv-sig,.lv-el:has(.lv-sig){overflow:visible!important}
