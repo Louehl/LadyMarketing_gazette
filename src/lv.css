@@ -1037,3 +1037,11 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc #stage{padding-top:22px!important}
 .lv-anc .book:not(.lvEdBook) .lv-pg{scale:.87!important}
 .lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.87!important}
+/* Responsive : boutons à l'échelle de l'écran, petit écran plein cadre */
+.lv-anc .bk-nav button{font-size:clamp(13px,1.15vw,19px)!important;padding:clamp(9px,.9vw,14px) clamp(16px,1.6vw,26px)!important}
+@media (max-width:599px){
+ .lv-anc #stage{padding:8px 0 6px!important}
+ .lv-anc .book:not(.lvEdBook) .lv-pg{scale:.9!important}
+ .lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.9!important}
+ .lv-anc .bk-nav button{font-size:15px!important;padding:11px 18px!important}
+}
