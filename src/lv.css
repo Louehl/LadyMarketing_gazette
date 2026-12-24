@@ -1045,3 +1045,4 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
  .lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.9!important}
  .lv-anc .bk-nav button{font-size:15px!important;padding:11px 18px!important}
 }
+.bk-cachet,.lv-anc .bk-cachet{display:none!important}
