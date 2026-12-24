@@ -1060,3 +1060,13 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .hz-nav .vf-mnext{margin-top:0}
 /* Évolutions : prénoms en écriture lisible */
 .ev-nm,.lv-anc .ev-nm,.evc .ev-nm{font-family:Rubik,sans-serif!important;font-weight:500!important;font-style:normal!important;font-size:calc(21px * var(--nz,1))!important;letter-spacing:.01em!important;color:#8c1d3a!important;line-height:1.2!important}
+/* Boîte à ragots : intro plus lisible */
+.rg-intro p{font-size:18px!important;line-height:1.4!important}
+.rg-intro p:first-child{font-size:32px!important}
+.rg-intro p em,.rg-intro p i,.rg-intro p strong,.rg-intro p b{font-size:25px!important}
+.rg-letter .rg-to{font-size:26px!important}
+.rg-letter textarea{font-size:16px!important}
+.rg-intro{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding:0 6px!important}
+.rg-intro p{margin-bottom:0!important}
+.rg-intro p em,.rg-intro p i,.rg-intro p strong,.rg-intro p b{font-size:23px!important;line-height:1.15!important}
+.rg-letter textarea{height:66px!important;min-height:0!important}
