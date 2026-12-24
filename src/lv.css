@@ -1029,3 +1029,5 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .rg-intro::before,.rg-intro::after{margin:2px auto!important}
 .rg-intro p{margin-bottom:2px!important}.court-k{margin-bottom:2px!important}
 .rg-isclosed{justify-content:flex-start!important}.rg-isclosed .grow{display:none!important}.rg-closed{margin-top:18px}
+.rg-closed{margin-top:22px!important;margin-bottom:auto!important}
+.rg[hidden]{display:none!important}
