@@ -2114,6 +2114,16 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .pt-sig{margin:6px 0 0;text-align:right;font:400 26px/1 "Great Vibes",cursive;color:#8c1d3a}
 @keyframes ptWin{from{opacity:0;transform:translateY(24px) scale(.92)}}
 @keyframes ptPhoto{from{opacity:0;transform:rotate(-6deg) scale(.9)}}
+/* Éventail vectoriel (net à toutes les tailles) */
+.fan{width:auto!important;height:auto!important;left:50%!important;bottom:30px!important;transform:translateX(-50%)}
+.fan-svg{display:block;width:300px;height:165px;overflow:visible}
+.fan-svg .fan-s{transform-box:view-box;transform-origin:0 0;transform:rotate(calc((var(--i) - 6) * 1.2deg));transition:transform .9s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i) * 35ms);filter:drop-shadow(-1px 0 2px rgba(60,0,20,.25))}
+.fan-svg .fan-s::before{display:none}
+.fan:hover .fan-svg .fan-s{transform:rotate(calc((var(--i) - 6) * 2.2deg))}
+.fan-st.open .fan-svg .fan-s{transform:rotate(calc((var(--i) - 6) * 13deg))}
+.fan-st.flutter .fan{animation:none}
+.fan-st.flutter .fan-svg{animation:fanFlutter .8s ease-in-out;transform-origin:50% 91%}
+.fan-st.away .fan{transform:translate(60%,-70%) rotate(35deg) scale(.55)!important;opacity:0;pointer-events:none}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2394,7 +2404,7 @@ const R={
   if(r)r.oninput=()=>{const v=+r.value;sl.style.setProperty("--v",v);sl.classList.add("on");b.textContent=v<20?"😐":v<45?"🤔":v<70?"😏":v<90?"😂":"😭";o.textContent=v<20?"Hmm, personne ne vous croit. 👀":v<45?"Vraiment ? On a des doutes…":v<70?"Ça vous est déjà arrivé, avouez.":v<90?"Vous vous reconnaissez bien là.":"C'est littéralement vous."}}}]},
  cartes:s=>[{auto:1,html:`${kick(s)}${h2(s)}<div class="grow"></div><div class="cards" style="display:grid;gap:10px">${(s.cartes||[]).map(c=>`<div class="sticker"><h3>${e(c.titre)}</h3><p>${e(c.texte)}</p></div>`).join("")}</div><div class="grow"></div>${paras(s.texte,"texte")}`}],
  agenda:s=>[{auto:1,html:`<div class="agw">${kick(s)}${h2(s)}<div class="ag">${(s.evenements||[]).map(v=>`<div class="ev agi"><span class="d">${e(v.jour)}<small>${e(v.jourSem)}</small></span><div class="agt"><h3>${e(v.titre)}</h3>${v.texte?`<p>${e(v.texte)}</p>`:""}</div></div>`).join("")}</div></div>`}],
- potin:s=>[{html:`<div class="pt">${kick(s)}${h2(s)}<div class="fan-st"><button class="pt-again" type="button">✦ Relire le potin</button><button class="fan" type="button" aria-label="Ouvrir l'éventail">${Array.from({length:13},(_,k)=>`<i class="fan-s" style="--i:${k}"></i>`).join("")}<b class="fan-pin"></b></button><p class="fan-hint">${e(s.bouton&&s.bouton!=="Lire le potin"?s.bouton:"Ouvrez l'éventail…")}</p></div></div>`,
+ potin:s=>[{html:`<div class="pt">${kick(s)}${h2(s)}<div class="fan-st"><button class="pt-again" type="button">✦ Relire le potin</button><button class="fan" type="button" aria-label="Ouvrir l'éventail"><svg class="fan-svg" viewBox="-200 -200 400 220" aria-hidden="true"><defs><linearGradient id="fgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b02d50"/><stop offset=".55" stop-color="#8c1d3a"/><stop offset="1" stop-color="#5e0f25"/></linearGradient><linearGradient id="fgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeef1"/><stop offset=".6" stop-color="#ecd0d8"/><stop offset="1" stop-color="#c99aa7"/></linearGradient><radialGradient id="fgP" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3cf"/><stop offset=".6" stop-color="#c9963f"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient></defs>${Array.from({length:13},(_,k)=>`<g class="fan-s" style="--i:${k}"><path d="M-13 0 L-13 -158 Q-13 -172 0 -172 Q13 -172 13 -158 L13 0 Z" fill="url(#${k%2?"fgB":"fgA"})" stroke="${k%2?"#c9963f":"#f6d88c"}" stroke-opacity=".8" stroke-width="1.4"/>${[0,1,2,3,4,5].map(q=>`<circle cx="0" cy="${-158+q*18}" r="2.6" fill="${k%2?"#c9963f":"#f6d88c"}"/>`).join("")}</g>`).join("")}<circle class="fan-pin" r="9" cx="0" cy="0" fill="url(#fgP)"/></svg></button><p class="fan-hint">${e(s.bouton&&s.bouton!=="Lire le potin"?s.bouton:"Ouvrez l'éventail…")}</p></div></div>`,
   init:el=>{const st=$(".fan-st",el),fan=$(".fan",el);if(!st||!fan)return;let done=false;const P=(s.photos||[]).filter(x=>x&&x.image);
    ["pointerdown","touchstart"].forEach(t=>st.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
    const modal=()=>{const lb=document.createElement("div");lb.className="pt-mod";let k=0,w=0;
@@ -3641,7 +3651,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798103483";
+const STUDIO_V="1798103727";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
