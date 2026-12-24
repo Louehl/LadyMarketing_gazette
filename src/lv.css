@@ -949,3 +949,21 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .sdg .lady{font-size:15px!important;line-height:1.5!important;padding:12px 14px 12px 50px!important}
 .sdg .lady::before{width:28px!important;height:28px!important;left:12px!important;top:12px!important}
 .sdg-tag{font-size:13px!important;padding:5px 14px!important}
+/* Vrai ou faux : la réponse s'ouvre dans une fenêtre (la carte ne grandit plus) */
+.vf-res{display:none!important}
+.vf-sw{min-height:46px}
+.vf-mod{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(40,14,24,.55);backdrop-filter:blur(4px);animation:ptLb .25s ease}
+.vf-mod.out{opacity:0;transition:opacity .25s}
+.vf-win{position:relative;width:min(440px,100%);background:linear-gradient(180deg,#fffaf0,#fbf1df);border-radius:18px;padding:26px 24px 20px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,161,95,.5),inset 0 0 0 7px #fffaf0,inset 0 0 0 8px rgba(201,161,95,.4);animation:ptWin .5s cubic-bezier(.3,1.4,.5,1)}
+.vf-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#2D3F58;color:#fff;font:400 20px/1 Rubik,sans-serif;cursor:pointer}
+.vf-ico{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:400 28px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#E71C7C,#b0155f);box-shadow:0 8px 16px -8px rgba(231,28,124,.7);animation:qadPop .5s ease .15s both}
+.vf-win.n .vf-ico{background:linear-gradient(135deg,#9aa3b2,#6b7484);box-shadow:0 8px 16px -8px rgba(60,70,90,.6)}
+.vf-vv{margin:4px 0 0;font:400 34px/1.15 "Great Vibes",cursive;color:#8c1d3a}
+.vf-win.n .vf-vv{color:#2D3F58}
+.vf-rep{margin:4px 0 8px;font:400 16px/1.4 Rubik,sans-serif;color:#2D3F58}
+.vf-rep strong{font-weight:500;color:#c41568}
+.vf-aff{margin:0 0 10px;font:400 13px/1.5 Rubik,sans-serif;font-style:italic;color:#8a7f78}
+.vf-win .vf-mot{text-align:left;margin:0 0 4px}
+.vf-win .vf-mot p{font-size:14.5px}
+.vf-mnext{margin-top:14px;border:0;border-radius:99px;padding:12px 22px;font:400 15px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 10px 20px -10px rgba(122,22,49,.8);cursor:pointer;animation:finPulse 1.6s ease-in-out infinite}
+.vf-mnext span{display:inline-block;animation:vfNudge 1s ease-in-out infinite}

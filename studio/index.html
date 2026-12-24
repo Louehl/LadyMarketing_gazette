@@ -2248,6 +2248,24 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .sdg .lady{font-size:15px!important;line-height:1.5!important;padding:12px 14px 12px 50px!important}
 .sdg .lady::before{width:28px!important;height:28px!important;left:12px!important;top:12px!important}
 .sdg-tag{font-size:13px!important;padding:5px 14px!important}
+/* Vrai ou faux : la réponse s'ouvre dans une fenêtre (la carte ne grandit plus) */
+.vf-res{display:none!important}
+.vf-sw{min-height:46px}
+.vf-mod{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(40,14,24,.55);backdrop-filter:blur(4px);animation:ptLb .25s ease}
+.vf-mod.out{opacity:0;transition:opacity .25s}
+.vf-win{position:relative;width:min(440px,100%);background:linear-gradient(180deg,#fffaf0,#fbf1df);border-radius:18px;padding:26px 24px 20px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,161,95,.5),inset 0 0 0 7px #fffaf0,inset 0 0 0 8px rgba(201,161,95,.4);animation:ptWin .5s cubic-bezier(.3,1.4,.5,1)}
+.vf-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#2D3F58;color:#fff;font:400 20px/1 Rubik,sans-serif;cursor:pointer}
+.vf-ico{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:400 28px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#E71C7C,#b0155f);box-shadow:0 8px 16px -8px rgba(231,28,124,.7);animation:qadPop .5s ease .15s both}
+.vf-win.n .vf-ico{background:linear-gradient(135deg,#9aa3b2,#6b7484);box-shadow:0 8px 16px -8px rgba(60,70,90,.6)}
+.vf-vv{margin:4px 0 0;font:400 34px/1.15 "Great Vibes",cursive;color:#8c1d3a}
+.vf-win.n .vf-vv{color:#2D3F58}
+.vf-rep{margin:4px 0 8px;font:400 16px/1.4 Rubik,sans-serif;color:#2D3F58}
+.vf-rep strong{font-weight:500;color:#c41568}
+.vf-aff{margin:0 0 10px;font:400 13px/1.5 Rubik,sans-serif;font-style:italic;color:#8a7f78}
+.vf-win .vf-mot{text-align:left;margin:0 0 4px}
+.vf-win .vf-mot p{font-size:14.5px}
+.vf-mnext{margin-top:14px;border:0;border-radius:99px;padding:12px 22px;font:400 15px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 10px 20px -10px rgba(122,22,49,.8);cursor:pointer;animation:finPulse 1.6s ease-in-out infinite}
+.vf-mnext span{display:inline-block;animation:vfNudge 1s ease-in-out infinite}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2500,9 +2518,11 @@ const R={
     box.innerHTML=`<div class="qad-card vf-card ${RED?"":dir<0?"vf-inl":"vf-in"}"><p class="qad-lbl">Affirmation ${qi+1} / ${Q.length}</p><p class="vf-q">${e(c.affirmation)}</p><div class="vf-btns"><button class="vf-b vf-v" type="button" data-v="1">Vrai</button><button class="vf-b vf-f" type="button" data-v="0">Faux</button></div><div class="vf-res"></div><div class="vf-sw"><span class="vf-hint">${done?(last?"Voir mon score":"Affirmation suivante"):"Répondez pour continuer"}</span><button class="vf-arr" type="button" aria-label="Suivante" ${done?"":"disabled"}>→</button></div></div>${dots()}`;
     const card=$(".vf-card",box),res=$(".vf-res",box),hint=$(".vf-hint",box),arr=$(".vf-arr",box);
     const reveal=()=>{const okv=c.vrai!==false,ok=ans[qi];$$(".vf-b",box).forEach(b=>{b.disabled=true;const v=b.dataset.v==="1";if(v===okv)b.classList.add("ok");else if(ans[qi]===false)b.classList.add("ko")});const VY=["Bien vu, très cher lecteur !","Rien ne vous échappe.","Exact, votre Lady approuve.","Parfaitement juste !"],VN=["Raté, très cher lecteur…","Hélas, non !","Votre Lady est navrée…","Que nenni !"],vv=(ok?VY:VN)[qi%4];
-     res.innerHTML=`<p class="qad-verdict ${ok?"y":"n"}">${vv} C'est <strong>${okv?"vrai":"faux"}</strong>.</p>${(()=>{const m=String((ok?c.motBon:c.motRate)||"").trim()||String(c.explication||"").trim();return m?`<div class="vf-mot${ok?"":" ko"}"><p>${e(m)}</p><span class="vf-sig">Lady Marketing</span></div>`:""})()}`;hint.textContent=last?"Voir mon score":"Affirmation suivante";arr.disabled=false;card.classList.add("vf-done")};
+     const mot=String((ok?c.motBon:c.motRate)||"").trim()||String(c.explication||"").trim();hint.textContent=last?"Voir mon score":"Affirmation suivante";arr.disabled=false;card.classList.add("vf-done");
+     return ()=>{const md=document.createElement("div");md.className="vf-mod";md.innerHTML=`<div class="vf-win ${ok?"y":"n"}"><button class="vf-x" type="button" aria-label="Fermer">×</button><div class="vf-ico">${ok?"✓":"✗"}</div><p class="vf-vv">${vv}</p><p class="vf-rep">C'est <strong>${okv?"vrai":"faux"}</strong>.</p><p class="vf-aff">« ${e(c.affirmation)} »</p>${mot?`<div class="vf-mot${ok?"":" ko"}"><p>${e(mot)}</p><span class="vf-sig">Lady Marketing</span></div>`:""}<button class="vf-mnext" type="button">${last?"Voir mon score":"Affirmation suivante"} <span>→</span></button></div>`;
+      const cl=()=>{md.classList.add("out");setTimeout(()=>md.remove(),250)};md.querySelector(".vf-x").onclick=cl;md.addEventListener("click",ev=>{if(ev.target===md)cl()});md.querySelector(".vf-mnext").onclick=()=>{cl();setTimeout(()=>go(-1),120)};["pointerdown","touchstart","keydown"].forEach(t=>md.addEventListener(t,ev=>ev.stopPropagation()));document.body.appendChild(md)}};
     if(done)reveal();
-    $$(".vf-b",box).forEach(b=>b.onclick=()=>{if(ans[qi]!==undefined)return;const ok=(b.dataset.v==="1")===(c.vrai!==false);ans[qi]=ok;if(ok)sc++;reveal();box.querySelector(".vf-dots").outerHTML=dots();
+    $$(".vf-b",box).forEach(b=>b.onclick=()=>{if(ans[qi]!==undefined)return;const ok=(b.dataset.v==="1")===(c.vrai!==false);ans[qi]=ok;if(ok)sc++;const pop=reveal();box.querySelector(".vf-dots").outerHTML=dots();setTimeout(pop,RED?0:450);
      try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"vraifaux",q:String(c.affirmation).slice(0,120),ok}});T.flush()}}catch(err){}});
     arr.onclick=ev=>{ev.stopPropagation();go(-1)};$(".vf-sw",box).onclick=()=>{if(ans[qi]!==undefined)go(-1)};
     let x0=null,dx=0;card.addEventListener("pointerdown",ev=>{if(ev.target.closest("button"))return;x0=ev.clientX;dx=0;card.style.transition="none";try{card.setPointerCapture(ev.pointerId)}catch(err){}});
@@ -3780,7 +3800,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798111738";
+const STUDIO_V="1798117480";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
