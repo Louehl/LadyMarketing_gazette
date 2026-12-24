@@ -1927,6 +1927,23 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .vf-mnext span{display:inline-block;animation:vfNudge 1s ease-in-out infinite}
 .sdg .q{font:400 21px/1.35 Rubik,sans-serif!important;color:#2D3F58!important;letter-spacing:0!important;margin:6px 0 12px!important}
 .sdg-again{display:block;margin:10px auto 0;border:1px dashed #c9a15f;background:#fffaf0;color:#8c1d3a;border-radius:99px;padding:8px 16px;font:400 13px/1 Rubik,sans-serif;cursor:pointer}
+/* Fenêtres plus grandes et plus lisibles */
+.vf-win{width:min(600px,94vw)!important;padding:34px 34px 26px!important}
+.vf-ico{width:66px!important;height:66px!important;font-size:34px!important}
+.vf-vv{font-size:46px!important}
+.vf-rep{font-size:20px!important;margin:6px 0 10px!important}
+.vf-aff{font-size:16px!important;line-height:1.5!important}
+.vf-win .vf-mot{padding:14px 18px 10px!important}
+.vf-win .vf-mot p{font-size:18px!important;line-height:1.55!important}
+.vf-win .vf-sig{font-size:28px!important}
+.vf-mnext{font-size:18px!important;padding:15px 28px!important}
+.vf-x{width:40px!important;height:40px!important;font-size:24px!important}
+.pt-win{width:min(640px,94vw)!important}
+.pt-mt{font-size:50px!important}
+.pt-mtxt p{font-size:18px!important;line-height:1.6!important}
+.pt-mk{font-size:12px!important}
+.pt-nav span{font-size:13px!important}.pt-nav button{font-size:16px!important;padding:12px 20px!important}
+.pt-sig{font-size:32px!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1984,7 +2001,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798119733";
+const GZ_V="1798119997";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
