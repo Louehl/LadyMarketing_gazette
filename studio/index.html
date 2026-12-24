@@ -2213,7 +2213,7 @@ const R={
   init:el=>{const f=$(".rg",el);if(!f)return;
    if(!(window.__lv&&!window.__lvTest)){el.classList.add("rg-veil");const cv=document.createElement("div");cv.className="rg-cover";cv.innerHTML=`<span class="rg-cv-i">🤫</span><p>Approchez-vous… si vous savez garder un secret</p><small>Passez la souris ou touchez pour découvrir</small>`;el.appendChild(cv);
     const on=()=>el.classList.add("rg-on"),off=()=>{const t=el.querySelector("textarea");if(el.contains(document.activeElement)||(t&&t.value.trim()))return;el.classList.remove("rg-on")};
-    el.addEventListener("mouseenter",on);el.addEventListener("mouseleave",off);el.addEventListener("focusin",on);el.addEventListener("focusout",()=>setTimeout(()=>{if(!el.matches(":hover"))off()},50));cv.addEventListener("pointerdown",ev=>{ev.stopPropagation();on()});cv.addEventListener("touchstart",ev=>{ev.stopPropagation();on()},{passive:true})}
+    el.addEventListener("mouseenter",on);el.addEventListener("focusin",on);el.addEventListener("pointerdown",on);cv.addEventListener("pointerdown",ev=>{ev.stopPropagation();on()});cv.addEventListener("touchstart",ev=>{ev.stopPropagation();on()},{passive:true})}
    const ta=$("textarea",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f),fr=$(".rg-from span",f);let busyR=false,SIG=false;
    const upd=()=>{fr.hidden=SIG};
    $$(".rg-mode button",f).forEach(b=>b.onclick=()=>{SIG=b.dataset.m==="sig";$$(".rg-mode button",f).forEach(x=>x.classList.toggle("on",x===b));nm.hidden=!SIG;if(SIG){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}upd()});
@@ -3544,7 +3544,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798102418";
+const STUDIO_V="1798102745";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};

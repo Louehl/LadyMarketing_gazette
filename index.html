@@ -1749,7 +1749,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798102418";
+const GZ_V="1798102745";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -1872,7 +1872,7 @@ const R={
   init:el=>{const f=$(".rg",el);if(!f)return;
    if(!(window.__lv&&!window.__lvTest)){el.classList.add("rg-veil");const cv=document.createElement("div");cv.className="rg-cover";cv.innerHTML=`<span class="rg-cv-i">🤫</span><p>Approchez-vous… si vous savez garder un secret</p><small>Passez la souris ou touchez pour découvrir</small>`;el.appendChild(cv);
     const on=()=>el.classList.add("rg-on"),off=()=>{const t=el.querySelector("textarea");if(el.contains(document.activeElement)||(t&&t.value.trim()))return;el.classList.remove("rg-on")};
-    el.addEventListener("mouseenter",on);el.addEventListener("mouseleave",off);el.addEventListener("focusin",on);el.addEventListener("focusout",()=>setTimeout(()=>{if(!el.matches(":hover"))off()},50));cv.addEventListener("pointerdown",ev=>{ev.stopPropagation();on()});cv.addEventListener("touchstart",ev=>{ev.stopPropagation();on()},{passive:true})}
+    el.addEventListener("mouseenter",on);el.addEventListener("focusin",on);el.addEventListener("pointerdown",on);cv.addEventListener("pointerdown",ev=>{ev.stopPropagation();on()});cv.addEventListener("touchstart",ev=>{ev.stopPropagation();on()},{passive:true})}
    const ta=$("textarea",f),nm=$(".rg-nom",f),out=$(".rg-out",f),go=$(".rg-go",f),fr=$(".rg-from span",f);let busyR=false,SIG=false;
    const upd=()=>{fr.hidden=SIG};
    $$(".rg-mode button",f).forEach(b=>b.onclick=()=>{SIG=b.dataset.m==="sig";$$(".rg-mode button",f).forEach(x=>x.classList.toggle("on",x===b));nm.hidden=!SIG;if(SIG){nm.value=nm.value||(typeof gzNom==="function"?gzNom():"");nm.focus()}upd()});
