@@ -2357,6 +2357,8 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .hz-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .hz-nav .hz-p,.hz-nav .hz-n{width:40px;height:40px;border-radius:50%;border:1px solid #e6d0a6;background:#fff;color:#2D3F58;font:400 24px/1 Rubik,sans-serif;cursor:pointer}
 .hz-nav .vf-mnext{margin-top:0}
+/* Évolutions : prénoms en écriture lisible */
+.ev-nm,.lv-anc .ev-nm,.evc .ev-nm{font-family:Rubik,sans-serif!important;font-weight:500!important;font-style:normal!important;font-size:calc(21px * var(--nz,1))!important;letter-spacing:.01em!important;color:#8c1d3a!important;line-height:1.2!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -3898,7 +3900,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798122114";
+const STUDIO_V="1798122332";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
