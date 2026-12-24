@@ -2221,6 +2221,14 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .lv-anc .gz-nom input{background:#fffaf0!important;border:1px solid #d9bf8c!important;border-radius:12px!important;animation:none!important;box-shadow:inset 0 1px 3px rgba(120,70,40,.1)!important}
 .lv-anc .gz-nom input:focus{border-color:#8c1d3a!important;box-shadow:0 0 0 3px rgba(140,29,58,.15)!important}
 @media (max-width:700px){.lv-anc #mail .mcard{padding:24px 18px 20px!important;width:min(92vw,400px);box-sizing:border-box}.lv-anc #mail .env{width:min(300px,72vw)!important}.lv-anc #mail h1{font-size:clamp(36px,10vw,48px)!important}}
+/* Grand final : texte entier visible, sans défilement */
+.fin-sc{max-height:none!important;overflow:visible!important}
+.fin-w.sealed .fin-sc{max-height:none!important}
+.fin-fade{display:none!important}
+.fin-w.sealed .fin-let{opacity:.6}
+.fin-sc p{line-height:1.55!important}
+.fin-w.sealed .fin-seal-zone{position:absolute;inset:0;margin:0;z-index:6;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,240,.97) 0,rgba(255,250,240,.9) 55%,rgba(255,250,240,.6) 100%);border-radius:6px;animation:finFade .6s ease both}
+.fin-w.sealed .fin-fx{justify-content:center}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2448,7 +2456,7 @@ const R={
    $(".mys-open",el).onclick=open;$(".mys-btn",el).onclick=open;
    $(".mys-turn",el).onclick=ev=>{ev.stopPropagation();let t=-1;try{if(typeof LV!=="undefined"&&LV&&LV.pages)t=LV.pages.findIndex(p=>(p.els||[]).some(x=>x.story&&x.story.type==="ragots"));else{const si=(D.stories||[]).findIndex(x=>x.type==="ragots");if(si>=0&&typeof starts!=="undefined"&&starts[si]!=null)t=starts[si]}}catch(err){}
     if(t>=0&&typeof go==="function"){go(t);setTimeout(()=>{const r=document.querySelector("#book .ragots, #book [class*=rg-], #book .rg");if(r){r.classList.add("mys-arrive");setTimeout(()=>r.classList.remove("mys-arrive"),2600)}},400)}else{const n=document.getElementById("next");if(n)n.click()}}}}],
- finale:s=>[{html:`<div class="fin-w">${kick(s)}${h2(s)}<div class="fin-let"><div class="fin-sc" tabindex="0">${paras(s.texte,"texte")}<div class="fin-end"></div></div><div class="fin-fade"></div></div><div class="fin-seal-zone"><button class="fin-btn" type="button">${e(s.bouton||"Sceller la lettre")} <span>✦</span></button><div class="fin-fx"><canvas class="fin-cv"></canvas><span class="fin-ring"></span><img class="fin-seal" alt="" src="${srcOf("visuels/livre/cachet.webp")}"><p class="fin-form">${e(s.formule||"")}</p><p class="fin-sig">${e(s.signature||"Lady Marketing")}</p><p class="fin-last">${e(s.fin||"")}</p></div></div></div>`,
+ finale:s=>[{html:`<div class="fin-w">${kick(s)}${h2(s)}<div class="fin-let"><div class="fin-sc" tabindex="0">${paras(s.texte,"texte")}<div class="fin-end"></div></div><div class="fin-fade"></div></div><div class="fin-seal-zone"><button class="fin-btn" type="button">${e(!s.bouton||s.bouton==="Sceller la lettre"?"Fermer la gazette":s.bouton)} <span>✦</span></button><div class="fin-fx"><canvas class="fin-cv"></canvas><span class="fin-ring"></span><img class="fin-seal" alt="" src="${srcOf("visuels/livre/cachet.webp")}"><p class="fin-form">${e(s.formule||"")}</p><p class="fin-sig">${e(s.signature||"Lady Marketing")}</p><p class="fin-last">${e(s.fin||"")}</p></div></div></div>`,
   init:el=>{const sc=$(".fin-sc",el),btn=$(".fin-btn",el),w=$(".fin-w",el),cv=$(".fin-cv",el);let done=false;
    ["pointerdown","touchstart","touchmove","wheel"].forEach(t=>sc.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
    const upd=()=>{const left=sc.scrollHeight-sc.clientHeight-sc.scrollTop;el.querySelector(".fin-fade").style.opacity=left>6?1:0;if(left<=4&&sc.scrollHeight>sc.clientHeight+8)btn.classList.add("ready")};
@@ -2459,7 +2467,9 @@ const R={
    const seal=()=>{if(done)return;done=true;sc.scrollTop=sc.scrollHeight;w.classList.add("sealed");setTimeout(burst,RED?0:520);setTimeout(()=>{w.classList.add("shake")},RED?0:480);
     try{const T=window.__gzT;if(T){T.add("jeu",{si:(D.stories||[]).indexOf(s),data:{jeu:"finale",q:"scellee"}});T.flush()}}catch(err){}};
    btn.onclick=seal;
-   let tm=null;sc.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(btn.classList.contains("ready")&&!done&&sc.scrollHeight-sc.clientHeight-sc.scrollTop<=4)seal()},900)},{passive:true})}}],
+   btn.classList.add("ready");
+   const fit=()=>{const pg=el.closest(".lv-pg")||el.closest(".pc");if(!pg)return;const lim=pg.getBoundingClientRect().bottom-8;let fs=14,k=0;const ps=$$(".fin-sc p",el);while(k++<12&&w.getBoundingClientRect().bottom>lim&&fs>10.5){fs-=.5;ps.forEach(p=>p.style.fontSize=fs+"px")}};setTimeout(fit,60);setTimeout(fit,700);
+   const seal0=seal;btn.onclick=()=>{seal0();setTimeout(()=>{const c=document.getElementById("close");if(c&&!window.__lv)c.click()},RED?1500:6200)}}}],
  vraifaux:s=>[{html:`<div class="vf">${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="vf-box"></div></div>`,
   init:el=>{const box=$(".vf-box",el),Q=(s.questions||[]).filter(c=>String(c.affirmation||"").trim());let qi=0,sc=0,ans=[];
    ["pointerdown","touchstart","touchmove","touchend","mousedown"].forEach(t=>box.addEventListener(t,ev=>ev.stopPropagation()));
@@ -3751,7 +3761,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798109542";
+const STUDIO_V="1798109691";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
