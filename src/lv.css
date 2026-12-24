@@ -930,3 +930,10 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .fin-sc p{line-height:1.55!important}
 .fin-w.sealed .fin-seal-zone{position:absolute;inset:0;margin:0;z-index:6;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,240,.97) 0,rgba(255,250,240,.9) 55%,rgba(255,250,240,.6) 100%);border-radius:6px;animation:finFade .6s ease both}
 .fin-w.sealed .fin-fx{justify-content:center}
+/* Barre du haut lisible sur le fond rose */
+.lv-anc .bk-top{position:relative;z-index:60;color:#2D3F58!important;background:rgba(255,250,240,.9);border:1px solid rgba(201,161,95,.5);border-radius:99px;padding:5px 8px 5px 6px!important;box-shadow:0 8px 20px -12px rgba(80,20,40,.45);margin-bottom:10px!important;width:auto!important;align-self:stretch}
+.lv-anc .bk-top small,.lv-anc #folio{color:#8a7f78!important}
+.lv-anc #vwT{display:inline-flex!important;align-items:center;height:32px;padding:0 14px;border-radius:99px;border:1px solid #8c1d3a!important;background:#fff!important;color:#8c1d3a!important;font:400 12.5px/1 Rubik,sans-serif!important}
+.lv-anc #vwT:hover{background:#8c1d3a!important;color:#fff!important}
+.lv-anc #close{color:#2D3F58!important;background:#fff!important;border:1px solid rgba(201,161,95,.6)!important;border-radius:50%;width:32px;height:32px}
+@media (max-width:819px){.lv-anc #vwT{display:none!important}}

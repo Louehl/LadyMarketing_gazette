@@ -1888,6 +1888,13 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .fin-sc p{line-height:1.55!important}
 .fin-w.sealed .fin-seal-zone{position:absolute;inset:0;margin:0;z-index:6;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,240,.97) 0,rgba(255,250,240,.9) 55%,rgba(255,250,240,.6) 100%);border-radius:6px;animation:finFade .6s ease both}
 .fin-w.sealed .fin-fx{justify-content:center}
+/* Barre du haut lisible sur le fond rose */
+.lv-anc .bk-top{position:relative;z-index:60;color:#2D3F58!important;background:rgba(255,250,240,.9);border:1px solid rgba(201,161,95,.5);border-radius:99px;padding:5px 8px 5px 6px!important;box-shadow:0 8px 20px -12px rgba(80,20,40,.45);margin-bottom:10px!important;width:auto!important;align-self:stretch}
+.lv-anc .bk-top small,.lv-anc #folio{color:#8a7f78!important}
+.lv-anc #vwT{display:inline-flex!important;align-items:center;height:32px;padding:0 14px;border-radius:99px;border:1px solid #8c1d3a!important;background:#fff!important;color:#8c1d3a!important;font:400 12.5px/1 Rubik,sans-serif!important}
+.lv-anc #vwT:hover{background:#8c1d3a!important;color:#fff!important}
+.lv-anc #close{color:#2D3F58!important;background:#fff!important;border:1px solid rgba(201,161,95,.6)!important;border-radius:50%;width:32px;height:32px}
+@media (max-width:819px){.lv-anc #vwT{display:none!important}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -1945,7 +1952,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798109691";
+const GZ_V="1798110393";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -2480,7 +2487,7 @@ function status(){$("#prev").disabled=pos===0;$("#next").disabled=pos>=lastPos()
  if(window.__gzT){const vis=single?(NUM(pos)?[NUM(pos)]:[]):(pos===0?[1]:[2*pos,2*pos+1].filter(x=>x<=tot));window.__gzT.view(vis,tot)}}
 const NUM=i=>pages[i]===GARDE?0:(single&&!LV?i:i+1);
 function render(){if(single)put(pr,pages[pos],NUM(pos));else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
-const PW=500,PH=700;let VW1=true;try{VW1=localStorage.getItem("gz-vue")!=="2"}catch(x){}
+const PW=500,PH=700;let VW1=false;try{VW1=localStorage.getItem("gz-vue2")==="1"}catch(x){}
 function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=VW1||W<820||W<H*1.05;{const vb=document.getElementById("vwT");if(vb)vb.textContent=VW1?"📖 Voir en double page":"📄 Voir page par page"}book.classList.toggle("single",single);$("#meas").classList.remove("single");
  const avH=Math.max(300,H-118),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),LVA=document.body.classList.contains("lv-anc"),MX=GZB?18:(LVA?62:46),MY=GZB?14:(LVA?66:58),z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
  book.style.zoom=z;const tp=$(".bk-top");if(tp)tp.style.width=Math.round(PW*(single?1:2)*z)+"px";
@@ -2512,7 +2519,7 @@ document.addEventListener("keydown",ev=>{if(!$("#stage").classList.contains("on"
 if(D.__map){const _bd=build;build=function(){_bd();MK_SI=-1;try{const map=pages.map(pg=>{if(!pg||pg===GARDE||!pg.el)return [];const s=new Set();if(pg.el.dataset.si)s.add(+pg.el.dataset.si);pg.el.querySelectorAll("[data-si]").forEach(x=>s.add(+x.dataset.si));return [...s]});parent.postMessage({gz:1,t:"map",map,single},"*")}catch(err){}}}
 function pageStory(i){let s=-1;starts.forEach((v,k)=>{if(v!==undefined&&v<=i)s=k});return s}
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(layout,150)});layout();
-{const vb=document.getElementById("vwT");if(vb)vb.onclick=()=>{if(busy)return;VW1=!VW1;try{localStorage.setItem("gz-vue",VW1?"1":"2")}catch(x){}layout()}}
+{const vb=document.getElementById("vwT");if(vb)vb.onclick=()=>{if(busy)return;VW1=!VW1;try{localStorage.setItem("gz-vue2",VW1?"1":"2")}catch(x){}layout()}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(busy)return;const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()});
 {const U=new Set();P.forEach(p=>String(p.html||"").replace(/<img[^>]*?\ssrc="([^"]+)"/g,(m,u)=>{U.add(u.replace(/&amp;/g,"&"))}));let rb;const reb=()=>{clearTimeout(rb);rb=setTimeout(()=>{if(busy){reb();return}const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render()},150)};U.forEach(u=>{const im=new Image();im.onload=reb;im.src=u})}
 let opening=false;
