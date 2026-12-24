@@ -2267,6 +2267,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .vf-mnext{margin-top:14px;border:0;border-radius:99px;padding:12px 22px;font:400 15px/1 Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#9b2342,#7a1631);box-shadow:0 10px 20px -10px rgba(122,22,49,.8);cursor:pointer;animation:finPulse 1.6s ease-in-out infinite}
 .vf-mnext span{display:inline-block;animation:vfNudge 1s ease-in-out infinite}
 .sdg .q{font:400 21px/1.35 Rubik,sans-serif!important;color:#2D3F58!important;letter-spacing:0!important;margin:6px 0 12px!important}
+.sdg-again{display:block;margin:10px auto 0;border:1px dashed #c9a15f;background:#fffaf0;color:#8c1d3a;border-radius:99px;padding:8px 16px;font:400 13px/1 Rubik,sans-serif;cursor:pointer}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2406,12 +2407,12 @@ const R={
    const st=x=>{const k=Math.max(0,Math.min(1,(x-t0)/dur)),q=1-(1-k)**3;V.forEach(o=>{if(o)o.v.textContent=o.F(o.T*q)});if(k<1)requestAnimationFrame(st);else T.forEach(t=>t.classList.add("done"))};requestAnimationFrame(st)}}]},
 
  sondage:s=>[{html:`${kick(s)}${h2(s)}${paras(s.intro,"intro")}<div class="grow"></div><div class="sticker sdg"><span class="sdg-tag">Sondage</span><div class="q">${e(s.question)}</div><svg class="sdg-orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6h44M74 6h44" stroke="currentColor" stroke-width="1"/><path d="M60 1l5 5-5 5-5-5z" fill="currentColor"/></svg><div class="sdg-opts">${(s.options||[]).map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="em">${emo(o.emoji)}</span><span class="ot">${e(o.texte)}</span><span class="rd" aria-hidden="true"></span></button>`).join("")}</div><p class="sdg-ft">Un clic pour voter · Lady Marketing vous répond</p><div class="out"></div></div>`,
-  init:el=>{const si=(D.stories||[]).indexOf(s);const VK="gz-vote:"+(typeof GZ_ED==="string"?GZ_ED:"")+":"+String(s.question||"").slice(0,120);
-   const lock=(o,i)=>{$$(".opt",el).forEach((x,j)=>{x.disabled=true;x.classList.toggle("sel",j===i);x.classList.add("lk")});el.querySelector(".sdg")&&el.querySelector(".sdg").classList.add("done");$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`;const ft=$(".sdg-ft",el);if(ft)ft.textContent="✓ Votre vote est enregistré"};
-   const vote=(o,i)=>{try{localStorage.setItem(VK,String(i))}catch(err){}const T=window.__gzT;if(T){T.add("vote",{si,data:{q:String(s.question||"").slice(0,200),i,opt:String(o.texte||"").slice(0,200)}});T.flush()}lock(o,i)};
-   let prev=null;try{prev=localStorage.getItem(VK)}catch(err){}if(prev!==null&&s.options&&s.options[+prev]){lock(s.options[+prev],+prev);return}
+  init:el=>{const TEST=!/^https?:$/.test(location.protocol)||!!D.__preview;const si=(D.stories||[]).indexOf(s);const VK="gz-vote:"+(typeof GZ_ED==="string"?GZ_ED:"")+":"+String(s.question||"").slice(0,120);
+   const lock=(o,i)=>{$$(".opt",el).forEach((x,j)=>{x.disabled=true;x.classList.toggle("sel",j===i);x.classList.add("lk")});el.querySelector(".sdg")&&el.querySelector(".sdg").classList.add("done");$(".out",el).innerHTML=`<div class="lady"><b>Votre vote : ${e(o.texte)}.</b> ${e(o.reaction)}</div>`;const ft=$(".sdg-ft",el);if(ft)ft.textContent=TEST?"Mode test du studio : vote non enregistré":"✓ Votre vote est enregistré";if(TEST){const rb=document.createElement("button");rb.type="button";rb.className="sdg-again";rb.textContent="↺ Revoter (test)";rb.onclick=ev=>{ev.stopPropagation();$$(".opt",el).forEach(x=>{x.disabled=false;x.classList.remove("sel","lk")});el.querySelector(".sdg")&&el.querySelector(".sdg").classList.remove("done");$(".out",el).innerHTML="";if(ft)ft.textContent="Un clic pour voter · Lady Marketing vous répond"};$(".out",el).appendChild(rb)}};
+   const vote=(o,i)=>{if(!TEST)try{localStorage.setItem(VK,String(i))}catch(err){}const T=window.__gzT;if(T){T.add("vote",{si,data:{q:String(s.question||"").slice(0,200),i,opt:String(o.texte||"").slice(0,200)}});T.flush()}lock(o,i)};
+   let prev=null;if(!TEST)try{prev=localStorage.getItem(VK)}catch(err){}if(prev!==null&&s.options&&s.options[+prev]){lock(s.options[+prev],+prev);return}
    $$(".opt",el).forEach(b=>b.onclick=()=>{if(b.disabled||el.querySelector(".opt.lk"))return;$$(".opt",el).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const i=+b.dataset.i,o=s.options[i];
-    if(!gzNom()&&window.__gzT){const out=$(".out",el);out.innerHTML=`<form class="sgn"><label>Signez votre vote, très cher lecteur :</label><div><input type="text" maxlength="80" placeholder="Prénom Nom" autocomplete="name" required><button type="submit">Signer</button></div></form>`;const f=$("form",out),inp=$("input",f);setTimeout(()=>inp.focus(),30);f.onsubmit=ev=>{ev.preventDefault();if(!gzSetNom(inp.value)){inp.focus();return}vote(o,i)};return}
+    if(!TEST&&!gzNom()&&window.__gzT){const out=$(".out",el);out.innerHTML=`<form class="sgn"><label>Signez votre vote, très cher lecteur :</label><div><input type="text" maxlength="80" placeholder="Prénom Nom" autocomplete="name" required><button type="submit">Signer</button></div></form>`;const f=$("form",out),inp=$("input",f);setTimeout(()=>inp.focus(),30);f.onsubmit=ev=>{ev.preventDefault();if(!gzSetNom(inp.value)){inp.focus();return}vote(o,i)};return}
     vote(o,i)})}}],
  citation:s=>[{html:qtHTML(s.style,s.texte,s.auteur,s.source,s.objet,kick(s),!!s.colle)}],
  espace:s=>{const h=Math.max(0,Math.min(400,+s.px||({petit:8,moyen:24,grand:48,tresgrand:84}[s.hauteur]||24)));return[{html:`<div class="sp" data-h="${h}" style="height:${h}px" aria-hidden="true"></div>`}]},
@@ -3801,7 +3802,7 @@ function field(obj,f,box){
 }
 renderPalette();renderForm();cvLoad();
 $("#envBtn").onclick=()=>{sel=-1;renderForm();showSet();cvSend()};
-const STUDIO_V="1798118913";
+const STUDIO_V="1798119099";
 const checkV=async()=>{if(location.protocol==="file:")return;try{const r=await fetch("../version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(/^\d+$/.test(v)&&v!==STUDIO_V&&!$("#newV")){const d=document.createElement("div");d.id="newV";d.setAttribute("role","alert");d.innerHTML='<span>✨ Une nouvelle version du studio est disponible.</span><button class="b main sm" type="button">Recharger le studio</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(err){}};
 checkV();setInterval(checkV,120000);
 $("#libBtn").onclick=()=>{sel=-3;renderLib();showSet();cvSend()};
