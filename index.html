@@ -1989,6 +1989,12 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .rg-isclosed{justify-content:flex-start!important}.rg-isclosed .grow{display:none!important}.rg-closed{margin-top:18px}
 .rg-closed{margin-top:22px!important;margin-bottom:auto!important}
 .rg[hidden]{display:none!important}
+/* Livre : utiliser toute la hauteur de l'écran */
+.lv-anc #stage{padding-top:10px!important;padding-bottom:6px!important;justify-content:center}
+.lv-anc .bk-nav{margin-top:4px!important}
+.lv-anc #stage{padding-top:22px!important}
+.lv-anc .book:not(.lvEdBook) .lv-pg{scale:.87!important}
+.lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.87!important}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2046,7 +2052,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798121567";
+const GZ_V="1798121737";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -2591,7 +2597,7 @@ const NUM=i=>pages[i]===GARDE?0:(single&&!LV?i:i+1);
 function render(){if(single)put(pr,pages[pos],NUM(pos));else{put(pl,...L_(pos));put(pr,...R_(pos))}status()}
 const PW=500,PH=700;let VW1=false;
 function layout(){const W=innerWidth,H=innerHeight,was=single,cp=curPage();single=VW1||W<820||W<H*1.05;{const vb=document.getElementById("vwT");if(vb)vb.textContent=VW1?"📖 Voir en double page":"📄 Voir page par page"}book.classList.toggle("single",single);$("#meas").classList.remove("single");
- const avH=Math.max(300,H-118),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),LVA=document.body.classList.contains("lv-anc"),MX=GZB?18:(LVA?62:46),MY=GZB?14:(LVA?66:58),z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
+ const LVA0=document.body.classList.contains("lv-anc"),avH=Math.max(300,H-(LVA0?76:118)),pw=PW,ph=PH,GZB=document.body.classList.contains("hb-gz"),LVA=LVA0,MX=GZB?18:(LVA?34:46),MY=GZB?14:(LVA?30:58),z=Math.max(.3,single?Math.min((W-16)/(PW+MX),(avH)/(PH+MY)):Math.min((W-24)/(2*PW+MX),(avH)/(PH+MY)));
  book.style.zoom=z;const tp=$(".bk-top");if(tp)tp.style.width=Math.round(PW*(single?1:2)*z)+"px";
  const changed=book.style.getPropertyValue("--pw")!==pw+"px"||book.style.getPropertyValue("--ph")!==ph+"px";[book,$("#meas")].forEach(x=>{x.style.setProperty("--pw",pw+"px");x.style.setProperty("--ph",ph+"px")});if(changed&&!busy){const cp=curPage(),si=pageStory(cp);build();pos=Math.min(si>=0?starts[si]??0:0,pages.length-1);render();return}
  if(was!==single&&!busy){const si=pageStory(cp);build();const pi=Math.min(si>=0?starts[si]??0:0,pages.length-1);pos=single?pi:spOf(pi);render()}}

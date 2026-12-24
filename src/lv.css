@@ -1031,3 +1031,9 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .rg-isclosed{justify-content:flex-start!important}.rg-isclosed .grow{display:none!important}.rg-closed{margin-top:18px}
 .rg-closed{margin-top:22px!important;margin-bottom:auto!important}
 .rg[hidden]{display:none!important}
+/* Livre : utiliser toute la hauteur de l'écran */
+.lv-anc #stage{padding-top:10px!important;padding-bottom:6px!important;justify-content:center}
+.lv-anc .bk-nav{margin-top:4px!important}
+.lv-anc #stage{padding-top:22px!important}
+.lv-anc .book:not(.lvEdBook) .lv-pg{scale:.87!important}
+.lv-anc.lv-blk .book:not(.lvEdBook) .pg>.pc{scale:.87!important}
