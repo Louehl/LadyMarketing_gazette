@@ -1116,3 +1116,42 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 .pg3-pop .pg3-nav button{width:48px!important;height:42px!important;font-size:24px!important}
 .fin-scroll.sealed .kick,.fin-scroll.sealed h2{opacity:0;transition:opacity .4s}
 .hz-win .hz-ok{display:none!important}.hz-nav{justify-content:space-between!important}
+/* Le courrier de votre Lady : bibliothèque des éditions en boîtes aux lettres */
+.gzl-btn{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;padding:9px 16px;border:1px solid #e6d0a6;border-radius:999px;background:rgba(255,250,240,.9);color:#8c1d3a;font:400 14px/1.2 Rubik,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(140,29,58,.12);transition:transform .2s,box-shadow .2s}
+.gzl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(140,29,58,.2)}
+.gzl-btn svg{width:20px;height:20px;flex:none}
+.gzl-arch{margin:0 0 10px;padding:6px 14px;border-radius:999px;background:#fbe3ee;color:#8c1d3a;font:400 13px/1.4 Rubik,sans-serif}
+.gzl-arch a{color:#8c1d3a;text-decoration:underline}
+.gzl{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(45,20,30,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.gzl[hidden]{display:none}.gzl.on{opacity:1}
+.gzl-in{position:relative;width:min(760px,96vw);max-height:92vh;overflow:auto;box-sizing:border-box;padding:28px 30px 22px;text-align:center;border-radius:24px;background:radial-gradient(ellipse at top,#fffaf0,#fbf1df);box-shadow:inset 0 0 0 1px #e6d0a6,inset 0 0 0 7px #fffaf0,inset 0 0 0 8px #d4b47c,0 30px 60px rgba(40,10,20,.45);transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.gzl.on .gzl-in{transform:none}
+.gzl-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid #e6d0a6;background:#fff;color:#2D3F58;font:400 22px/1 Rubik,sans-serif;cursor:pointer}
+.gzl-k{margin:0;font:400 11px/1 Rubik,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a7824a}
+.gzl-t{margin:6px 0 4px;font:400 42px/1.1 "Great Vibes",cursive;color:#2D3F58}
+.gzl-yr{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px 0 14px;font:400 20px/1 Rubik,sans-serif;color:#8c1d3a;letter-spacing:.1em}
+.gzl-yr button{width:34px;height:34px;border-radius:50%;border:1px solid #e6d0a6;background:#fff;color:#8c1d3a;font:400 20px/1 Rubik,sans-serif;cursor:pointer}
+.gzl-yr button:disabled{opacity:.3;cursor:default}
+.gzl-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px}
+.gzl-b{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;border:0;border-radius:14px;background:none;cursor:pointer;opacity:0;animation:gzlIn .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*45ms);transition:background .2s}
+.gzl-b svg{width:min(96px,100%);height:auto;overflow:visible}
+.gzl-b .gzl-env{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.gzl-b.on:hover,.gzl-b.new:hover,.gzl-b.cur{background:rgba(212,180,124,.14)}
+.gzl-b.on:hover .gzl-env,.gzl-b.new:hover .gzl-env{transform:translateY(-6px)}
+.gzl-b.new .gzl-env{animation:gzlWig 2.6s ease-in-out 1s infinite}
+.gzl-b.new .gzl-flag{transform-origin:86px 70px;animation:gzlFlag .7s cubic-bezier(.3,1.6,.5,1) .6s both}
+.gzl-b.pick .gzl-env{transform:translateY(-40px) rotate(-6deg)!important;opacity:0;transition:transform .6s ease,opacity .6s ease .1s}
+.gzl-b.off{cursor:default}
+.gzl-m{margin-top:2px;font:400 24px/1.1 "Great Vibes",cursive;color:#8c1d3a}
+.gzl-b.off .gzl-m{color:#9aa2b0}
+.gzl-s{margin-top:2px;font:400 10.5px/1.3 Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a7824a}
+.gzl-b.new .gzl-s{color:#E71C7C}
+.gzl-b.cur .gzl-s{color:#2D3F58}
+.gzl-b.off .gzl-s{color:#9aa2b0}
+.gzl-h{margin:16px auto 0;max-width:460px;font:400 14px/1.5 Rubik,sans-serif;color:#6b6460}
+@keyframes gzlIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gzlWig{0%,82%,100%{transform:none}86%{transform:translateY(-4px) rotate(-3deg)}92%{transform:translateY(-2px) rotate(3deg)}}
+@keyframes gzlFlag{from{transform:rotate(90deg)}to{transform:none}}
+@media (max-width:560px){.gzl-in{padding:22px 14px 16px}.gzl-g{grid-template-columns:repeat(3,1fr);gap:6px 6px}.gzl-t{font-size:34px}.gzl-m{font-size:20px}.gzl-s{font-size:9.5px;letter-spacing:.08em}}
+@media (prefers-reduced-motion:reduce){.gzl-b,.gzl-b .gzl-env,.gzl-b .gzl-flag{animation:none!important;opacity:1}}
+.gzl-g{gap:4px 14px}.gzl-b svg{width:min(88px,100%)}.gzl-t{margin:4px 0 2px}.gzl-yr{margin-bottom:8px}.gzl-h{margin-top:10px}
