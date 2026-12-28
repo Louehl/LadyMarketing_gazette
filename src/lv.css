@@ -1155,3 +1155,9 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 @media (max-width:560px){.gzl-in{padding:22px 14px 16px}.gzl-g{grid-template-columns:repeat(3,1fr);gap:6px 6px}.gzl-t{font-size:34px}.gzl-m{font-size:20px}.gzl-s{font-size:9.5px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.gzl-b,.gzl-b .gzl-env,.gzl-b .gzl-flag{animation:none!important;opacity:1}}
 .gzl-g{gap:4px 14px}.gzl-b svg{width:min(88px,100%)}.gzl-t{margin:4px 0 2px}.gzl-yr{margin-bottom:8px}.gzl-h{margin-top:10px}
+/* Le courrier en page d'accueil */
+.gzl-wait #mail .mcard{visibility:hidden}
+.gzl.land{background:var(--tx-fond2,none) center/cover no-repeat,#e8c4c0!important;-webkit-backdrop-filter:none;backdrop-filter:none;transition:opacity .45s}
+.gzl.land .gzl-x{display:none}
+.gzl.land .gzl-in{transform:none}
+@media (max-width:700px){.gzl.land{background:var(--tx-fond,none) 50% 100%/auto 113% no-repeat,#e8c4c0!important}}

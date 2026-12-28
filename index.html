@@ -2113,6 +2113,12 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 @media (max-width:560px){.gzl-in{padding:22px 14px 16px}.gzl-g{grid-template-columns:repeat(3,1fr);gap:6px 6px}.gzl-t{font-size:34px}.gzl-m{font-size:20px}.gzl-s{font-size:9.5px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.gzl-b,.gzl-b .gzl-env,.gzl-b .gzl-flag{animation:none!important;opacity:1}}
 .gzl-g{gap:4px 14px}.gzl-b svg{width:min(88px,100%)}.gzl-t{margin:4px 0 2px}.gzl-yr{margin-bottom:8px}.gzl-h{margin-top:10px}
+/* Le courrier en page d'accueil */
+.gzl-wait #mail .mcard{visibility:hidden}
+.gzl.land{background:var(--tx-fond2,none) center/cover no-repeat,#e8c4c0!important;-webkit-backdrop-filter:none;backdrop-filter:none;transition:opacity .45s}
+.gzl.land .gzl-x{display:none}
+.gzl.land .gzl-in{transform:none}
+@media (max-width:700px){.gzl.land{background:var(--tx-fond,none) 50% 100%/auto 113% no-repeat,#e8c4c0!important}}
 /*/LV-CSS*/
 
 /* ===== Sondage plus élégant ===== */
@@ -2170,7 +2176,7 @@ body.lv-anc #stage .bk-top,body.lv-anc #stage .bk-top span,body.lv-anc #stage .b
 <script>
 {
 const INLINE=null;
-const GZ_V="1798449946";
+const GZ_V="1798452528";
 if(/^\d+$/.test(GZ_V)&&/^https?:$/.test(location.protocol)){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=String(v).trim();let k="";try{k=sessionStorage.getItem("gz-reload")||""}catch(err){}if(/^\d+$/.test(v)&&v!==GZ_V&&k!==v){try{sessionStorage.setItem("gz-reload",v)}catch(err){}location.reload()}}).catch(()=>{})}
 const SB_URL="https://qgspjhlsriodnibdybuh.supabase.co",SB_KEY="sb_publishable_WOqUlem52Inys3qD7AwROw_ruANTJwH";
 const FALLBACK={accueil:{ambiance:"blanc",mois:"",titre:"La gazette",bouton:"Ouvrir la gazette"},stories:[{type:"texte",fond:"blanc",kicker:"Patience, très chers lecteurs",titre:"La gazette arrive bientôt…",texte:"Revenez un peu plus tard. Votre Lady peaufine ses chroniques. 👀"}]};
@@ -3223,11 +3229,12 @@ else if(!PV&&!D.__canvas&&!D.__map){let sp=0;try{sp=+(sessionStorage.getItem("gz
 document.body.classList.remove("loading");requestAnimationFrame(()=>$("#mTitle").classList.add("write"));
 }
 const GZQ=(()=>{try{const v=new URLSearchParams(location.search).get("ed")||"";return /^\d{4}-\d{2}$/.test(v)?v:""}catch(x){return ""}})();
-function gzLibSetup(d){if(!d||d.__preview||d.__canvas||d.__map||!/^https?:$/.test(location.protocol))return;
+const GZL_LAND=(()=>{try{if(GZQ||!/^https?:$/.test(location.protocol)||+(sessionStorage.getItem("gz-page")||0)>0)return false;document.documentElement.classList.add("gzl-wait");setTimeout(()=>document.documentElement.classList.remove("gzl-wait"),6000);return true}catch(x){return false}})();
+function gzLibSetup(d){const unw=()=>document.documentElement.classList.remove("gzl-wait");if(!d||d.__preview||d.__canvas||d.__map||!/^https?:$/.test(location.protocol)){unw();return}
  const MO=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
  const card=document.querySelector("#mail .mcard");if(!card)return;
  fetch(SB_URL+"/rest/v1/gazette?id=like.pub:*&select=id,updated_at",{headers:{apikey:SB_KEY},cache:"no-store"}).then(r=>r.ok?r.json():[]).then(rows=>{
-  const eds=(rows||[]).map(r=>String(r.id).slice(4)).filter(v=>/^\d{4}-\d{2}$/.test(v)).sort();if(!eds.length)return;
+  const eds=(rows||[]).map(r=>String(r.id).slice(4)).filter(v=>/^\d{4}-\d{2}$/.test(v)).sort();if(!eds.length){unw();return}
   const latest=eds[eds.length-1],cur=GZQ&&eds.includes(GZQ)?GZQ:(d.edition&&eds.includes(d.edition)?d.edition:latest);
   const lbl=v=>MO[+v.slice(5)-1]+" "+v.slice(0,4);
   if(GZQ&&GZQ!==latest){const p=document.createElement("p");p.className="gzl-arch";p.innerHTML=`Vous ouvrez l’édition de ${lbl(GZQ).toLowerCase()} · <a href="./">Lire la dernière gazette</a>`;card.insertBefore(p,card.firstChild)}
@@ -3236,20 +3243,21 @@ function gzLibSetup(d){if(!d||d.__preview||d.__canvas||d.__map||!/^https?:$/.tes
   const yrs=[...new Set(eds.map(v=>+v.slice(0,4)))].sort();let Y=+cur.slice(0,4);
   const box=(v,st)=>`<svg viewBox="0 0 100 126" aria-hidden="true"><ellipse cx="50" cy="121" rx="36" ry="4" fill="#5a2a1a" opacity=".16"/>${st==="new"?'<g class="gzl-flag"><path d="M86 70V40" stroke="#a7824a" stroke-width="2.4"/><path d="M86 41h11v9H86z" fill="#E71C7C"/></g>':st!=="off"?'<path d="M86 70V52h9" fill="none" stroke="#a7824a" stroke-width="2.4"/>':""}<path d="M14 48Q14 12 50 12T86 48V114H14Z" fill="url(#gzl${st==="off"?"O":"B"})" stroke="url(#gzlG)" stroke-width="2.4"/><path d="M22 52Q22 22 50 22T78 52V106H22Z" fill="none" stroke="#e6c88a" stroke-width="1" opacity="${st==="off"?".35":".7"}"/>${st!=="off"?'<g class="gzl-env"><rect x="33" y="14" width="34" height="27" rx="2" fill="#fffaf0" stroke="#d4b47c"/><path d="M33 15l17 12 17-12" fill="none" stroke="#d4b47c" stroke-width="1.2"/><circle cx="50" cy="27" r="4.6" fill="#8c1d3a"/><text x="50" y="29" text-anchor="middle" font-size="5" fill="#f6d88c" font-family="Georgia,serif">LM</text></g>':""}<rect x="28" y="40" width="44" height="6" rx="3" fill="${st==="off"?"#3b4658":"#2a0d17"}"/><rect x="30" y="58" width="40" height="14" rx="3" fill="url(#gzlG)" opacity="${st==="off"?".45":"1"}"/><text x="50" y="68.4" text-anchor="middle" font-size="8.5" font-family="Rubik,sans-serif" fill="${st==="off"?"#5d6676":"#5e1026"}">${+v.slice(5)}</text><circle cx="68" cy="92" r="3" fill="url(#gzlG)" opacity="${st==="off"?".5":"1"}"/>${st==="off"?'<g transform="translate(43 80)"><path d="M3 7V4.5a4 4 0 0 1 8 0V7" fill="none" stroke="#c9cdd5" stroke-width="1.8"/><rect x="1" y="7" width="12" height="9" rx="2" fill="#c9cdd5"/></g>':""}</svg>`;
   const ov=document.createElement("div");ov.className="gzl";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Les éditions de la gazette");
-  const draw=()=>{const set=new Set(eds),first=eds[0];let h="";
-   for(let m=1;m<=12;m++){const v=Y+"-"+String(m).padStart(2,"0"),ok=set.has(v),st=!ok?"off":v===latest?"new":"on",tag=v===cur&&ok?"Vous la lisez":st==="new"?"Nouvelle":ok?"À lire":v>latest?"Bientôt":"";
-    h+=`<button type="button" class="gzl-b ${st}${v===cur&&ok?" cur":""}" style="--i:${m}" ${ok?`data-ed="${v}"`:"disabled"} aria-label="${MO[m-1]} ${Y}${ok?"":" : pas encore publiée"}">${box(v,st)}<span class="gzl-m">${MO[m-1]}</span><span class="gzl-s">${tag||"&nbsp;"}</span></button>`}
+  const draw=()=>{const set=new Set(eds),LD=ov.classList.contains("land")||GZL_LAND&&!ov.dataset.seen;let h="";
+   for(let m=1;m<=12;m++){const v=Y+"-"+String(m).padStart(2,"0"),ok=set.has(v),st=!ok?"off":v===latest?"new":"on",tag=v===cur&&ok&&!LD?"Vous la lisez":st==="new"?"Nouvelle":ok?"À lire":v>latest?"Bientôt":"";
+    h+=`<button type="button" class="gzl-b ${st}${v===cur&&ok&&!LD?" cur":""}" style="--i:${m}" ${ok?`data-ed="${v}"`:"disabled"} aria-label="${MO[m-1]} ${Y}${ok?"":" : pas encore publiée"}">${box(v,st)}<span class="gzl-m">${MO[m-1]}</span><span class="gzl-s">${tag||"&nbsp;"}</span></button>`}
    ov.querySelector(".gzl-g").innerHTML=h;ov.querySelector(".gzl-y").textContent=Y;
    ov.querySelector(".gzl-pv").disabled=Y<=yrs[0];ov.querySelector(".gzl-nx").disabled=Y>=Math.max(yrs[yrs.length-1],+latest.slice(0,4));
    ov.querySelectorAll(".gzl-b[data-ed]").forEach(b=>b.onclick=()=>{const v=b.dataset.ed;b.classList.add("pick");try{sessionStorage.removeItem("gz-page")}catch(x){}setTimeout(()=>{if(v===cur){close();return}location.href=location.pathname+(v===latest?"":"?ed="+v)},matchMedia("(prefers-reduced-motion: reduce)").matches?0:650)})};
   ov.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gzlB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b02a4e"/><stop offset=".55" stop-color="#8c1d3a"/><stop offset="1" stop-color="#5e1026"/></linearGradient><linearGradient id="gzlO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d889b"/><stop offset="1" stop-color="#4a5568"/></linearGradient><linearGradient id="gzlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3b6"/><stop offset=".5" stop-color="#c9a15f"/><stop offset="1" stop-color="#f1d597"/></linearGradient></defs></svg><div class="gzl-in"><button class="gzl-x" type="button" aria-label="Fermer">×</button><p class="gzl-k">Le courrier de votre Lady</p><h2 class="gzl-t">Les éditions de la gazette</h2><div class="gzl-yr"><button class="gzl-pv" type="button" aria-label="Année précédente">‹</button><span class="gzl-y"></span><button class="gzl-nx" type="button" aria-label="Année suivante">›</button></div><div class="gzl-g"></div><p class="gzl-h">Chaque mois, votre Lady glisse une nouvelle gazette dans sa boîte. Les prochaines restent sous clé jusqu’à leur envoi.</p></div>`;
   document.body.appendChild(ov);
-  const close=()=>{ov.classList.remove("on");setTimeout(()=>{ov.hidden=true},300)};
+  const close=()=>{ov.classList.remove("on");setTimeout(()=>{ov.hidden=true;ov.classList.remove("land");ov.dataset.seen="1"},300);if(ov.classList.contains("land")){const t=document.getElementById("mTitle");if(t){t.classList.remove("write");void t.offsetWidth;t.classList.add("write")}}};
   ov.querySelector(".gzl-x").onclick=close;ov.addEventListener("click",ev=>{if(ev.target===ov)close()});
   ov.addEventListener("keydown",ev=>{ev.stopPropagation();if(ev.key==="Escape")close()});["pointerdown","touchstart"].forEach(t=>ov.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
   ov.querySelector(".gzl-pv").onclick=()=>{Y--;draw()};ov.querySelector(".gzl-nx").onclick=()=>{Y++;draw()};
   btn.onclick=ev=>{ev.stopPropagation();Y=+cur.slice(0,4);draw();ov.hidden=false;void ov.offsetWidth;requestAnimationFrame(()=>ov.classList.add("on"));setTimeout(()=>ov.querySelector(".gzl-x").focus({preventScroll:true}),60)};
- }).catch(()=>{})}
+ if(GZL_LAND){Y=+cur.slice(0,4);draw();ov.classList.add("land","on");ov.hidden=false}unw();
+ }).catch(()=>unw())}
 const bootL=d=>{boot(d);try{gzLibSetup(d)}catch(x){}};
 const gzGet=id=>fetch(SB_URL+"/rest/v1/gazette?id=eq."+encodeURIComponent(id)+"&select=data",{headers:{apikey:SB_KEY},cache:"no-store"}).then(r=>r.ok?r.json():[]).then(r=>r&&r[0]&&r[0].data&&r[0].data.stories?r[0].data:null);
 if(INLINE)boot(INLINE);
