@@ -25,6 +25,13 @@ header h1{font-size:19px;font-weight:900;margin:0 auto 0 0}
 header h1 b{color:var(--pink)}
 .b{border:0;border-radius:99px;padding:9px 16px;min-height:40px;font-weight:500;background:rgba(255,255,255,.12);color:#fff}
 .b.main{background:var(--pink);font-weight:700}
+#bEdW{display:inline-flex;align-items:center;gap:0;border-radius:12px;overflow:hidden;border:2px solid #f7c6dc;background:#fff;color:#2D3F58;font-size:13px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#bEdW[hidden]{display:none}#bEdW,#bPublish{flex:none}#bEdW select{width:auto;flex:none}#bEdW>span{flex:none}
+#bEdW .ed-k{padding:7px 8px 7px 10px;background:#fdeaf3;color:#b0124f;font-weight:700;white-space:nowrap}
+#bEdW select{border:0;background:#fff;color:#b0124f;font:700 14px/1 inherit;padding:6px 6px;cursor:pointer;outline:none}
+#bEdW .ed-on{padding:7px 10px;border-left:1px solid #eee;background:#f3f7f2;color:#2f5d3a;white-space:nowrap}
+#bEdW .ed-on b{font-weight:700}
+#bEdW.same{border-color:#f2b35b}#bEdW.same .ed-on{background:#fff4e2;color:#a15c00;font-weight:600}
 .b.lt{background:#fff;color:var(--navy);border:1px solid var(--line)}
 .b.sm{padding:5px 11px;min-height:32px;font-size:13px}
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;gap:16px;padding:16px max(2vw,14px);align-items:start}
@@ -286,7 +293,7 @@ details.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}de
   <button class="b" id="bLogin" type="button">Se connecter</button>
   <span id="saveState" aria-live="polite"></span>
   <button class="b" id="bDraft" type="button" hidden>Enregistrer le brouillon</button>
-  <label id="bEdW" class="b" hidden title="Le mois de la gazette que tu prépares : c’est celui qui sera publié" style="display:inline-flex;align-items:center;gap:6px;cursor:default">✉ Tu prépares <input id="bEd" type="month" style="font:inherit;border:0;border-radius:6px;padding:2px 4px"></label>
+  <div id="bEdW" hidden title="Le mois que tu prépares est celui qui sera publié quand tu cliqueras sur Publier"><span class="ed-k">✏️ Tu prépares</span><select id="bEd" aria-label="Mois de la gazette que tu prépares"></select><span class="ed-on" id="edOn"></span></div>
   <button class="b main" id="bPublish" type="button" hidden>Publier</button>
   <button class="b" id="bLogout" type="button" hidden title="Se déconnecter">⏻</button>
 </header>
@@ -3700,7 +3707,7 @@ let autoT,autoBusy=false;
 const setDirty=v=>{try{localStorage.setItem(KEY+":dirty",v?"1":"0")}catch(err){}const b=$("#bPublish");if(b)b.classList.toggle("dirty",!!v);const s=$("#saveState");if(s&&!v)s.textContent=""};
 const autoSave=()=>{clearTimeout(autoT);if(!sb||!user)return;const s=$("#saveState");if(s)s.textContent="Enregistrement…";autoT=setTimeout(async()=>{if(autoBusy){autoSave();return}autoBusy=true;const ok=await save("brouillon");autoBusy=false;if(s)s.textContent=ok?"✓ Brouillon enregistré · pas encore publié":"⚠ Brouillon non enregistré"},1500)};
 const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$("#warn").style.display="none"}catch(err){$("#warn").style.display="block"}},400);setDirty(true);autoSave()};
-const changed=(rebuildList)=>{try{const i=document.getElementById("bEd");if(i&&!i.dataset.touched&&typeof gzEdGuess==="function"){const g=gzEdGuess();if(i.value!==g){i.value=g;gzEdShow()}}}catch(x){}if(typeof mapLoad==="function")mapLoad();persist();if(rebuildList)renderList();else updateRowLabel();schedulePv()};
+const changed=(rebuildList)=>{try{const i=document.getElementById("bEd");if(i&&!i.dataset.touched&&typeof gzEdGuess==="function"){const g=gzEdGuess();if(i.value!==g){gzEdOpts(g);gzEdShow()}}}catch(x){}if(typeof mapLoad==="function")mapLoad();persist();if(rebuildList)renderList();else updateRowLabel();schedulePv()};
 
 /* ---------- Aperçu et export ---------- */
 const build=(d,pv)=>{const dd={...d,pictos:(typeof picMap==="function"?picMap():{}),...(pv?{__preview:pv}:{})};const json=JSON.stringify(dd).replace(/</g,"\\u003c");
@@ -4178,7 +4185,7 @@ async function loadRemote(replace){
  const pub=rows.find(r=>r.id==="en_ligne"),dr=rows.find(r=>r.id==="brouillon");
  $("#last").textContent=pub?"En ligne : publiée le "+new Date(pub.updated_at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Rien n'est encore publié";gzPubD=pub?new Date(pub.updated_at).toLocaleDateString("fr-FR"):"";gzPubEd=pub&&pub.data&&/^\d{4}-\d{2}$/.test(pub.data.edition||"")?pub.data.edition:"";setTimeout(()=>{try{gzEdShow()}catch(x){}},0);
  const src=dr||pub;const remoteNewer=!!(dr&&dr.updated_at&&(+localStorage.getItem(KEY+":st")||0)&&new Date(dr.updated_at).getTime()>(+localStorage.getItem(KEY+":st")||0)+1000);if(replace&&src&&src.data&&src.data.stories&&!remoteNewer&&localStorage.getItem(KEY)&&localStorage.getItem(KEY+":dirty")!=="0"&&data&&data.stories&&JSON.stringify(data)!==JSON.stringify(src.data)){sel=-1;renderList();renderForm();changed(true);toast("Tes dernières modifications ont été conservées");return}
- if(replace&&src&&src.data&&src.data.stories){if(dr&&dr.updated_at)localStorage.setItem(KEY+":st",String(new Date(dr.updated_at).getTime()));data=src.data;data.accueil=data.accueil||{};sel=-1;renderList();renderForm();changed(true);clearTimeout(autoT);setDirty(false);toast(dr?"Brouillon chargé":"Édition en ligne chargée");try{const i=$("#bEd");if(i&&!i.dataset.touched)i.value=gzEdGuess()}catch(x){}}}
+ if(replace&&src&&src.data&&src.data.stories){if(dr&&dr.updated_at)localStorage.setItem(KEY+":st",String(new Date(dr.updated_at).getTime()));data=src.data;data.accueil=data.accueil||{};sel=-1;renderList();renderForm();changed(true);clearTimeout(autoT);setDirty(false);toast(dr?"Brouillon chargé":"Édition en ligne chargée");try{const i=$("#bEd");if(i&&!i.dataset.touched){gzEdOpts(gzEdGuess());gzEdShow()}}catch(x){}}}
 async function save(id){if(id==="brouillon"){try{const {data:r}=await sb.from("gazette").select("updated_at,data").eq("id","brouillon").maybeSingle();const st=+localStorage.getItem(KEY+":st")||0;if(r&&r.updated_at&&st&&new Date(r.updated_at).getTime()>st+1000&&r.data&&r.data.stories){data=r.data;data.accueil=data.accueil||{};localStorage.setItem(KEY+":st",String(new Date(r.updated_at).getTime()));setDirty(false);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(x){}try{renderList();renderForm()}catch(x){}toast("Une version plus récente du brouillon a été chargée");try{const m=document.getElementById("lvModal");if(m&&!m.hidden&&window.__lvOpen)window.__lvOpen()}catch(x){}return false}}catch(err){}}
  const {data:up,error}=await sb.from("gazette").upsert({id,data:{...data,pictos:picMap()}}).select("updated_at");if(error){toast("Erreur : "+fr(error.message));return false}if(id==="brouillon"){const u=up&&up[0]&&up[0].updated_at;localStorage.setItem(KEY+":st",String(u?new Date(u).getTime():Date.now()))}return true}
 $("#bApx").onclick=()=>{try{localStorage.setItem("gz-apercu",JSON.stringify({...data,pictos:picMap(),__preview:{apercu:1}}))}catch(x){toast("Aperçu impossible : "+x.message);return}window.open("../?apercu=1","_blank")};
@@ -4187,15 +4194,19 @@ const GZM=["janvier","février","mars","avril","mai","juin","juillet","août","s
 const gzEdLbl=v=>{const m=/^(\d{4})-(\d{2})$/.exec(v||"");return m?GZM[+m[2]-1]+" "+m[1]:v};
 function gzEdGuess(){const k=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"],mo=String(((data||{}).accueil||{}).mois||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(),n=new Date(),m=k.indexOf(mo);if(m<0)return data&&/^\d{4}-\d{2}$/.test(data.edition||"")?data.edition:n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");let y=n.getFullYear();if(m-n.getMonth()>6)y--;if(n.getMonth()-m>6)y++;return y+"-"+String(m+1).padStart(2,"0")}
 let gzPubEd="",gzPubD="";
-function gzEdShow(){const i=$("#bEd"),l=$("#last");if(!i||!l)return;const v=i.value;l.dataset.base=l.dataset.base||l.textContent;l.textContent=(gzPubEd?"En ligne : "+gzEdLbl(gzPubEd)+(gzPubD?" (publiée le "+gzPubD+")":""):"")+(v&&v!==gzPubEd?" · Tu prépares : "+gzEdLbl(v)+" (invisible pour les lecteurs)":v?" · Tu modifies l’édition en ligne":"")}
-function gzEdInit(){const i=$("#bEd");if(i&&!i.dataset.touched)i.value=gzEdGuess();if(i)i.onchange=()=>{i.dataset.touched="1";gzEdShow()};gzEdShow()}
+function gzEdShow(){const i=$("#bEd"),o=$("#edOn"),w=$("#bEdW"),b=$("#bPublish");if(!i)return;const v=i.value,same=v&&v===gzPubEd;
+ if(o)o.innerHTML=gzPubEd?(same?"⚠️ C’est l’édition déjà envoyée à tes lecteurs":"🟢 Tes lecteurs voient : <b>"+gzEdLbl(gzPubEd)+"</b>"):"Rien n’est encore publié";
+ if(w)w.classList.toggle("same",!!same);if(b&&!b.disabled)b.textContent=v?"Publier "+gzEdLbl(v):"Publier";
+ const l=$("#last");if(l)l.textContent=gzPubEd?"En ligne : "+gzEdLbl(gzPubEd)+(gzPubD?" (publiée le "+gzPubD+")":""):"Rien n'est encore publié"}
+function gzEdOpts(sel){const i=$("#bEd");if(!i)return;const y=new Date().getFullYear(),M=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];let h="";for(let a=y-1;a<=y+1;a++)for(let m=1;m<=12;m++){const v=a+"-"+String(m).padStart(2,"0");h+=`<option value="${v}">${M[m-1]} ${a}</option>`}if(sel&&!h.includes('"'+sel+'"'))h+=`<option value="${sel}">${gzEdLbl(sel)}</option>`;i.innerHTML=h;if(sel)i.value=sel}
+function gzEdInit(){const i=$("#bEd");if(i&&!i.dataset.touched)gzEdOpts(gzEdGuess());if(i)i.onchange=()=>{i.dataset.touched="1";gzEdShow()};gzEdShow()}
 $("#bPublish").onclick=async()=>{const b=$("#bPublish");const ed=($("#bEd").value||gzEdGuess());
  if(!/^\d{4}-\d{2}$/.test(ed)){toast("Choisis le mois de l’édition à côté du bouton Publier");return}
  let ex=null;try{const {data:r}=await sb.from("gazette").select("id").eq("id","pub:"+ed).maybeSingle();ex=r}catch(x){}
  if(!confirm("Publier l’édition de "+gzEdLbl(ed)+" ?\n\n"+(ex?"Elle remplacera la version de "+gzEdLbl(ed)+" déjà publiée.":"Elle devient l’édition du moment, et les éditions précédentes restent lisibles dans le courrier de la Lady.")))return;
  clearTimeout(autoT);b.textContent="Publication…";b.disabled=true;data.edition=ed;
  let ok=await save("en_ligne");if(ok){const {error}=await sb.from("gazette").upsert({id:"pub:"+ed,data:{...data,pictos:picMap()}});if(error){toast("Erreur : "+fr(error.message));ok=false}}
- ok=ok&&await save("brouillon");b.disabled=false;b.textContent="Publier";
+ ok=ok&&await save("brouillon");b.disabled=false;try{gzEdShow()}catch(x){b.textContent="Publier"}
  if(ok){clearTimeout(autoT);setDirty(false);const s=$("#saveState");if(s)s.textContent="✓ Publiée à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});toast("Édition de "+gzEdLbl(ed)+" publiée ! 🎉");loadRemote(false)}};
 if(sb){loadLib().then(()=>{if(cvReady)cvLoad()});sb.auth.getSession().then(({data:d})=>{if(d.session)enter(d.session.user);else lock("")})}else lock("Connexion impossible. Vérifiez votre réseau.");
 }
